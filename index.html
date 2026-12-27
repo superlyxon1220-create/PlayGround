@@ -195,20 +195,15 @@
         <button class="merchant-choice" id="magicChoice" data-merchant-choice="magic" aria-pressed="false">Büyü Tüccarı</button>
       </div>
       <div class="merchant-view active" id="equipmentMerchantPanel">
-        <h4>Ekipman Tüccarı</h4><p class="drawer-note">Yolculuğunu kolaylaştıracak erzak ve iksirler. Eşyalarını yarı fiyatına satabilirsin.</p>
+        <h4>Ekipman Tüccarı</h4><p class="drawer-note">Her gün yenilenen kılıç, hançer, çekiç, gürz ve zırh setleri.</p>
         <div class="drawer-gold">Kesendeki altın: <b><span class="drawerGold">120</span> altın</b></div>
-        <div class="drawer-item"><div><strong>Ekmek</strong><small>Günlük yol azığı · Alış 8 / Satış 4 altın</small></div><button data-trade="buy" data-item="bread">Satın al</button></div>
-        <div class="drawer-item"><div><strong>Şifa İksiri</strong><small>Yol yorgunluğuna iyi gelir · Alış 22 / Satış 11 altın</small></div><button data-trade="buy" data-item="potions">Satın al</button></div>
-        <div class="drawer-item"><div><strong>Ekmek sat</strong><small>Çantandaki ekmekleri sat · 4 altın</small></div><button data-trade="sell" data-item="bread">Sat</button></div>
-        <div class="drawer-item"><div><strong>İksir sat</strong><small>Çantandaki iksirleri sat · 11 altın</small></div><button data-trade="sell" data-item="potions">Sat</button></div>
+        <div id="equipmentStock"></div>
         <div class="drawer-feedback" id="equipmentMerchantFeedback" aria-live="polite"></div>
       </div>
       <div class="merchant-view" id="magicMerchantPanel" hidden>
-        <h4>Büyü Tüccarı</h4><p class="drawer-note">Kadim büyü malzemeleri, fısıltılı ritüeller ve güç taşıyan küçük eserler.</p>
+        <h4>Büyü Tüccarı</h4><p class="drawer-note">Her gün yenilenen iksirler, büyü kitapları, tek kullanımlık parşömenler ve muskalar.</p>
         <div class="drawer-gold">Kesendeki altın: <b><span class="drawerGold">120</span> altın</b></div>
-        <div class="drawer-item"><div><strong>Ay Işığı Mumu</strong><small>1 büyü deneyimi · 16 altın</small></div><button data-magic="candle">Satın al</button></div>
-        <div class="drawer-item"><div><strong>Büyü Taşı</strong><small>20 büyü yükler · 28 altın</small></div><button data-magic="stone">Satın al</button></div>
-        <div class="drawer-item"><div><strong>Karanlık Özü</strong><small>7 büyü gücü · 35 altın</small></div><button data-magic="essence">Satın al</button></div>
+        <div id="magicStock"></div>
         <div class="drawer-feedback" id="magicMerchantFeedback" aria-live="polite"></div>
       </div>
     </section>
@@ -308,7 +303,7 @@
     <button class="nav-btn" data-page="relations"><span>❧</span>İlişkiler</button>
   </nav>
   <script>
-    const state={day:1,gold:120,health:84,energy:100,mana:68,bread:3,potions:2,location:"Kara Geçit",race:"Ejderkin",gender:"Dişi",name:"Elara Vey"};
+    const state={day:1,gold:120,health:84,energy:100,mana:68,bread:3,potions:2,location:"Kara Geçit",race:"Ejderkin",gender:"Dişi",name:"Elara Vey",inventory:{}};
     const routes={
       "Kara Geçit":{"Gümüşhisar":3,"Ayışığı Limanı":6,"Köktaç":8},
       "Gümüşhisar":{"Kara Geçit":3,"Ayışığı Limanı":4,"Köktaç":5},
@@ -321,7 +316,7 @@
       if(destination===state.location)return;
       const days=routeDistance(state.location,destination),cost=days*10;
       if(state.energy<cost){document.getElementById("travelFeedback").textContent=`Bu yolculuk ${cost} enerji gerektiriyor; şu an ${state.energy} enerjin var. Dinlenip yeniden dene.`;return}
-      state.energy-=cost;state.day+=days;state.location=destination;
+      state.energy-=cost;advanceDay(days);state.location=destination;
       document.getElementById("chapterKicker").textContent=`${toRoman(Math.min(9,Math.ceil(state.day/5)))}. Bölüm — Yolculuk`;
       document.getElementById("chapterTitle").textContent=`${destination} Ufukta`;
       document.getElementById("story").textContent=`Yol boyunca geçen ${days} günün ardından ${destination} kapılarına ulaştın. Uzun yolculuk bedenini yordu; ${cost} enerji harcadın.`;
@@ -350,34 +345,51 @@
       magic.classList.toggle("active",target=== "magic");magic.hidden=target!=="magic";
     }));
     const friends=[];
-    document.querySelectorAll("[data-trade]").forEach(button=>button.addEventListener("click",()=>{
-      const item=button.dataset.item, action=button.dataset.trade;
-      const prices={bread:{buy:8,sell:4},potions:{buy:22,sell:11}};
-      const names={bread:"Ekmek",potions:"Şifa İksiri"};
-      const feedback=document.getElementById("equipmentMerchantFeedback");
-      if(action==="buy"){
-        if(state.gold<prices[item].buy){feedback.textContent="Bu alışveriş için yeterli altının yok.";return}
-        state.gold-=prices[item].buy;state[item]++;
-        feedback.textContent=`${names[item]} satın aldın.`;
-      }else{
-        if(state[item]<1){feedback.textContent=`Satacak ${names[item].toLocaleLowerCase("tr-TR")} kalmadı.`;return}
-        state[item]--;state.gold+=prices[item].sell;
-        feedback.textContent=`${names[item]} sattın; kesene ${prices[item].sell} altın eklendi.`;
-      }
-      update();
-    }));
-    document.querySelectorAll("[data-magic]").forEach(button=>button.addEventListener("click",()=>{
-      const magic=button.dataset.magic;
-      const goods={candle:{name:"Ay Işığı Mumu",price:16,gain:1},stone:{name:"Büyü Taşı",price:28,gain:20},essence:{name:"Karanlık Özü",price:35,gain:7}};
-      const item=goods[magic],feedback=document.getElementById("magicMerchantFeedback");
-      if(state.gold<item.price){feedback.textContent="Bu büyü ürünü için yeterli altının yok.";return}
-      state.gold-=item.price;
-      if(magic=== "stone") state.mana=Math.min(100,state.mana+item.gain);
-      else if(magic=== "essence") state.mana=Math.min(100,state.mana+item.gain);
-      else state.mana=Math.min(100,state.mana+item.gain);
-      feedback.textContent=`${item.name} satın aldın; büyün güçlendi.`;
-      update();
-    }));
+
+    const equipmentCatalog=[
+      {id:"sword",name:"Karaçelik Kılıç",type:"Kılıç",price:52,desc:"Dengeli bir savaş kılıcı"},
+      {id:"dagger",name:"Gölgeli Hançer",type:"Hançer",price:38,desc:"Sessiz ve hızlı hançer"},
+      {id:"warhammer",name:"Demirbaş Çekiç",type:"Çekiç",price:68,desc:"Ağır demir savaş çekiçi"},
+      {id:"mace",name:"Gül Kurdu Gürzü",type:"Gürz",price:61,desc:"Zırhlara karşı sivri gürz"},
+      {id:"armor",name:"Kurtderi Zırh Seti",type:"Zırh seti",price:84,desc:"Deriden yapılmış yol zırhı"},
+      {id:"plate",name:"Gümüş Levha Zırh",type:"Zırh seti",price:110,desc:"Gümüş kaplı ağır zırh"}
+    ];
+    const magicCatalog=[
+      {id:"vial",name:"Kızıl Şifa İksiri",type:"İksir",price:24,desc:"18 can yeniler",effect:"health",amount:18},
+      {id:"spirit",name:"Süzen Ruh İksiri",type:"İksir",price:20,desc:"15 büyü gücü yükler",effect:"mana",amount:15},
+      {id:"book",name:"Kıtır Havan Kitabı",type:"Büyü kitabı",price:70,desc:"Kadim büyülerin derlemesi",effect:"mana",amount:20},
+      {id:"scroll",name:"Alevcilik Parşömeni",type:"Tek kullanımlık büyü",price:58,desc:"Güçlü tek vuruş büyüsü",effect:"mana",amount:10},
+      {id:"scrollShield",name:"Mühür Kalkanı Parşömeni",type:"Tek kullanımlık büyü",price:64,desc:"Tek kullanımlık koruma büyüsü",effect:"health",amount:24},
+      {id:"talisman",name:"Yıldız Muska",type:"Muska",price:46,desc:"Yolcunun büyü şansını artırır",effect:"mana",amount:12}
+    ];
+
+    function chooseDailyStock(catalog,count){
+      const pool=[...catalog],picked=[];
+      for(let i=0;i<count&&pool.length;i++){picked.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0])}
+      return picked.map(item=>({...item,stock:1+Math.floor(Math.random()*3),price:item.price+Math.floor(Math.random()*7-3)}));
+    }
+    const merchantStock={equipment:[],magic:[]};
+    function refreshMerchantStock(){merchantStock.equipment=chooseDailyStock(equipmentCatalog,4);merchantStock.magic=chooseDailyStock(magicCatalog,4);renderMerchantStock()}
+
+    function renderMerchantStock(){
+      document.getElementById("equipmentStock").innerHTML=merchantStock.equipment.map(item=>`<div class="drawer-item"><div><strong>${item.name}</strong><small>${item.type} · ${item.desc} · ${item.stock} adet · ${item.price} altın</small></div><button data-stock="equipment" data-item-id="${item.id}">Satın al</button></div>`).join("");
+      document.getElementById("magicStock").innerHTML=merchantStock.magic.map(item=>`<div class="drawer-item"><div><strong>${item.name}</strong><small>${item.type} · ${item.desc} · ${item.stock} adet · ${item.price} altın</small></div><button data-stock="magic" data-item-id="${item.id}">Satın al</button></div>`).join("");
+      document.querySelectorAll("[data-stock]").forEach(button=>button.addEventListener("click",()=>buyStock(button)));
+    }
+
+    function buyStock(button){
+      const merchant=button.dataset.stock,id=button.dataset.itemId;
+      const stock=merchantStock[merchant].find(item=>item.id===id);
+      const feedback=document.getElementById(merchant=== "equipment"?"equipmentMerchantFeedback":"magicMerchantFeedback");
+      if(!stock||stock.stock<1){feedback.textContent="Bu ürünün günlük stoğu tükenmiş.";return}
+      if(state.gold<stock.price){feedback.textContent="Bu ürün için yeterli altının yok.";return}
+      state.gold-=stock.price;stock.stock--;
+      state.inventory[id]=(state.inventory[id]||0)+1;
+      if(stock.effect==="health") state.health=Math.min(100,state.health+stock.amount);
+      if(stock.effect==="mana") state.mana=Math.min(100,state.mana+stock.amount);
+      feedback.textContent=`${stock.name} satın alındı. Çantana ekledi.`;
+      addLog(`Tüccar: ${stock.name} satın aldın.`);renderMerchantStock();update();
+    }
     document.querySelectorAll("[data-inn]").forEach(button=>button.addEventListener("click",()=>{
       const action=button.dataset.inn, feedback=document.getElementById("innFeedback");
       let message="";
@@ -675,10 +687,18 @@
       document.getElementById("potions").textContent=state.potions;
       document.querySelectorAll(".drawerGold").forEach(gold=>gold.textContent=state.gold);
       const friendItems=friends.length ? friends.map(friend=>`<div class="drawer-item"><div><strong>${friend}</strong><small>Hanın ortak masasında tanıştığın yol dostu</small></div><b>Dost</b></div>`).join("") : `<div class="drawer-item"><div><strong>Henüz yol dostun yok</strong><small>Hanın ortak masasına katılabilirsin</small></div></div>`;
-      document.getElementById("drawerInventory").innerHTML=`<div class="drawer-item"><div><strong>Ekmek</strong><small>Yol azığı</small></div><b>${state.bread} adet</b></div><div class="drawer-item"><div><strong>Şifa İksiri</strong><small>İyileştirici karışım</small></div><b>${state.potions} adet</b></div><div class="drawer-item"><div><strong>Gümüş Kılıç</strong><small>Başlangıç silahı</small></div><b>1 adet</b></div>${friendItems}`;
+      const purchasedCatalog=[...equipmentCatalog,...magicCatalog];
+      const purchasedItems=Object.entries(state.inventory).map(([id,count])=>{const item=purchasedCatalog.find(product=>product.id===id);return item?`<div class="drawer-item"><div><strong>${item.name}</strong><small>${item.type}</small></div><b>${count} adet</b></div>`:""}).join("");
+      document.getElementById("drawerInventory").innerHTML=`<div class="drawer-item"><div><strong>Ekmek</strong><small>Yol azığı</small></div><b>${state.bread} adet</b></div><div class="drawer-item"><div><strong>Şifa İksiri</strong><small>İyileştirici karışım</small></div><b>${state.potions} adet</b></div><div class="drawer-item"><div><strong>Gümüş Kılıç</strong><small>Başlangıç silahı</small></div><b>1 adet</b></div>${purchasedItems}${friendItems}`;
     }
+
+    function advanceDay(days=1){
+      state.day+=days;
+      refreshMerchantStock();
+    }
+
     document.getElementById("passDay").addEventListener("click",()=>{
-      state.day++;
+      advanceDay(1);
       state.energy=Math.min(100,state.energy+25);
       const e=events[(state.day-1)%events.length];
       document.getElementById("chapterTitle").textContent=e.title;
@@ -697,6 +717,7 @@
       update();
     });
     function toRoman(n){return ["I","II","III","IV","V","VI","VII","VIII","IX"][n-1]||"I"}
+    refreshMerchantStock();
     update();
   </script>
 </body>
