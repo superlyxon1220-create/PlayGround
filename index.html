@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#11151b">
   <meta name="description" content="Avarra'nın yaşayan fantastik dünyasında kendi hayatını kur.">
   <title>Yol Ayrımı — Avarra'da Bir Ömür</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2311151b'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23d7b778'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -13,7 +14,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <aside class="sidebar">
+    <aside class="sidebar" id="app-sidebar">
       <a class="brand" href="#" aria-label="Yol Ayrımı ana sayfa"><span class="brand-mark">✳</span><span>YOL AYRIMI<small>AVARRA'DA BİR ÖMÜR</small></span></a>
       <div class="side-label">YAŞAMIN</div>
       <nav class="main-nav" aria-label="Ana menü">
@@ -29,8 +30,9 @@
         <div class="sidebar-footer">Bir ömür, binlerce ihtimal.<br><span>AVARRA KRALLIKLARI · 614</span></div>
       </div>
     </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
     <main class="main-content">
-      <header class="topbar"><div class="location"><span class="location-pin">⌖</span><span><b id="location-name">Gümüşpınar</b><small id="weather-line">İlkbahar · Açık bir sabah</small></span></div><div class="topbar-right"><div class="date-pill"><span>◷</span><b id="date-label">İlkbahar, 1. gün</b></div><button class="avatar" id="profile-button" title="Karakter bilgileri">?</button></div></header>
+      <header class="topbar"><button class="mobile-menu-button" id="mobile-menu-button" type="button" aria-label="Menüyü aç" aria-controls="app-sidebar" aria-expanded="false">☰</button><div class="location"><span class="location-pin">⌖</span><span><b id="location-name">Gümüşpınar</b><small id="weather-line">İlkbahar · Açık bir sabah</small></span></div><div class="topbar-right"><div class="date-pill"><span>◷</span><b id="date-label">İlkbahar, 1. gün</b></div><button class="avatar" id="profile-button" title="Karakter bilgileri">?</button></div></header>
       <div id="view-root"></div>
       <footer class="mobile-footer"><span>✳ YOL AYRIMI</span><span>AVARRA'DA BİR ÖMÜR</span></footer>
     </main>
