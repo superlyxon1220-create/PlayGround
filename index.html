@@ -251,6 +251,10 @@
         <article class="page-card" data-job="herbs"><h3>Şifalı Otlar</h3><p>Şifacı, bataklık kıyısından üç demet ay ışığı otu istiyor. Gece yaratıklarına karşı dikkatli ol.</p><footer><span>Ödül: <b>18 altın</b> · Tehlike: Düşük</span><button>Görevi seç</button></footer></article>
         <article class="page-card" data-job="stonewolf"><h3>Rünlü Taş Kurt</h3><p>Eski mezarlıkta görülen taş yaratığın göğsündeki rünü incele ve köyü tehditten kurtar.</p><footer><span>Ödül: <b>60 altın</b> · Tehlike: Yüksek</span><button>Görevi seç</button></footer></article>
         <article class="page-card" data-job="provisions"><h3>Han İçin Erzak</h3><p>Yol üstündeki hana ekmek ve kuru et taşı. Bu iş, yolculuk öncesi güvenli bir kazanç sağlar.</p><footer><span>Ödül: <b>12 altın</b> · Tehlike: Düşük</span><button>Görevi seç</button></footer></article>
+        <article class="page-card" data-job="witch"><h3>Cadı Avı</h3><p>Kara çamların ardında gezginleri geceye çeken cadı izi var. İzleri yalnızca inançla değil, dikkatle takip et.</p><footer><span>Ödül: <b>48 altın</b> · Tehlike: Yüksek</span><button>Görevi seç</button></footer></article>
+        <article class="page-card" data-job="chimera"><h3>Chimera Avı</h3><p>Dağ geçidinde üç farklı yaratığın gölgesi birleşti. Avı, boynuzların döndüğü çukura kadar sürdür.</p><footer><span>Ödül: <b>75 altın</b> · Tehlike: Çok Yüksek</span><button>Görevi seç</button></footer></article>
+        <article class="page-card" data-job="seal"><h3>Mühür Çözme</h3><p>Yıkılmış tapınağın asıl taşı kendi kendine yanıyor. Eski mühürü hatalı çözersen gölge boşa çıkabilir.</p><footer><span>Ödül: <b>55 altın</b> · Tehlike: Yüksek</span><button>Görevi seç</button></footer></article>
+        <article class="page-card" data-job="ruins"><h3>Harabe Keşfi</h3><p>Kısır ova altındaki eski şehir yeniden görünür oldu. Kayıtları bul, ama yerini bulmadan zili çalma.</p><footer><span>Ödül: <b>42 altın</b> · Tehlike: Orta</span><button>Görevi seç</button></footer></article>
         <div class="job-panel" id="jobPanel" hidden></div>
       </div></section>
     </main>
@@ -393,6 +397,26 @@
         {text:"Han yolunda sağlam ekmek çuvallarını topla.",choices:["Taş köprüyü geç","Hızlı kestirme yol"]},
         {text:"Kuru eti değirmene varmadan korumak gerekir.",choices:["Nehrin kıyısını izle","Kısa ağaç yol"]},
         {text:"Hana yaklaşırken sandıkları dizeye oturt.",choices:["Han kapısına doğru ilerle","Çitlerin arasından dolan"]}
+      ]},
+      witch:{title:"Cadı Avı",reward:48,steps:[
+        {text:"Sisli Kara Çamlar'da mumla çizilmiş işaretleri bul.",choices:["İşaretleri kuzeye izler","İşaretlerden doğuya sap"]},
+        {text:"Cadının totemi, gölgeleri ters yöne çekiyor.",choices:["Gölge uzunken bekle","Toteme hemen yaklaş"]},
+        {text:"Cadı avında son fısıltının geldiği küreyi bul.",choices:["Mühürlü küreyi kırma","Küreyi bağlayan ipi kes"]}
+      ]},
+      chimera:{title:"Chimera Avı",reward:75,steps:[
+        {text:"Dağ geçidinde üç ayrı iz türü yan yana uzanıyor.",choices:["Ortak izi takip et","Tek pençe izini izle"]},
+        {text:"Chimera'nın nefesi kayaların dış kabuğunu eritiyor.",choices:["Rüzgâr yönünü bekle","Dumanın içinden koş"]},
+        {text:"Yaratık üç boynuzunun gölgesinde bir çukura çekildi.",choices:["Boynuzların arasındaki boşluğu hedefle","Yaratığın pençesine saldır"]}
+      ]},
+      seal:{title:"Mühür Çözme",reward:55,steps:[
+        {text:"Tapınaktaki üç rün, saat yönünde sakince yanıyor.",choices:["Rünleri saat yönünde döndür","En parlak rünü önce aç"]},
+        {text:"Taş mühürün ortasında eski bir anahtar deliği var.",choices:["Anahtarı sökmenin izini bul","Deliği büyüyle doldur"]},
+        {text:"Son parça çözülürken mühürün sesi kesiliyor.",choices:["Sessizlikte sırrı oku","Ses gelene kadar bekleme"]}
+      ]},
+      ruins:{title:"Harabe Keşfi",reward:42,steps:[
+        {text:"Kıtır kamışların altındaki ilk merdiveni bul.",choices:["Merdivenden aşağı in","Yakındaki kuleye çık"]},
+        {text:"Harabenin duvarında paslı bir kayıt levhası asılı.",choices:["Levhadaki kodu incele","Levhayı hemen sök"]},
+        {text:"Eski kilerden gelen uğultu, yer altı yolunu açıyor.",choices:["Zemin haritasını izle","Doğrudan uğultuya git"]}
       ]}
     };
 
