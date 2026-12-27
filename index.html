@@ -47,7 +47,7 @@
     .drawer{position:fixed;z-index:16;inset:0 auto 0 0;width:min(360px,88vw);padding:22px;overflow:auto;background:linear-gradient(160deg,#201912,#0e1712 75%);border-right:1px solid #a88d5b;color:#eadcb8;box-shadow:18px 0 50px rgba(0,0,0,.55);transform:translateX(-105%);transition:transform .24s ease}
     body.drawer-open .drawer-backdrop{opacity:1;visibility:visible}body.drawer-open .drawer{transform:translateX(0)}body.drawer-open{overflow:hidden}
     .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid rgba(168,141,91,.38)}.drawer-head h2{margin:0;font-size:23px}.drawer-close{border:0;background:transparent;color:#c5b88f;font-size:25px;cursor:pointer}
-    .drawer-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px 0}.drawer-tab{padding:10px 5px;border:1px solid #655939;border-radius:3px;background:rgba(255,255,255,.03);color:#bfb38f;font:700 12px Georgia,serif;cursor:pointer}.drawer-tab.active{border-color:#c19a55;color:#fff1c4;background:rgba(177,137,70,.16)}
+    .drawer-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:18px 0}.drawer-tab{padding:10px 3px;border:1px solid #655939;border-radius:3px;background:rgba(255,255,255,.03);color:#bfb38f;font:700 11px Georgia,serif;cursor:pointer}.drawer-tab.active{border-color:#c19a55;color:#fff1c4;background:rgba(177,137,70,.16)}
     .drawer-panel{display:none}.drawer-panel.active{display:block}.drawer-panel h3{margin:4px 0 6px;color:#fff1c9;font-size:20px}.drawer-note{margin:0 0 18px;color:#a99d80;font-size:12px;line-height:1.55}.drawer-gold{padding:10px 12px;margin-bottom:12px;border:1px solid rgba(187,163,111,.24);color:#d8c99e;font-size:13px}.drawer-gold b{color:#f0d48e}.drawer-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 10px;margin:8px 0;border:1px solid rgba(187,163,111,.2);background:rgba(255,255,255,.025);font-size:13px}.drawer-item small{display:block;margin-top:4px;color:#a99d80}.drawer-item b{color:#e1c989}.drawer-item button{padding:7px 10px;border:1px solid #80643c;border-radius:2px;background:#e4cf9d;color:#4a3924;font:700 11px Georgia,serif;cursor:pointer}.drawer-feedback{min-height:20px;margin-top:12px;color:#d9c17e;font-size:12px}
 
     main {
@@ -182,19 +182,28 @@
   <aside class="drawer" id="sideDrawer" aria-label="Gezgin menüsü" aria-hidden="true">
     <div class="drawer-head"><h2>Gezginin Kesesi</h2><button class="drawer-close" id="closeDrawer" aria-label="Menüyü kapat">×</button></div>
     <div class="drawer-tabs" role="tablist" aria-label="Gezgin menüsü">
-      <button class="drawer-tab active" id="merchantTab" role="tab" aria-selected="true" aria-controls="merchantPanel" data-drawer-tab="merchant">Tüccar</button>
+      <button class="drawer-tab active" id="equipmentMerchantTab" role="tab" aria-selected="true" aria-controls="equipmentMerchantPanel" data-drawer-tab="equipmentMerchant">Ekipman</button>
+      <button class="drawer-tab" id="magicMerchantTab" role="tab" aria-selected="false" aria-controls="magicMerchantPanel" data-drawer-tab="magicMerchant">Büyü Tüccarı</button>
       <button class="drawer-tab" id="inventoryTab" role="tab" aria-selected="false" aria-controls="inventoryPanel" data-drawer-tab="inventory">Envanter</button>
       <button class="drawer-tab" id="innTab" role="tab" aria-selected="false" aria-controls="innPanel" data-drawer-tab="inn">Han</button>
       <button class="drawer-tab" id="huntingTab" role="tab" aria-selected="false" aria-controls="huntingPanel" data-drawer-tab="hunting">Avlanma</button>
     </div>
-    <section class="drawer-panel active" id="merchantPanel" role="tabpanel" aria-labelledby="merchantTab">
-      <h3>Gezgin Tüccar</h3><p class="drawer-note">Yolculuğunu kolaylaştıracak erzak ve iksirler. Eşyalarını da yarı fiyatına satabilirsin.</p>
+    <section class="drawer-panel active" id="equipmentMerchantPanel" role="tabpanel" aria-labelledby="equipmentMerchantTab">
+      <h3>Ekipman Tüccarı</h3><p class="drawer-note">Yolculuğunu kolaylaştıracak erzak ve iksirler. Eşyalarını yarı fiyatına satabilirsin.</p>
       <div class="drawer-gold">Kesendeki altın: <b><span class="drawerGold">120</span> altın</b></div>
       <div class="drawer-item"><div><strong>Ekmek</strong><small>Günlük yol azığı · Alış 8 / Satış 4 altın</small></div><button data-trade="buy" data-item="bread">Satın al</button></div>
       <div class="drawer-item"><div><strong>Şifa İksiri</strong><small>Yol yorgunluğuna iyi gelir · Alış 22 / Satış 11 altın</small></div><button data-trade="buy" data-item="potions">Satın al</button></div>
       <div class="drawer-item"><div><strong>Ekmek sat</strong><small>Çantandaki ekmekleri sat · 4 altın</small></div><button data-trade="sell" data-item="bread">Sat</button></div>
       <div class="drawer-item"><div><strong>İksir sat</strong><small>Çantandaki iksirleri sat · 11 altın</small></div><button data-trade="sell" data-item="potions">Sat</button></div>
-      <div class="drawer-feedback" id="merchantFeedback" aria-live="polite"></div>
+      <div class="drawer-feedback" id="equipmentMerchantFeedback" aria-live="polite"></div>
+    </section>
+    <section class="drawer-panel" id="magicMerchantPanel" role="tabpanel" aria-labelledby="magicMerchantTab" hidden>
+      <h3>Büyü Tüccarı</h3><p class="drawer-note">Kadim büyü malzemeleri, fısıltılı ritüeller ve güç taşıyan küçük eserler.</p>
+      <div class="drawer-gold">Kesendeki altın: <b><span class="drawerGold">120</span> altın</b></div>
+      <div class="drawer-item"><div><strong>Ay Işığı Mumu</strong><small>1 büyü deneyimi · 16 altın</small></div><button data-magic="candle">Satın al</button></div>
+      <div class="drawer-item"><div><strong>Büyü Taşı</strong><small>20 büyü yükler · 28 altın</small></div><button data-magic="stone">Satın al</button></div>
+      <div class="drawer-item"><div><strong>Karanlık Özü</strong><small>7 büyü gücü · 35 altın</small></div><button data-magic="essence">Satın al</button></div>
+      <div class="drawer-feedback" id="magicMerchantFeedback" aria-live="polite"></div>
     </section>
     <section class="drawer-panel" id="inventoryPanel" role="tabpanel" aria-labelledby="inventoryTab" hidden>
       <h3>Envanter</h3><p class="drawer-note">Yanında taşıdığın eşyalar ve erzaklar.</p>
@@ -330,15 +339,28 @@
       const item=button.dataset.item, action=button.dataset.trade;
       const prices={bread:{buy:8,sell:4},potions:{buy:22,sell:11}};
       const names={bread:"Ekmek",potions:"Şifa İksiri"};
+      const feedback=document.getElementById("equipmentMerchantFeedback");
       if(action==="buy"){
-        if(state.gold<prices[item].buy){document.getElementById("merchantFeedback").textContent="Bu alışveriş için yeterli altının yok.";return}
+        if(state.gold<prices[item].buy){feedback.textContent="Bu alışveriş için yeterli altının yok.";return}
         state.gold-=prices[item].buy;state[item]++;
-        document.getElementById("merchantFeedback").textContent=`${names[item]} satın aldın.`;
+        feedback.textContent=`${names[item]} satın aldın.`;
       }else{
-        if(state[item]<1){document.getElementById("merchantFeedback").textContent=`Satacak ${names[item].toLocaleLowerCase("tr-TR")} kalmadı.`;return}
+        if(state[item]<1){feedback.textContent=`Satacak ${names[item].toLocaleLowerCase("tr-TR")} kalmadı.`;return}
         state[item]--;state.gold+=prices[item].sell;
-        document.getElementById("merchantFeedback").textContent=`${names[item]} sattın; kesene ${prices[item].sell} altın eklendi.`;
+        feedback.textContent=`${names[item]} sattın; kesene ${prices[item].sell} altın eklendi.`;
       }
+      update();
+    }));
+    document.querySelectorAll("[data-magic]").forEach(button=>button.addEventListener("click",()=>{
+      const magic=button.dataset.magic;
+      const goods={candle:{name:"Ay Işığı Mumu",price:16,gain:1},stone:{name:"Büyü Taşı",price:28,gain:20},essence:{name:"Karanlık Özü",price:35,gain:7}};
+      const item=goods[magic],feedback=document.getElementById("magicMerchantFeedback");
+      if(state.gold<item.price){feedback.textContent="Bu büyü ürünü için yeterli altının yok.";return}
+      state.gold-=item.price;
+      if(magic=== "stone") state.mana=Math.min(100,state.mana+item.gain);
+      else if(magic=== "essence") state.mana=Math.min(100,state.mana+item.gain);
+      else state.mana=Math.min(100,state.mana+item.gain);
+      feedback.textContent=`${item.name} satın aldın; büyün güçlendi.`;
       update();
     }));
     document.querySelectorAll("[data-inn]").forEach(button=>button.addEventListener("click",()=>{
