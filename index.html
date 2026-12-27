@@ -49,7 +49,7 @@
     .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid rgba(168,141,91,.38)}.drawer-head h2{margin:0;font-size:23px}.drawer-close{border:0;background:transparent;color:#c5b88f;font-size:25px;cursor:pointer}
     .drawer-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:18px 0}.drawer-tab{padding:10px 3px;border:1px solid #655939;border-radius:3px;background:rgba(255,255,255,.03);color:#bfb38f;font:700 11px Georgia,serif;cursor:pointer}.drawer-tab.active{border-color:#c19a55;color:#fff1c4;background:rgba(177,137,70,.16)}
     .merchant-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.merchant-choice{padding:12px 8px;border:1px solid #655939;border-radius:3px;background:rgba(255,255,255,.03);color:#bfb38f;font:700 12px Georgia,serif;cursor:pointer}.merchant-choice.active{border-color:#c19a55;color:#fff1c4;background:rgba(177,137,70,.16)}.merchant-view{display:none}.merchant-view.active{display:block}.merchant-view h4{margin:18px 0 4px;color:#fff1c9;font-size:17px}
-    .drawer-panel{display:none}.drawer-panel.active{display:block}.drawer-panel h3{margin:4px 0 6px;color:#fff1c9;font-size:20px}.drawer-note{margin:0 0 18px;color:#a99d80;font-size:12px;line-height:1.55}.drawer-gold{padding:10px 12px;margin-bottom:12px;border:1px solid rgba(187,163,111,.24);color:#d8c99e;font-size:13px}.drawer-gold b{color:#f0d48e}.drawer-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 10px;margin:8px 0;border:1px solid rgba(187,163,111,.2);background:rgba(255,255,255,.025);font-size:13px}.drawer-item small{display:block;margin-top:4px;color:#a99d80}.drawer-item b{color:#e1c989}.drawer-item button{padding:7px 10px;border:1px solid #80643c;border-radius:2px;background:#e4cf9d;color:#4a3924;font:700 11px Georgia,serif;cursor:pointer}.drawer-feedback{min-height:20px;margin-top:12px;color:#d9c17e;font-size:12px}
+    .drawer-panel{display:none}.drawer-panel.active{display:block}.drawer-panel h3{margin:4px 0 6px;color:#fff1c9;font-size:20px}.drawer-note{margin:0 0 18px;color:#a99d80;font-size:12px;line-height:1.55}.drawer-gold{padding:10px 12px;margin-bottom:12px;border:1px solid rgba(187,163,111,.24);color:#d8c99e;font-size:13px}.drawer-gold b{color:#f0d48e}.drawer-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 10px;margin:8px 0;border:1px solid rgba(187,163,111,.2);background:rgba(255,255,255,.025);font-size:13px}.drawer-item small{display:block;margin-top:4px;color:#a99d80}.drawer-item b{color:#e1c989}.drawer-item button{padding:7px 10px;border:1px solid #80643c;border-radius:2px;background:#e4cf9d;color:#4a3924;font:700 11px Georgia,serif;cursor:pointer}.drawer-feedback{min-height:20px;margin-top:12px;color:#d9c17e;font-size:12px}.crafting-workshop{margin-top:16px;padding-top:12px;border-top:1px solid rgba(187,163,111,.25)}.crafting-workshop h4{margin:0 0 6px;color:#e7d5a5}.crafting-workshop p{margin:0 0 8px;color:#aaa080;font-size:12px;line-height:1.45}.crafting-workshop .drawer-item{align-items:flex-start}.crafting-workshop button:disabled{opacity:.45;cursor:not-allowed}.page-card .crafting-workshop{color:#514633}.page-card .crafting-workshop h4{color:#514633}.page-card .crafting-workshop p{color:#74664c}.crafting-feedback{min-height:18px;margin-top:8px;color:#8f5b22;font-size:12px}
 
     main {
       display:grid; grid-template-columns:230px minmax(0,1fr) 220px; min-height:640px;
@@ -211,6 +211,7 @@
       <h3>Envanter</h3><p class="drawer-note">Yanında taşıdığın eşyalar ve erzaklar.</p>
       <div class="drawer-gold">Kesendeki altın: <b><span class="drawerGold">120</span> altın</b></div>
       <div class="drawer-inventory" id="drawerInventory"></div>
+      <div id="playerWorkshop" class="crafting-workshop"></div>
     </section>
     <section class="drawer-panel" id="innPanel" role="tabpanel" aria-labelledby="innTab" hidden>
       <h3>Kara Lambalar Hanı</h3><p class="drawer-note">Çatılı bir masa, sıcak çorba ve yolunla ilgilenecek yeni yüzler.</p>
@@ -294,7 +295,7 @@
         <article class="page-card" data-relation="Seren"><h3>Seren · İz Sürücü</h3><p>Ormanın işaretlerini okuyabilen sessiz bir gezgin. Kayıp kervan hakkında bilgi sahibi olabilir.</p><footer><span>Yakınlık: <b data-relation-level="Seren">Tanış</b></span><button data-talk="Seren">Bir söz söyle</button></footer></article>
         <article class="page-card" data-relation="Mira"><h3>Mira · Kara Elf Suikastçı</h3><p>Gölgelerden ayrılan sessiz bir kara elf. Hedefi asla telaşlı değil, gölgesi bile yokmuş gibi görünür.</p><footer><span>Yakınlık: <b data-relation-level="Mira">Yabancı</b></span><button data-talk="Mira">Bir söz söyle</button></footer></article>
         <article class="page-card" data-relation="Niru"><h3>Niru · Yüksek Elf Tapınakçı</h3><p>Eski kutsalların bekçisi. Karanlıkta bile sabırla duasını sürdürür ve iyileştirme büyülerine hâkimdir.</p><footer><span>Yakınlık: <b data-relation-level="Niru">Yabancı</b></span><button data-talk="Niru">Bir söz söyle</button></footer></article>
-        <article class="page-card" data-relation="Danis"><h3>Danis · Cüce Demircisi</h3><p>Aşırı sevimli ve güzel bir demir ustası. Dökümcünün ateşinde bile neşeli, şakacı ve çalışkan görünür.</p><footer><span>Yakınlık: <b data-relation-level="Danis">Yabancı</b></span><button data-talk="Danis">Bir söz söyle</button></footer></article>
+        <article class="page-card" data-relation="Danis"><h3>Danis · Cüce Demircisi</h3><p>Aşırı sevimli ve güzel bir demir ustası. Dökümcünün ateşinde bile neşeli, şakacı ve çalışkan görünür.</p><footer><span>Yakınlık: <b data-relation-level="Danis">Yabancı</b></span><button data-talk="Danis">Bir söz söyle</button></footer><div id="blacksmithWorkshop" class="crafting-workshop" hidden></div></article>
         <article class="page-card" data-relation="Logh"><h3>Logh · Ork Tahtacı</h3><p>Koca elleriyle ince ahşap işleri yapan sakin bir ork. Bir kereste savunucusundan çok, dedebilimli bir ustaya benzer.</p><footer><span>Yakınlık: <b data-relation-level="Logh">Yabancı</b></span><button data-talk="Logh">Bir söz söyle</button></footer></article>
         <article class="page-card"><h3>İlişki Günlüğü</h3><p id="relationJournalText">Henüz kimseyle derin bir bağ kurmadın. Yol boyunca verdiğin sözleri tut ve güven kazan.</p><footer><span>Bağlar: <b id="relationCount">0</b></span><button id="openRelationJournal">Günlüğü aç</button></footer></article>
         <p class="lead" id="relationFeedback" aria-live="polite"></p>
@@ -372,6 +373,11 @@
       {id:"scrollShield",name:"Mühür Kalkanı Parşömeni",type:"Tek kullanımlık büyü",price:64,desc:"Tek kullanımlık koruma büyüsü",effect:"health",amount:24},
       {id:"talisman",name:"Yıldız Muska",type:"Muska",price:46,desc:"Kadim bir büyü muskası"}
     ];
+    const materialCatalog={ironOre:"Demir Cevheri",monsterLeather:"Canavar Derisi",shadowEssence:"Gölge Özü"};
+    const craftingRecipes=[
+      {id:"blacksteelSword",name:"Karaçelik Kılıç",requirements:{ironOre:3,shadowEssence:1,monsterLeather:1}},
+      {id:"shadowDagger",name:"Gölge Hançeri",requirements:{ironOre:2,monsterLeather:2}}
+    ];
 
     function chooseDailyStock(catalog,count){
       const pool=[...catalog],picked=[];
@@ -405,6 +411,52 @@
       if(stock.type!=="Muska"&&stock.effect==="mana") state.mana=Math.min(100,state.mana+stock.amount);
       addLog(`Tüccar: ${stock.name} satın aldın.`);renderMerchantStock();update();
     }
+
+    function craftingRecipeMarkup(mode){
+      const chance=mode==="smith"?90:50;
+      return `<h4>${mode==="smith"?"Danis'in Demirci Ocağı":"Kendi İşleme Tezgâhın"}</h4><p>${mode==="smith"?"Gümüşhisar'da Danis'in ustalığıyla %90 başarı şansı.":"Malzemeler denemede harcanır; kendi işçiliğinin başarı şansı %50."} Her tarifte malzemeler başarı veya başarısızlık durumunda tüketilir.</p>${craftingRecipes.map(recipe=>{
+        const product=equipmentCatalog.find(item=>item.id===recipe.id);
+        const costs=Object.entries(recipe.requirements).map(([id,count])=>`${materialCatalog[id]} ×${count}`).join(" · ");
+        const enough=Object.entries(recipe.requirements).every(([id,count])=>(state.inventory[id]||0)>=count);
+        return `<div class="drawer-item"><div><strong>${product.name}</strong><small>${costs} · ${chance}% başarı</small></div><button data-craft data-craft-mode="${mode}" data-craft-id="${recipe.id}" ${enough?"":"disabled"}>İşle</button></div>`;
+      }).join("")}<div class="crafting-feedback" id="${mode}CraftingFeedback" aria-live="polite"></div>`;
+    }
+    function renderCraftingWorkshops(){
+      document.getElementById("playerWorkshop").innerHTML=craftingRecipeMarkup("player");
+      const smithWorkshop=document.getElementById("blacksmithWorkshop");
+      smithWorkshop.hidden=state.location!=="Gümüşhisar";
+      smithWorkshop.innerHTML=smithWorkshop.hidden?"":craftingRecipeMarkup("smith");
+    }
+    function craftItem(recipeId,mode){
+      if(gameOver)return;
+      const recipe=craftingRecipes.find(entry=>entry.id===recipeId);
+      if(!recipe)return;
+      if(mode==="smith"&&state.location!=="Gümüşhisar")return;
+      const feedback=document.getElementById(`${mode}CraftingFeedback`);
+      if(!Object.entries(recipe.requirements).every(([id,count])=>(state.inventory[id]||0)>=count)){
+        feedback.textContent="Bu tarif için yeterli malzemen yok.";return;
+      }
+      Object.entries(recipe.requirements).forEach(([id,count])=>{state.inventory[id]-=count;if(state.inventory[id]<=0)delete state.inventory[id]});
+      const success=Math.random()<(mode==="smith"?.9:.5);
+      const product=equipmentCatalog.find(item=>item.id===recipe.id);
+      let result;
+      if(success){
+        state.inventory[recipe.id]=(state.inventory[recipe.id]||0)+1;
+        state.equippedWeapon=recipe.id;
+        result=`${product.name} başarıyla işlendi ve kuşanıldı.`;
+        addLog(`${mode==="smith"?"Danis":"Kendi işçiliğin"}: ${product.name} üretildi ve kuşanıldı.`);
+      }else{
+        result=`İşleme başarısız oldu; ${product.name} üretilemedi. Kullanılan malzemeler geri alınamaz.`;
+        addLog(`${mode==="smith"?"Danis'in ocağında":"Kendi işçiliğinde"} ${product.name} üretimi başarısız oldu; malzemeler kayboldu.`);
+      }
+      update();
+      document.getElementById(`${mode}CraftingFeedback`).textContent=result;
+    }
+    document.addEventListener("click",event=>{
+      const button=event.target.closest("[data-craft]");
+      if(button)craftItem(button.dataset.craftId,button.dataset.craftMode);
+    });
+
     document.querySelectorAll("[data-inn]").forEach(button=>button.addEventListener("click",()=>{
       const action=button.dataset.inn, feedback=document.getElementById("innFeedback");
       let message="";
@@ -591,14 +643,14 @@
       updateJobCards();renderJobPanel();
     }));
     const enemies=[
-      {name:"Ölüler",health:10,attack:2,magicOnly:false},
-      {name:"Goblinler",health:10,attack:2,magicOnly:false},
-      {name:"Kurtlar",health:10,attack:4,magicOnly:false},
-      {name:"Yırtık Savaşçılar",health:20,attack:4,magicOnly:true},
-      {name:"Haydutlar",health:30,attack:2,magicOnly:false},
-      {name:"Lanetli Savaşçılar",health:30,attack:4,magicOnly:false},
-      {name:"Yozlaşmış Büyücüler",health:40,attack:4,magicOnly:false},
-      {name:"Karanlık Olanlar",health:50,attack:4,magicOnly:false}
+      {name:"Ölüler",health:10,attack:2,magicOnly:false,drops:[{id:"ironOre",min:1,max:2,chance:1},{id:"shadowEssence",min:1,max:1,chance:.18}]},
+      {name:"Goblinler",health:10,attack:2,magicOnly:false,drops:[{id:"monsterLeather",min:1,max:2,chance:1},{id:"ironOre",min:1,max:1,chance:.3}]},
+      {name:"Kurtlar",health:10,attack:4,magicOnly:false,drops:[{id:"monsterLeather",min:1,max:2,chance:1},{id:"shadowEssence",min:1,max:1,chance:.12}]},
+      {name:"Yırtık Savaşçılar",health:20,attack:4,magicOnly:true,drops:[{id:"ironOre",min:1,max:2,chance:1},{id:"monsterLeather",min:1,max:1,chance:.45}]},
+      {name:"Haydutlar",health:30,attack:2,magicOnly:false,drops:[{id:"monsterLeather",min:1,max:2,chance:.85},{id:"ironOre",min:1,max:1,chance:.4}]},
+      {name:"Lanetli Savaşçılar",health:30,attack:4,magicOnly:false,drops:[{id:"ironOre",min:1,max:2,chance:1},{id:"shadowEssence",min:1,max:1,chance:.35}]},
+      {name:"Yozlaşmış Büyücüler",health:40,attack:4,magicOnly:false,drops:[{id:"shadowEssence",min:1,max:2,chance:1},{id:"ironOre",min:1,max:1,chance:.25}]},
+      {name:"Karanlık Olanlar",health:50,attack:4,magicOnly:false,drops:[{id:"shadowEssence",min:1,max:2,chance:1},{id:"ironOre",min:1,max:2,chance:.5}]}
     ];
 
     const encounters=[
@@ -628,6 +680,18 @@
       document.getElementById("encounterTitle").textContent=activeEncounter.title;
       document.getElementById("encounterActions").innerHTML=activeEncounter.actions.map((action,index)=>`<button data-action="${index}">${action}</button>`).join("");
       document.querySelectorAll("[data-action]").forEach(button=>button.addEventListener("click",()=>resolveEncounter(Number(button.dataset.action))));
+    }
+
+    function awardEnemyMaterials(enemy){
+      const loot=[];
+      enemy.drops?.forEach(drop=>{
+        if(Math.random()<drop.chance){
+          const amount=drop.min+Math.floor(Math.random()*(drop.max-drop.min+1));
+          state.inventory[drop.id]=(state.inventory[drop.id]||0)+amount;
+          loot.push(`${materialCatalog[drop.id]} ×${amount}`);
+        }
+      });
+      return loot;
     }
 
     function finishEncounter(outcome,title="Karşılaşma Sona Erdi"){
@@ -681,7 +745,7 @@
       if(state.health<=0){showGameOver();return}
       if(activeEnemy){
         if(action==="Kaçın"){finishEncounter(outcome);return}
-        if(activeEnemy.currentHealth<=0){const reward=10+Math.floor(Math.random()*16);state.gold+=reward;finishEncounter(`${outcome} ${activeEnemy.name} yenildi. Ganimet olarak ${reward} altın aldın.`,"Düşman Yenildi");return}
+        if(activeEnemy.currentHealth<=0){const defeated=activeEnemy,reward=10+Math.floor(Math.random()*16);state.gold+=reward;const materials=awardEnemyMaterials(defeated);const materialText=materials.length?` Üretim malzemeleri: ${materials.join(", ")}.`:" Bu kez üretim malzemesi düşmedi.";finishEncounter(`${outcome} ${defeated.name} yenildi. Ganimet olarak ${reward} altın aldın.${materialText}`,"Düşman Yenildi");return}
         if(action==="Saldır"||action==="Büyü Kullan"){
           const weapon=equipmentCatalog.find(item=>item.id===state.equippedWeapon),defense=weapon?.defense??0;
           const damage=Math.max(1,activeEnemy.attack-defense);state.health=Math.max(0,state.health-damage);
@@ -761,12 +825,16 @@
       const purchasedCatalog=[...equipmentCatalog,...magicCatalog];
       const purchasedItems=Object.entries(state.inventory).map(([id,count])=>{
         const item=purchasedCatalog.find(product=>product.id===id);
-        if(!item||item.id===state.equippedWeapon)return "";
+        if(!item)return "";
+        const availableCount=count-(id===state.equippedWeapon?1:0);
+        if(availableCount<=0)return "";
         const stats=item.damage!==undefined?` · ${item.damage} hasar${item.defense?` · ${item.defense} savunma`:""} · ${item.speed} saldırı`:"";
-        return `<div class="drawer-item"><div><strong>${item.name}</strong><small>${item.type}${stats}</small></div><b>${count} adet</b></div>`;
+        return `<div class="drawer-item"><div><strong>${item.name}</strong><small>${item.type}${stats}</small></div><b>${availableCount} adet</b></div>`;
       }).join("");
+      const materialItems=Object.entries(materialCatalog).map(([id,name])=>state.inventory[id]?`<div class="drawer-item"><div><strong>${name}</strong><small>Üretim malzemesi</small></div><b>${state.inventory[id]} adet</b></div>`:"").join("");
       const equippedWeapon=equipmentCatalog.find(item=>item.id===state.equippedWeapon);
-      document.getElementById("drawerInventory").innerHTML=`<div class="drawer-item"><div><strong>Ekmek</strong><small>Yol azığı</small></div><b>${state.bread} adet</b></div><div class="drawer-item"><div><strong>Şifa İksiri</strong><small>İyileştirici karışım</small></div><b>${state.potions} adet</b></div>${equippedWeapon?`<div class="drawer-item"><div><strong>${equippedWeapon.name}</strong><small>Aktif silah · ${equippedWeapon.damage} hasar${equippedWeapon.defense?` · ${equippedWeapon.defense} savunma`:""} · ${equippedWeapon.speed} saldırı</small></div><b>Kuşanılmış</b></div>`:"<div class=\"drawer-item\"><div><strong>Silahsız</strong><small>Bir ekipman satın alarak silah kuşanabilirsin</small></div></div>"}${purchasedItems}${friendItems}`;
+      document.getElementById("drawerInventory").innerHTML=`<div class="drawer-item"><div><strong>Ekmek</strong><small>Yol azığı</small></div><b>${state.bread} adet</b></div><div class="drawer-item"><div><strong>Şifa İksiri</strong><small>İyileştirici karışım</small></div><b>${state.potions} adet</b></div>${equippedWeapon?`<div class="drawer-item"><div><strong>${equippedWeapon.name}</strong><small>Aktif silah · ${equippedWeapon.damage} hasar${equippedWeapon.defense?` · ${equippedWeapon.defense} savunma`:""} · ${equippedWeapon.speed} saldırı</small></div><b>Kuşanılmış</b></div>`:"<div class=\"drawer-item\"><div><strong>Silahsız</strong><small>Bir ekipman satın alarak silah kuşanabilirsin</small></div></div>"}${materialItems}${purchasedItems}${friendItems}`;
+      renderCraftingWorkshops();
     }
 
     function advanceDay(days=1){
