@@ -292,6 +292,10 @@
         <article class="page-card" data-relation="Maela"><h3>Maela · Han Sahibi</h3><p>Keskin dilli, cömert bir han sahibi. Kasabada olup bitenleri herkesten önce duyar.</p><footer><span>Yakınlık: <b data-relation-level="Maela">Tanış</b></span><button data-talk="Maela">Bir söz söyle</button></footer></article>
         <article class="page-card" data-relation="Torven"><h3>Torven · Demirci</h3><p>Gümüşhisar'dan gelen usta bir cüce. İşine saygı duyan yolculara kapısı açık.</p><footer><span>Yakınlık: <b data-relation-level="Torven">Yabancı</b></span><button data-talk="Torven">Bir söz söyle</button></footer></article>
         <article class="page-card" data-relation="Seren"><h3>Seren · İz Sürücü</h3><p>Ormanın işaretlerini okuyabilen sessiz bir gezgin. Kayıp kervan hakkında bilgi sahibi olabilir.</p><footer><span>Yakınlık: <b data-relation-level="Seren">Tanış</b></span><button data-talk="Seren">Bir söz söyle</button></footer></article>
+        <article class="page-card" data-relation="Mira"><h3>Mira · Kara Elf Suikastçı</h3><p>Gölgelerden ayrılan sessiz bir kara elf. Hedefi asla telaşlı değil, gölgesi bile yokmuş gibi görünür.</p><footer><span>Yakınlık: <b data-relation-level="Mira">Yabancı</b></span><button data-talk="Mira">Bir söz söyle</button></footer></article>
+        <article class="page-card" data-relation="Niru"><h3>Niru · Yüksek Elf Tapınakçı</h3><p>Eski kutsalların bekçisi. Karanlıkta bile sabırla duasını sürdürür ve iyileştirme büyülerine hâkimdir.</p><footer><span>Yakınlık: <b data-relation-level="Niru">Yabancı</b></span><button data-talk="Niru">Bir söz söyle</button></footer></article>
+        <article class="page-card" data-relation="Danis"><h3>Danis · Cüce Demircisi</h3><p>Aşırı sevimli ve güzel bir demir ustası. Dökümcünün ateşinde bile neşeli, şakacı ve çalışkan görünür.</p><footer><span>Yakınlık: <b data-relation-level="Danis">Yabancı</b></span><button data-talk="Danis">Bir söz söyle</button></footer></article>
+        <article class="page-card" data-relation="Logh"><h3>Logh · Ork Tahtacı</h3><p>Koca elleriyle ince ahşap işleri yapan sakin bir ork. Bir kereste savunucusundan çok, dedebilimli bir ustaya benzer.</p><footer><span>Yakınlık: <b data-relation-level="Logh">Yabancı</b></span><button data-talk="Logh">Bir söz söyle</button></footer></article>
         <article class="page-card"><h3>İlişki Günlüğü</h3><p id="relationJournalText">Henüz kimseyle derin bir bağ kurmadın. Yol boyunca verdiğin sözleri tut ve güven kazan.</p><footer><span>Bağlar: <b id="relationCount">0</b></span><button id="openRelationJournal">Günlüğü aç</button></footer></article>
         <p class="lead" id="relationFeedback" aria-live="polite"></p>
       </div></section>
@@ -305,7 +309,7 @@
     <button class="nav-btn" data-page="relations"><span>❧</span>İlişkiler</button>
   </nav>
   <script>
-    const state={day:1,gold:120,health:84,energy:100,mana:68,bread:3,potions:2,location:"Kara Geçit",race:"Ejderkin",gender:"Dişi",name:"Elara Vey",inventory:{},equippedWeapon:null,properties:{},propertyUseDay:{},relations:{Maela:0,Torven:0,Seren:0},relationTalkDay:{}};
+    const state={day:1,gold:120,health:84,energy:100,mana:68,bread:3,potions:2,location:"Kara Geçit",race:"Ejderkin",gender:"Dişi",name:"Elara Vey",inventory:{},equippedWeapon:null,properties:{},propertyUseDay:{},relations:{Maela:0,Torven:0,Seren:0,Mira:0,Niru:0,Danis:0,Logh:0},relationTalkDay:{}};
     let gameOver=false;
     const routes={
       "Kara Geçit":{"Gümüşhisar":3,"Ayışığı Limanı":6,"Köktaç":8},
@@ -456,7 +460,7 @@
       addLog(`${property.name} mülkünü edindin.`);update();
     }));
 
-    const relationDetails={Maela:{city:"Kara Geçit",place:"han tezgâhında"},Torven:{city:"Gümüşhisar",place:"demirci dükkânında"},Seren:{city:null,place:"yol kenarında"}};
+    const relationDetails={Maela:{city:"Kara Geçit",place:"han tezgâhında"},Torven:{city:"Gümüşhisar",place:"demirci dükkânında"},Seren:{city:null,place:"yol kenarında"},Mira:{city:"Ayışığı Limanı",place:"limanın gölgeli iskelelerinde"},Niru:{city:"Köktaç",place:"tapınak bahçesinde"},Danis:{city:"Gümüşhisar",place:"ateşli demirci ocaklarında"},Logh:{city:"Kara Geçit",place:"ahşap atölyesinde"}};
     const relationLevel=score=>score>=5?"Güvenilir dost":score>=3?"Yakın":score>=1?"Tanış":"Yabancı";
     document.querySelectorAll("[data-talk]").forEach(button=>button.addEventListener("click",()=>{
       const name=button.dataset.talk,detail=relationDetails[name],feedback=document.getElementById("relationFeedback");
@@ -468,6 +472,10 @@
       if(name==="Maela"){state.gold+=5;extra=" Sana 5 altınlık bir söylenti ödülü verdi."}
       if(name==="Torven"){state.energy=Math.min(100,state.energy+5);extra=" Yeni bir yol aleti gösterirken 5 enerji kazandın."}
       if(name==="Seren"){state.mana=Math.min(100,state.mana+4);extra=" İzlerin arasında bulduğu otlarla 4 büyü tazeledi."}
+      if(name==="Mira"){state.energy=Math.min(100,state.energy+6);extra=" Gölge izini izleme yöntemlerini öğrenirken 6 enerji kazandın."}
+      if(name==="Niru"){const healthGain=Math.min(8,100-state.health);state.health+=healthGain;extra=` Tapınağın kutsal sularında ${healthGain} can yeniledin.`}
+      if(name==="Danis"){state.energy=Math.min(100,state.energy+5);extra=" Danis'in neşeli demir gösterileriyle 5 enerji kazandın."}
+      if(name==="Logh"){state.mana=Math.min(100,state.mana+5);extra=" Ahşapların ruhunu dinlemeyi öğrenirken 5 büyü kazandın."}
       feedback.textContent=`${name} ile ${detail.place} sohbet ettin. Yakınlığınız: ${relationLevel(state.relations[name])}.${extra}`;
       addLog(`${name} ile konuştun; bağınız güçlendi.${extra}`);update();
     }));
