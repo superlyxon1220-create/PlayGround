@@ -87,8 +87,122 @@
   function craft(recipe){const recipes={iksir:{needs:{'Şifalı ot':2},item:'İksir',text:'Otları ezip küçük bir şişe iksir hazırladın.',xp:12},kolye:{needs:{'Aytaşı':1},item:'Oyma kolye',text:'Aytaşını sabırla işleyip zarif bir kolye yaptın.',xp:16},toka:{needs:{'Bakır cevheri':2},item:'Bakır toka',text:'Kızıl cevheri dövüp sağlam bir bakır toka yaptın.',xp:14},merhem:{needs:{'Şifalı ot':1},item:'Otacı merhemi',text:'Şifalı otları ezerek yorgunluğa iyi gelen bir merhem hazırladın.',xp:8}};const r=recipes[recipe];for(const [item,num] of Object.entries(r.needs)){if(inventoryCount(item)<num){showToast(`Bunun için ${num} ${item} gerekiyor.`);return;}}Object.entries(r.needs).forEach(([item,num])=>removeItem(item,num));addItem(r.item);state.skills.Ustalık=clamp(state.skills.Ustalık+1,0,10);advance(3);addLog(r.text,'⚒');gainXp(r.xp);finishAction(`${r.item} çantana eklendi.`);}
   function trade(kind,item){if(kind==='buy'){const cost=buyPrice(item);if(state.coins<cost){showToast('Kesende yeterince akçe yok.');return;}state.coins-=cost;addItem(item);addLog(`Pazardan ${item.toLocaleLowerCase('tr-TR')} aldın; ${cost} akçe ödedin.`,'₳');}else{if(!removeItem(item)){showToast('Bu eşya çantanda yok.');return;}const price=sellPrice(item);state.coins+=price;addLog(`${item.toLocaleLowerCase('tr-TR')} sattın, ${price} akçe kazandın.`,'₳');}state.skills.İkna=clamp((state.skills.İkna||0)+(Math.random()<.25?1:0),0,10);state.world.trade=clamp(state.world.trade+(kind==='buy'?1:-1),15,95);advance(1);save(true);render();showToast(kind==='buy'?`${item} çantana eklendi.`:`Eşyanı ${item} sattın.`);}
   function buyHome(type){const price=type==='oda'?80:260,home=type==='oda'?'Kiralık oda':'Kasaba evi';if(state.home==='Kasaba evi'||(state.home==='Kiralık oda'&&type==='oda')){showToast('Zaten bu yuvaya sahipsin.');return;}if(state.coins<price){showToast(`Bu yuva için ${price} akçe gerekiyor.`);return;}state.coins-=price;state.home=home;addLog(type==='oda'?`${price} akçe vererek kiralık bir oda tuttun. Artık dönecek bir yerin var.`:`${price} akçe vererek kasaba evinin sahibi oldun. Artık Gümüşpınar'da bir kökün var.`,'⌂');save(true);render();showToast(`${home} artık senin yuvan.`);}
-  function maybeEncounter(source){if(Math.random()>.32)return;const choices=source==='work'?['purse','letter','injured']:['fox','rune','caravan'];const event=rand(choices);const texts={purse:['Yol kenarında işlemeli bir kese buldun. İçinden 12 akçe çıktı; yakınlarda birinin kaybetmiş olmalı.','Keseyi alıp sahibi aramak için meydana dön.','Akçeyi al ve yoluna devam et.'],letter:['Yere düşmüş, mühürlü bir mektup gördün. Üzerinde kraliyet arması var.','Mührü bozmadan şifacı Sena’ya götür.','Mektubu açıp içindekilerini oku.'],injured:['İş dönüşü, dar sokakta yaralı bir kervan eriyle karşılaştın. Yardım için seslendi.','Bir şifalı ot ver, yarasını sar.','Vakit kaybetmeden loncaya haber uçur.'],fox:['Patikanın ortasında altın gözlü bir tilki belirdi. Pençesi tuzağa sıkışmış.','Tuzağı dikkatle açıp onu kurtar.','Temkinli davranıp uzaktan izlemeyi seç.'],rune:['Taşların arasında mavi ışık saçan eski bir rün buldun. Büyü akıntısı etrafında titreşiyor.','Rüne dokun ve ne olacağını gör.','Üstünü örtüp yerini bir büyü araştırmacısına bildir.'],caravan:['Yolunu şaşırmış küçük bir kervan, sis içinde senden yardım istedi.','Kervanı güvenli yola çıkar.','Karşılığında ücret isteyerek yol göster.']};const [title,one,two]=texts[event];openModal(`<div class="eyebrow">BEKLENMEDİK BİR KARŞILAŞMA</div><h2>${title}</h2><p>${event==='rune'?'Eski dünyanın bir hikâyesi belki de senin seçiminle yeniden yazılacak.':'Küçük görünen kararlar, Avarra’da uzun gölgeler bırakabilir.'}</p><div class="modal-actions" style="justify-content:flex-start;flex-wrap:wrap"><button class="primary-button" data-event-choice="${event}:good">${one}</button><button class="secondary-button" data-event-choice="${event}:other">${two}</button></div>`);$('#modal-root').onclick=e=>{const b=e.target.closest('[data-event-choice]');if(b)resolveEvent(b.dataset.eventChoice);};}
-  function resolveEvent(choice){const [event,kind]=choice.split(':');let text='',toast='',mark='✦';if(event==='purse'){if(kind==='good'){state.coins+=12;text='Keseyi sahibine ulaştırdın. Meydanın esnafı cömertliğini duydu; sana 12 akçe ödül verdi.';toast='Onurlu seçimin sana yeni bir güven kazandırdı.';mark='✦';state.renown+=2;state.mood=clamp(state.mood+4);}else{state.coins+=12;text='Kesedeki akçeyi ceplerine indirdin ve yoluna devam ettin. Kimse fark etmese de vicdanının kenarı hafifçe soğudu.';toast='Kesedeki akçe artık senin.';mark='♢';state.mood=clamp(state.mood-5);}}else if(event==='letter'){if(kind==='good'){state.relations.sena=clamp((state.relations.sena||0)+12,-20,100);state.renown+=2;gainXp(10);text='Mühürlü mektubu Sena’ya ulaştırdın. Kraliyet haberinin aceleci ellerde yoldan çıkmasına engel oldun.';toast='Sena senin güvenilirliğine güveniyor.';mark='♡';}else{state.skills.Büyü=clamp(state.skills.Büyü+1,0,10);text='Mektubu açtın. Gizli notlara göz gezdirdin; kraliyet işlerinden bir sırrı öğrendin ama armanın mühürü kırıldı.';toast='Mühür kırıldı, bilgi elde edildi.';mark='✧';state.renown-=1;}}else if(event==='injured'){if(kind==='good'){if(inventoryCount('Şifalı ot')>0){removeItem('Şifalı ot');state.health=clamp(state.health+4);state.relations.sena=clamp((state.relations.sena||0)+8,-20,100);text='Şifalı otu yaralı kervan erine verdin. Yarayı sardı, loncada adın saygıyla anıldı.';toast='Bir yaralı için durdun.';mark='♡';state.renown+=3;}else{text='İlaç taşıyamadın ama kervan erine destek olup loncaya ulaştırdın. Eli boş olsan da yanında kaldın.';toast='Loncaya haber ulaştı.';mark='✦';state.renown+=1;}}else{state.coins+=8;text='Vakit kaybetmeden loncaya haber uçurmak yerine yolcudan 8 akçe karşılığında konumunu açıklamasını bekledin.';toast='Hızlı bir yardım bedeli elde ettin.';mark='♢';state.mood=clamp(state.mood-2);}}else if(event==='fox'){if(kind==='good'){addItem('Aytaşı');state.relations.mira=clamp((state.relations.mira||0)+5,-20,100);text='Tilki tuzaktan kurtulunca ardında küçük bir aytaşı bıraktı. Altın gözlü bir dostla vedalaştın.';toast='Tilki sana küçük bir hediye bıraktı.';mark='✧';gainXp(8);}else{text='Tilkiden uzak durup patikadan gözden kaçırmadan yoluna devam ettin. Güvenliğini seçtin.';toast='Yoluna risk almadan devam ettin.';mark='♧';state.mood=clamp(state.mood-1);}}else if(event==='rune'){if(kind==='good'){state.skills.Büyü=clamp(state.skills.Büyü+2,0,10);state.world.magic=clamp(state.world.magic+8,10,90);state.health=clamp(state.health-8);text='Rüne dokunduğun anda eski büyü damarların için aktı. Bilgi kazandın ama bedeni biraz sarsıldı.';toast='Büyü akıntısı sana bir iz bıraktı.';mark='✧';gainXp(14);}else{state.world.magic=clamp(state.world.magic+3,10,90);state.relations.sena=clamp((state.relations.sena||0)+4,-20,100);text='Rünü olduğu gibi bıraktın ve yerini şifacı Sena’ya bildirdin. Araştırmacılar büyülü taşın güvenini korudu.';toast='Rün, güvenle incelenmek üzere emanet edildi.';mark='✦';gainXp(5);}}else if(event==='caravan'){if(kind==='good'){state.renown+=3;state.coins+=5;state.relations.luth=clamp((state.relations.luth||0)+10,-20,100);text='Kervanı sisli geçitten güvenli yola çıkardın. Teşekkür olarak 5 akçe aldın ve Luth’un güvenini kazandın.';toast='Kervan seni güvenli rehber olarak hatırlayacak.';mark='♡';gainXp(10);}else{const fee=12;state.coins+=fee;text='Yol gösterme karşılığında 12 akçe istedin ve verdiler. Kervan geç kaldı ama parasını ödeyip yoluna devam etti.';toast='12 akçe karşılığında yol gösterdin.';mark='₳';state.mood=clamp(state.mood-3);}}addLog(text,mark);closeModal();save(true);render();showToast(toast);}
+  const encounterEvents={
+    purse:{title:'Yol kenarında işlemeli bir kese buldun. İçinde 12 akçe var; yakınlarda biri kaybetmiş olmalı.',options:[
+      {label:'Sahibini bulmak için meydana götür.',text:'Keseyi sahibine ulaştırdın. Meydanın esnafı cömertliğini duydu; sana 12 akçe ödül verdi.',toast:'Onurlu seçimin sana yeni bir güven kazandırdı.',mark:'✦',effects:{coins:12,renown:2,mood:4}},
+      {label:'Akçeyi al ve yoluna devam et.',text:'Kesedeki akçeyi ceplerine indirdin. Kimse fark etmese de vicdanının kenarı hafifçe soğudu.',toast:'Kesedeki akçe artık senin.',mark:'♢',effects:{coins:12,mood:-5}}
+    ]},
+    letter:{title:'Yere düşmüş, mühürlü bir mektup gördün. Üzerinde kraliyet arması var.',options:[
+      {label:'Mührü bozmadan şifacı Sena’ya götür.',text:'Mühürlü mektubu Sena’ya ulaştırdın. Kraliyet haberinin aceleci ellerde yoldan çıkmasına engel oldun.',toast:'Sena senin güvenilirliğine güveniyor.',mark:'♡',effects:{relations:{sena:12},renown:2,xp:10}},
+      {label:'Mektubu açıp içindekileri oku.',text:'Mektubu açıp gizli notlara göz gezdirdin. Kraliyet işlerinden bir sır öğrendin ama armanın mührü kırıldı.',toast:'Mühür kırıldı, bilgi elde edildi.',mark:'✧',effects:{skills:{Büyü:1},renown:-1}}
+    ]},
+    injured:{title:'Dar sokakta yaralı bir kervan eriyle karşılaştın. Yardım için seslendi.',options:[
+      {label:'Yanında kal, yarasını sar ve şifahaneye haber ver.',text:'Yaralı kervan erine yardım edip şifahaneye haber verdin. Loncada adın saygıyla anıldı.',toast:'Bir yaralı için durdun.',mark:'♡',effects:{relations:{sena:8},renown:2,mood:3},consumeIfAvailable:'Şifalı ot'},
+      {label:'Yardım karşılığında 8 akçe iste.',text:'Yaralı yolcudan 8 akçe karşılığında konumunu açıklamasını istedin. Yine de loncaya haber ulaştı.',toast:'Hızlı bir yardım bedeli elde ettin.',mark:'♢',effects:{coins:8,mood:-2}}
+    ]},
+    fox:{title:'Patikanın ortasında altın gözlü bir tilki belirdi. Pençesi tuzağa sıkışmış.',options:[
+      {label:'Tuzağı dikkatle açıp onu kurtar.',text:'Tilki tuzaktan kurtulunca ardında küçük bir aytaşı bıraktı. Altın gözlü bir dostla vedalaştın.',toast:'Tilki sana küçük bir hediye bıraktı.',mark:'✧',effects:{items:{Aytaşı:1},relations:{mira:5},xp:8}},
+      {label:'Temkinli davranıp uzaktan izleyerek yoluna devam et.',text:'Tilkiden uzak durup patikadan gözden kaçırmadan yoluna devam ettin. Güvenliğini seçtin.',toast:'Yoluna risk almadan devam ettin.',mark:'♧',effects:{mood:-1}}
+    ]},
+    rune:{title:'Taşların arasında mavi ışık saçan eski bir rün buldun. Büyü akıntısı etrafında titreşiyor.',options:[
+      {label:'Rüne dokun ve ne olacağını gör.',text:'Rüne dokunduğun anda eski büyü damarların için aktı. Bilgi kazandın ama bedenin biraz sarsıldı.',toast:'Büyü akıntısı sana bir iz bıraktı.',mark:'✧',effects:{skills:{Büyü:2},world:{magic:8},health:-8,xp:14}},
+      {label:'Üstünü örtüp yerini bir büyü araştırmacısına bildir.',text:'Rünü olduğu gibi bıraktın ve yerini Sena’ya bildirdin. Büyülü taş güvenle incelenmek üzere emanet edildi.',toast:'Rün güvenle araştırılacak.',mark:'✦',effects:{world:{magic:3},relations:{sena:4},xp:5}}
+    ]},
+    caravan:{title:'Yolunu şaşırmış küçük bir kervan sis içinde senden yardım istedi.',options:[
+      {label:'Kervanı güvenli yola çıkar.',text:'Kervanı sisli geçitten güvenli yola çıkardın. Teşekkür olarak 5 akçe aldın ve Luth’un güvenini kazandın.',toast:'Kervan seni güvenli rehber olarak hatırlayacak.',mark:'♡',effects:{renown:3,coins:5,relations:{luth:10},xp:10}},
+      {label:'Yol gösterme karşılığında ücret iste.',text:'Yol gösterme karşılığında 12 akçe istedin. Kervan geç kaldı ama parasını ödeyip yoluna devam etti.',toast:'12 akçe karşılığında yol gösterdin.',mark:'₳',effects:{coins:12,mood:-3}}
+    ]},
+    merchant:{title:'Pazar esnafı, devrilmiş yük arabasını toparlamak için yardım istedi.',options:[
+      {label:'Kolları sıva, malları birlikte kurtarın.',text:'Malların çoğunu kurtardınız. Esnaf emeğinin karşılığını verdi ve ticaret yollarının açık kalması için dua etti.',toast:'Bir günlük iş daha, bir dost daha.',mark:'⚒',effects:{coins:9,renown:1,world:{trade:2},relations:{luth:3}}},
+      {label:'Önce ücretini konuş, sonra yardım et.',text:'Ücrette anlaşıp arabayı yola çıkardınız. Esnaf pazarlık becerine saygı duydu.',toast:'Pazarlık işe yaradı.',mark:'₳',effects:{coins:14,skills:{İkna:1},world:{trade:1}}}
+    ]},
+    apprentice:{title:'Lonca kapısında genç bir çırak, elindeki çatlak aleti nasıl onaracağını soruyor.',options:[
+      {label:'Bildiklerini göstererek ona yardım et.',text:'Çırağa aletini onarmayı öğrettin. Ustalık, paylaşıldıkça çoğalır; lonca seni hatırlayacak.',toast:'Bilgini paylaşmak sana da iyi geldi.',mark:'⚒',effects:{renown:2,skills:{Ustalık:1},mood:3,xp:6}},
+      {label:'Kendi işine bakıp yoluna devam et.',text:'Çırağın sorusunu geçiştirdin. Vakit kazandın ama lonca kapısındaki sıcak karşılamayı kaçırdın.',toast:'Bazen herkes kendi yoluna bakar.',mark:'♧',effects:{mood:-2}}
+    ]},
+    broken_cart:{title:'Yol kenarında tekeri kırılmış bir yük arabası, geçidi neredeyse kapatmış.',options:[
+      {label:'Tekerleği geçici olarak onar.',text:'Biraz uğraşla arabayı hareket ettirdin. Açılan geçitten geçen kervanlar ticaret yolunu rahatlattı.',toast:'Yol yeniden açık.',mark:'⚒',effects:{energy:-5,skills:{Ustalık:1},world:{trade:3},renown:1}},
+      {label:'Kervan muhafızlarına haber ver.',text:'Muhafızlar arabayı güvenle çekti. Senin dikkatin olası bir kazayı önledi.',toast:'Dikkatli davranışın karşılık buldu.',mark:'✦',effects:{renown:1,mood:2,relations:{luth:3}}}
+    ]},
+    lost_child:{title:'Orman patikasında kervanından ayrı düşmüş bir çocukla karşılaştın.',options:[
+      {label:'Çocuğu ana yola kadar güvenle götür.',text:'Çocuğu ailesine kavuşturdun. Kervan halkı sana minnettar kaldı; küçük yolcu cesaretini hiç unutmayacak.',toast:'Bir aile yeniden bir arada.',mark:'♡',effects:{renown:3,mood:5,relations:{luth:6},xp:8}},
+      {label:'En yakın devriyeye haber ver.',text:'Devriyeyi çocuğun yanına yönlendirdin. Yardımın sayesinde arama kısa sürede başladı.',toast:'Devriye yola çıktı.',mark:'✦',effects:{renown:1,world:{peace:1},relations:{sena:2}}}
+    ]},
+    old_shrine:{title:'Yosun tutmuş eski bir yol sunağında sönmek üzere olan mavi bir kandil buldun.',options:[
+      {label:'Kandile biraz yağ ekleyip sunağı temizle.',text:'Kandilin alevi yeniden yandı. Taşların arasından ılık bir parıltı yükselirken içini dinginlik kapladı.',toast:'Eski bir gelenek yaşatıldı.',mark:'✧',effects:{mood:7,world:{magic:2},xp:6}},
+      {label:'Sunağın yanındaki aytaşı kırıntısını al.',text:'Kandilin ışığı söndü ama taşların arasında işe yarar bir aytaşı kırıntısı buldun.',toast:'Çantana bir aytaşı eklendi.',mark:'♢',effects:{items:{Aytaşı:1},world:{magic:-1}}}
+    ]},
+    herb_grove:{title:'Yağmur sonrası küçük bir açıklıkta nadir şifalı otlar yetişmiş.',options:[
+      {label:'Bir kısmını dikkatle topla, kökleri bırak.',text:'Bitkilerin köklerine zarar vermeden şifalı ot topladın. Bu küçük açıklık gelecek mevsim de yeşerebilir.',toast:'Doğayla uyum içinde topladın.',mark:'❧',effects:{items:{'Şifalı ot':2},skills:{Büyü:1},mood:2}},
+      {label:'Açıklığı işaretle ve olduğu gibi bırak.',text:'Açıklığın yerini haritana işaretledin. Otlar büyümeyi sürdürecek; belki sonra yeniden gelirsin.',toast:'Gelecek için bir not düştün.',mark:'✦',effects:{xp:5,world:{magic:1}}}
+    ]},
+    dream:{title:'Dinlenirken, yıldızların altında uzanan eski bir yol gördüğün canlı bir rüya gördün.',options:[
+      {label:'Rüyanın izini sabah günlüğüne çiz.',text:'Rüyanın işaretlerini günlüğüne çizdin. Bazı yolları önce düşlerde öğreniriz.',toast:'Rüyan sana yeni bir fikir verdi.',mark:'☾',effects:{mood:5,skills:{Büyü:1},xp:7}},
+      {label:'Rüyayı bırakıp derin uykuna dön.',text:'Rüyanı akışına bıraktın ve huzurlu uykuna döndün. Sabah daha dinç uyandın.',toast:'İyi bir uyku da kendi başına ödüldür.',mark:'☾',effects:{energy:8,health:3}}
+    ]},
+    rain_guest:{title:'Yağmur bastırınca, sığınağının kapısında ıslanmış bir gezgin belirdi.',options:[
+      {label:'Ateşinin başında ona yer aç.',text:'Gezgini ateşinin başına aldın. Uzak diyarların hikâyeleri geceyi ısıttı.',toast:'Yolcular birbirine göz kulak olur.',mark:'♡',effects:{mood:5,renown:1,xp:5}},
+      {label:'Yol tarif edip erzakından bir parça ver.',text:'Gezgine bir somun yol ekmeği verip kuru yola nasıl çıkacağını anlattın.',toast:'Yol ekmeğin paylaşıldı.',mark:'✦',effects:{items:{'Yol ekmeği':-1},renown:2,relations:{luth:2}}}
+    ]},
+    neighbor:{title:'Komşun, kapısının önündeki odun yığınını taşırken senden yardım istedi.',options:[
+      {label:'Birlikte odunları içeri taşıyın.',text:'Odunları birlikte içeri taşıdınız. Komşunun çayı ve içten sohbeti günün yorgunluğunu aldı.',toast:'Mahallede yeni bir tanış.',mark:'⌂',effects:{energy:-3,mood:6,renown:1}},
+      {label:'Kibarca reddedip dinlenmeye devam et.',text:'Bugün yardıma gücün olmadığını söyledin. Komşun anlayışla karşıladı.',toast:'Kendine ayırdığın vakit de kıymetli.',mark:'☾',effects:{energy:3,mood:1}}
+    ]},
+    mentor:{title:'Şifahaneden geçen yaşlı bir bilgin, çalışma notlarına göz atıp sana bir ipucu verdi.',options:[
+      {label:'İpucunu dikkatle dinle ve not al.',text:'Bilginin ipucu, çalıştığın konudaki bir düğümü çözdü. Deneyim, merakla birleşince kalıcı olur.',toast:'Yeni bir şey öğrendin.',mark:'✧',effects:{skills:{Büyü:1},xp:12,relations:{sena:3}}},
+      {label:'Notlarını kapatıp biraz sohbet et.',text:'Bilginle kısa bir sohbet ettin. Avarra’nın eski yollarına dair anlattıkları ufkunu açtı.',toast:'Güzel bir sohbet, güzel bir ders.',mark:'♡',effects:{mood:4,renown:1,xp:6}}
+    ]},
+    annotated_book:{title:'Rafın arkasında, kenarları eski notlarla dolu bir beceri kitabı buldun.',options:[
+      {label:'Notları inceleyip kendi çalışmana kat.',text:'Eski notlar çalışmana yeni bir yöntem kattı. Birkaç satır, saatlerce denemeden daha fazlasını öğretti.',toast:'Kitaptaki notlar işine yaradı.',mark:'✦',effects:{skills:{Ustalık:1,İkna:1},xp:10}},
+      {label:'Kitabı sahibine, Borin’e teslim et.',text:'Kitabı Borin’e teslim ettin. İçindeki çizimlerin ona ait olduğunu öğrendin; güvenini kazandın.',toast:'Borin bu inceliğini unutmayacak.',mark:'♡',effects:{relations:{borin:8},renown:2,xp:5}}
+    ]},
+    spark:{title:'Çalışırken parmaklarının ucunda küçük bir büyü kıvılcımı belirdi.',options:[
+      {label:'Kıvılcımı sakinleştirip biçim vermeyi dene.',text:'Kıvılcım avucunda küçük bir ışık küresine dönüştü. Kontrolü korudun, ama enerjinden biraz aldı.',toast:'Büyü akıntısını biraz daha iyi tanıyorsun.',mark:'✧',effects:{skills:{Büyü:1},world:{magic:2},energy:-5,xp:8}},
+      {label:'Kıvılcımı söndürüp çalışmana dön.',text:'Kıvılcımı dikkatle söndürdün. Büyüyle arana güvenli bir mesafe koymayı öğrendin.',toast:'Tedbir de bilginin bir parçası.',mark:'✦',effects:{mood:2,world:{magic:1},xp:4}}
+    ]},
+    gossip:{title:'Sohbet sırasında kasabada kaybolan bir kervana dair yeni bir söylenti duydun.',options:[
+      {label:'Haberi Luth’a ulaştır.',text:'Duyduğun söylentiyi Luth’la paylaştın. Kervan aramasına yardımcı olacak bir ipucu olabileceğini söyledi.',toast:'Söylenti işe yarayabilir.',mark:'♡',effects:{relations:{luth:6},world:{trade:1},renown:1}},
+      {label:'Söylentiyi kendine sakla.',text:'Duyduklarını kendine sakladın. Her söylentiyi yaymak gerekmez.',toast:'Bilgi sende kaldı.',mark:'♧',effects:{mood:1}}
+    ]},
+    street_musician:{title:'Meydanda genç bir ozan yeni bir ezgi çalıyor; birkaç kişi ritme ayak uyduruyor.',options:[
+      {label:'Ezgiye eşlik edip kalabalığı neşelendir.',text:'Meydandaki kalabalığa katıldın. Bir süreliğine herkesin yüzünde aynı gülümseme vardı.',toast:'Kasaba biraz daha neşeli.',mark:'♫',effects:{mood:8,relations:{mira:4},renown:1}},
+      {label:'Ezginin sözlerini dikkatle dinle.',text:'Ezginin sözlerinde eski bir sınır yolundan bahsedildiğini fark ettin. Yeni bir keşif fikri doğdu.',toast:'Şarkı sana bir ipucu verdi.',mark:'♫',effects:{xp:6,skills:{Büyü:1},world:{magic:1}}}
+    ]},
+    craft_order:{title:'Borin, tezgâhında yaptığın işi görüp küçük bir sipariş vermek istedi.',options:[
+      {label:'Siparişi kabul edip işi özenle tamamla.',text:'Borin için sağlam bir parça hazırladın. Ücretini aldıktan sonra sana yeni bir iş kapısı açabileceğini söyledi.',toast:'Zanaatın yeni bir kapı açtı.',mark:'⚒',effects:{coins:12,skills:{Ustalık:1},relations:{borin:5},renown:1,xp:6}},
+      {label:'Bugünlük başka işlerin olduğunu söyle.',text:'Siparişi bu kez kabul etmedin. Borin anlayışla karşıladı ve ileride yeniden soracağını söyledi.',toast:'Kendi ritmini sen belirlersin.',mark:'⚒',effects:{mood:1}}
+    ]}
+  };
+  const encounterPools={
+    work:['purse','letter','injured','merchant','apprentice','broken_cart'],
+    explore:['fox','rune','caravan','lost_child','old_shrine','herb_grove'],
+    rest:['dream','rain_guest','neighbor'],
+    study:['mentor','annotated_book','spark'],
+    social:['gossip','street_musician'],
+    craft:['craft_order','apprentice','merchant']
+  };
+  function maybeEncounter(source){
+    const chance={work:.28,explore:.34,rest:.2,study:.24,social:.22,craft:.2}[source]||.2;
+    if(Math.random()>chance)return;
+    const eventId=rand(encounterPools[source]||encounterPools.explore),event=encounterEvents[eventId];
+    openModal(`<div class="eyebrow">BEKLENMEDİK BİR KARŞILAŞMA · ${source==='explore'?'YOLCULUK':source==='social'?'KASABA':source==='study'?'ÇALIŞMA':source==='rest'?'MOLA':source==='craft'?'ZANAAT':'GÜNDELİK HAYAT'}</div><h2>${event.title}</h2><p>${event.description||'Küçük görünen kararlar, Avarra’da uzun gölgeler bırakabilir.'}</p><div class="modal-actions" style="justify-content:flex-start;flex-wrap:wrap">${event.options.map((option,index)=>`<button class="${index?'secondary-button':'primary-button'}" data-event-choice="${eventId}:${index}">${option.label}</button>`).join('')}</div>`);
+    $('#modal-root').onclick=e=>{const b=e.target.closest('[data-event-choice]');if(b)resolveEvent(b.dataset.eventChoice);};
+  }
+  function resolveEvent(choice){
+    const [eventId,indexText]=choice.split(':'),event=encounterEvents[eventId],outcome=event?.options[Number(indexText)];
+    if(!outcome)return;
+    const effects=outcome.effects||{};
+    for(const key of ['coins','renown'])if(effects[key])state[key]+=effects[key];
+    for(const key of ['energy','health','mood'])if(effects[key])state[key]=clamp(state[key]+effects[key]);
+    for(const [key,value] of Object.entries(effects.skills||{}))state.skills[key]=clamp((state.skills[key]||0)+value,0,10);
+    for(const [key,value] of Object.entries(effects.relations||{}))state.relations[key]=clamp((state.relations[key]||0)+value,-20,100);
+    for(const [key,value] of Object.entries(effects.world||{}))state.world[key]=clamp((state.world[key]||0)+value,10,95);
+    for(const [item,value] of Object.entries(effects.items||{})){if(value>0)addItem(item,value);else if(value<0)removeItem(item,Math.min(-value,inventoryCount(item)));}
+    if(outcome.consumeIfAvailable&&inventoryCount(outcome.consumeIfAvailable)>0)removeItem(outcome.consumeIfAvailable);
+    if(effects.xp)gainXp(effects.xp);
+    addLog(outcome.text,outcome.mark||'✦');
+    closeModal();save(true);render();showToast(outcome.toast||'Karşılaşman günlüğüne eklendi.');
+  }
 
   function bindGlobalControls(){
     document.querySelectorAll('.nav-item').forEach(button=>{
