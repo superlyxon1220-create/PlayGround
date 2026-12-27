@@ -73,6 +73,7 @@
     .bar i { display:block; height:100%; width:72%; background:linear-gradient(90deg,#7e2b26,#bd513c); }
     .bar.gold i { width:45%; background:linear-gradient(90deg,#8b6d35,#d1ac62); }
     .bar.blue i { width:68%; background:linear-gradient(90deg,#3d5d69,#77908e); }
+    .bar.energy i { background:linear-gradient(90deg,#526b3e,#9db66b); }
 
     .chapter { position:relative; padding:42px 48px 34px; background:
       linear-gradient(rgba(77,54,31,.07) 1px,transparent 1px) 0 0/100% 32px,
@@ -205,6 +206,7 @@
         <div class="profile"><div class="portrait"></div><h2>Elara Vey</h2><p>Orman Yolcusu</p></div>
         <div class="stats">
           <div class="stat"><div class="stat-label"><span>Can</span><span id="healthText">84 / 100</span></div><div class="bar"><i id="healthBar"></i></div></div>
+          <div class="stat"><div class="stat-label"><span>Enerji</span><span id="energyText">100 / 100</span></div><div class="bar energy"><i id="energyBar"></i></div></div>
           <div class="stat"><div class="stat-label"><span>Altın</span><span id="goldText">120</span></div><div class="bar gold"><i id="goldBar"></i></div></div>
           <div class="stat"><div class="stat-label"><span>Büyü</span><span id="manaText">68 / 100</span></div><div class="bar blue"><i id="manaBar"></i></div></div>
         </div>
@@ -218,7 +220,7 @@
       </section>
 
       <aside class="right">
-        <div><div class="panel-title">Konum</div><div class="location"><div class="location-name">Kara Geçit</div><div class="weather" id="weather">Sisli · 11°C</div></div></div>
+        <div><div class="panel-title">Konum</div><div class="location"><div class="location-name" id="locationName">Kara Geçit</div><div class="weather" id="weather">Sisli · 11°C</div></div></div>
         <div><div class="panel-title">Çanta</div><div class="inventory"><div class="item"><span>Ekmek</span><b id="bread">3</b></div><div class="item"><span>Şifa İksiri</span><b id="potions">2</b></div><div class="item"><span>Gümüş Kılıç</span><b>1</b></div></div></div>
         <button class="pass" id="passDay">Günü Geçir</button>
       </aside>
@@ -233,10 +235,11 @@
     </main>
     <main class="page-view" id="page-cities">
       <section class="list-page"><div class="kicker">Diyarın Haritası</div><h2>Şehirler</h2><p class="lead">Yeni kapılar, pazarlar ve söylentiler seni bekliyor. Her yerleşimin kendine has bir hikâyesi var.</p><div class="page-grid">
-        <article class="page-card"><h3>Kara Geçit</h3><p>Orman yollarının kesiştiği, sisin hiç eksilmediği sınır kasabası. Yolculuğunun başlangıç noktası.</p><footer><span>Konum: <b>Buradasın</b></span><button>Bulunduğun yer</button></footer></article>
-        <article class="page-card"><h3>Gümüşhisar</h3><p>Gümüş madenleri ve yüksek surlarıyla bilinen kuzey şehri. Demircilerinin işi krallıkta ün salmıştır.</p><footer><span>Uzaklık: <b>3 gün</b></span><button>Haritada incele</button></footer></article>
-        <article class="page-card"><h3>Ayışığı Limanı</h3><p>Deniz tacirlerinin, gezgin ozanların ve gece pazarlarının buluştuğu kıyı yerleşimi.</p><footer><span>Uzaklık: <b>6 gün</b></span><button>Haritada incele</button></footer></article>
-        <article class="page-card"><h3>Köktaç</h3><p>Yaşlı ağaçların arasına kurulmuş, doğa halklarının koruduğu gizemli bir orman şehri.</p><footer><span>Uzaklık: <b>8 gün</b></span><button>Haritada incele</button></footer></article>
+        <article class="page-card" data-city="Kara Geçit"><h3>Kara Geçit</h3><p>Orman yollarının kesiştiği, sisin hiç eksilmediği sınır kasabası. Yolculuğunun başlangıç noktası.</p><footer><span data-city-status></span><button data-travel="Kara Geçit">Yolculuğa çık</button></footer></article>
+        <article class="page-card" data-city="Gümüşhisar"><h3>Gümüşhisar</h3><p>Gümüş madenleri ve yüksek surlarıyla bilinen kuzey şehri. Demircilerinin işi krallıkta ün salmıştır.</p><footer><span data-city-status></span><button data-travel="Gümüşhisar">Yolculuğa çık</button></footer></article>
+        <article class="page-card" data-city="Ayışığı Limanı"><h3>Ayışığı Limanı</h3><p>Deniz tacirlerinin, gezgin ozanların ve gece pazarlarının buluştuğu kıyı yerleşimi.</p><footer><span data-city-status></span><button data-travel="Ayışığı Limanı">Yolculuğa çık</button></footer></article>
+        <article class="page-card" data-city="Köktaç"><h3>Köktaç</h3><p>Yaşlı ağaçların arasına kurulmuş, doğa halklarının koruduğu gizemli bir orman şehri.</p><footer><span data-city-status></span><button data-travel="Köktaç">Yolculuğa çık</button></footer></article>
+        <p class="lead" id="travelFeedback" aria-live="polite"></p>
       </div></section>
     </main>
     <main class="page-view" id="page-property">
@@ -264,7 +267,27 @@
     <button class="nav-btn" data-page="relations"><span>❧</span>İlişkiler</button>
   </nav>
   <script>
-    const state={day:1,gold:120,health:84,mana:68,bread:3,potions:2,race:"Ejderkin",gender:"Dişi",name:"Elara Vey"};
+    const state={day:1,gold:120,health:84,energy:100,mana:68,bread:3,potions:2,location:"Kara Geçit",race:"Ejderkin",gender:"Dişi",name:"Elara Vey"};
+    const routes={
+      "Kara Geçit":{"Gümüşhisar":3,"Ayışığı Limanı":6,"Köktaç":8},
+      "Gümüşhisar":{"Kara Geçit":3,"Ayışığı Limanı":4,"Köktaç":5},
+      "Ayışığı Limanı":{"Kara Geçit":6,"Gümüşhisar":4,"Köktaç":6},
+      "Köktaç":{"Kara Geçit":8,"Gümüşhisar":5,"Ayışığı Limanı":6}
+    };
+    function routeDistance(from,to){return from===to?0:(routes[from]?.[to]??1)}
+    document.querySelectorAll("[data-travel]").forEach(button=>button.addEventListener("click",()=>{
+      const destination=button.dataset.travel;
+      if(destination===state.location)return;
+      const days=routeDistance(state.location,destination),cost=days*10;
+      if(state.energy<cost){document.getElementById("travelFeedback").textContent=`Bu yolculuk ${cost} enerji gerektiriyor; şu an ${state.energy} enerjin var. Dinlenip yeniden dene.`;return}
+      state.energy-=cost;state.day+=days;state.location=destination;
+      document.getElementById("chapterKicker").textContent=`${toRoman(Math.min(9,Math.ceil(state.day/5)))}. Bölüm — Yolculuk`;
+      document.getElementById("chapterTitle").textContent=`${destination} Ufukta`;
+      document.getElementById("story").textContent=`Yol boyunca geçen ${days} günün ardından ${destination} kapılarına ulaştın. Uzun yolculuk bedenini yordu; ${cost} enerji harcadın.`;
+      const li=document.createElement("li");li.innerHTML=`<time>${state.day}.Gün</time><span>${state.location} şehrine ${days} günlük yolculuğun sonunda ulaştın. (${cost} enerji)</span>`;document.getElementById("log").prepend(li);
+      document.getElementById("travelFeedback").textContent=`${destination} şehrine vardın. ${days} gün ve ${cost} enerji harcadın.`;
+      update();
+    }));
     const drawer=document.getElementById("sideDrawer");
     const openDrawer=()=>{document.body.classList.add("drawer-open");drawer.setAttribute("aria-hidden","false");document.getElementById("openDrawer").setAttribute("aria-expanded","true");document.getElementById("closeDrawer").focus()};
     const closeDrawer=()=>{document.body.classList.remove("drawer-open");drawer.setAttribute("aria-hidden","true");document.getElementById("openDrawer").setAttribute("aria-expanded","false");document.getElementById("openDrawer").focus()};
@@ -297,7 +320,7 @@
       document.querySelectorAll(".nav-btn").forEach(nav=>nav.classList.toggle("active",nav===button));
       document.querySelectorAll(".page-view").forEach(view=>view.classList.toggle("active",view.id===`page-${page}`));
     }));
-    document.querySelectorAll(".page-card button").forEach(button=>button.addEventListener("click",()=>{
+    document.querySelectorAll(".page-card button:not([data-travel])").forEach(button=>button.addEventListener("click",()=>{
       const card=button.closest(".page-card");
       alert(`${card.querySelector("h3").textContent}\n\n${card.querySelector("p").textContent}`);
     }));
@@ -338,11 +361,29 @@
     function update(){
       document.getElementById("dayTitle").textContent=`${state.day} · ${seasons[Math.floor((state.day-1)/30)%4]}`;
       document.getElementById("healthText").textContent=`${state.health} / 100`;
+      document.getElementById("energyText").textContent=`${state.energy} / 100`;
       document.getElementById("goldText").textContent=state.gold;
       document.getElementById("manaText").textContent=`${state.mana} / 100`;
       document.getElementById("healthBar").style.width=state.health+"%";
+      document.getElementById("energyBar").style.width=state.energy+"%";
       document.getElementById("goldBar").style.width=Math.min(state.gold/3,100)+"%";
       document.getElementById("manaBar").style.width=state.mana+"%";
+      document.getElementById("locationName").textContent=state.location;
+      document.querySelectorAll("[data-city]").forEach(card=>{
+        const city=card.dataset.city;
+        const status=card.querySelector("[data-city-status]");
+        const button=card.querySelector("[data-travel]");
+        if(city===state.location){
+          status.innerHTML="Konum: <b>Buradasın</b>";
+          button.textContent="Bulunduğun yer";
+          button.disabled=true;
+        }else{
+          const days=routeDistance(state.location,city),cost=days*10;
+          status.innerHTML=`Uzaklık: <b>${days} gün</b> · Maliyet: <b>${cost} enerji</b>`;
+          button.textContent=state.energy<cost?"Yeterli Enerji Yok":"Yolculuğa çık";
+          button.disabled=false;
+        }
+      });
       document.getElementById("bread").textContent=state.bread;
       document.getElementById("potions").textContent=state.potions;
       document.querySelectorAll(".drawerGold").forEach(gold=>gold.textContent=state.gold);
@@ -350,6 +391,7 @@
     }
     document.getElementById("passDay").addEventListener("click",()=>{
       state.day++;
+      state.energy=Math.min(100,state.energy+25);
       const e=events[(state.day-1)%events.length];
       document.getElementById("chapterTitle").textContent=e.title;
       document.getElementById("story").textContent=e.text;
