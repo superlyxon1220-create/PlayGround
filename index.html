@@ -252,7 +252,7 @@
 
       <aside class="right">
         <div><div class="panel-title">Konum</div><div class="location"><div class="location-name" id="locationName">Kara Geçit</div><div class="weather" id="weather">Sisli · 11°C</div></div></div>
-        <div><div class="panel-title">Çanta</div><div class="inventory"><div class="item"><span>Ekmek</span><b id="bread">3</b></div><div class="item"><span>Şifa İksiri</span><b id="potions">2</b></div><div class="item"><span>Gümüş Kılıç</span><b>1</b></div></div></div>
+        <div><div class="panel-title">Çanta</div><div class="inventory"><div class="item"><span>Ekmek</span><b id="bread">3</b></div><div class="item"><span>Şifa İksiri</span><b id="potions">2</b></div></div></div>
         <button class="pass" id="passDay">Günü Geçir</button>
       </aside>
     </main>
@@ -303,7 +303,7 @@
     <button class="nav-btn" data-page="relations"><span>❧</span>İlişkiler</button>
   </nav>
   <script>
-    const state={day:1,gold:120,health:84,energy:100,mana:68,bread:3,potions:2,location:"Kara Geçit",race:"Ejderkin",gender:"Dişi",name:"Elara Vey",inventory:{}};
+    const state={day:1,gold:120,health:84,energy:100,mana:68,bread:3,potions:2,location:"Kara Geçit",race:"Ejderkin",gender:"Dişi",name:"Elara Vey",inventory:{},equippedWeapon:null};
     const routes={
       "Kara Geçit":{"Gümüşhisar":3,"Ayışığı Limanı":6,"Köktaç":8},
       "Gümüşhisar":{"Kara Geçit":3,"Ayışığı Limanı":4,"Köktaç":5},
@@ -347,12 +347,12 @@
     const friends=[];
 
     const equipmentCatalog=[
-      {id:"sword",name:"Karaçelik Kılıç",type:"Kılıç",price:52,desc:"Dengeli bir savaş kılıcı"},
-      {id:"dagger",name:"Gölgeli Hançer",type:"Hançer",price:38,desc:"Sessiz ve hızlı hançer"},
-      {id:"warhammer",name:"Demirbaş Çekiç",type:"Çekiç",price:68,desc:"Ağır demir savaş çekiçi"},
-      {id:"mace",name:"Gül Kurdu Gürzü",type:"Gürz",price:61,desc:"Zırhlara karşı sivri gürz"},
-      {id:"armor",name:"Kurtderi Zırh Seti",type:"Zırh seti",price:84,desc:"Deriden yapılmış yol zırhı"},
-      {id:"plate",name:"Gümüş Levha Zırh",type:"Zırh seti",price:110,desc:"Gümüş kaplı ağır zırh"}
+      {id:"blacksteelSword",name:"Karaçelik Kılıç",type:"Kılıç",price:52,damage:5,defense:2,speed:"Yavaş",desc:"5 hasar · 2 savunma · Yavaş saldırı"},
+      {id:"shadowDagger",name:"Gölge Hançeri",type:"Hançer",price:38,damage:2,defense:0,speed:"Seri",desc:"2 hasar · Seri saldırı"},
+      {id:"goldGripMace",name:"Altınkabza Gürz",type:"Gürz",price:61,damage:3,defense:0,speed:"Orta",desc:"3 hasar · Orta saldırı hızı"},
+      {id:"bronzeSword",name:"Bronz Kısa Kılıç",type:"Kılıç",price:45,damage:2,defense:1,speed:"Orta",desc:"2 hasar · 1 savunma · Orta saldırı hızı"},
+      {id:"elderOakBow",name:"Ulu Ağaç Yayı",type:"Yay",price:66,damage:4,defense:0,speed:"Yavaş",desc:"4 hasar · Yavaş saldırı"},
+      {id:"rapidCrossbow",name:"Seri Tetik Arbalet",type:"Arbalet",price:64,damage:2,defense:0,speed:"Seri",desc:"2 hasar · Seri saldırı"}
     ];
     const magicCatalog=[
       {id:"vial",name:"Kızıl Şifa İksiri",type:"İksir",price:24,desc:"18 can yeniler",effect:"health",amount:18},
@@ -385,9 +385,14 @@
       if(state.gold<stock.price){feedback.textContent="Bu ürün için yeterli altının yok.";return}
       state.gold-=stock.price;stock.stock--;
       state.inventory[id]=(state.inventory[id]||0)+1;
+      if(merchant=== "equipment"){
+        state.equippedWeapon=id;
+        feedback.textContent=`${stock.name} satın alındı, aktif silah olarak kuşanıldı.`;
+      }else{
+        feedback.textContent=`${stock.name} satın alındı. Çantana ekledi.`;
+      }
       if(stock.effect==="health") state.health=Math.min(100,state.health+stock.amount);
       if(stock.effect==="mana") state.mana=Math.min(100,state.mana+stock.amount);
-      feedback.textContent=`${stock.name} satın alındı. Çantana ekledi.`;
       addLog(`Tüccar: ${stock.name} satın aldın.`);renderMerchantStock();update();
     }
     document.querySelectorAll("[data-inn]").forEach(button=>button.addEventListener("click",()=>{
@@ -575,8 +580,20 @@
       const action=activeEncounter.actions[index];
       let outcome="";
       if(action==="Saldır"&&activeEnemy){
-        if(activeEnemy.magicOnly){outcome=`${activeEnemy.name} iskeletimsidir; sıradan saldırı ona zarar vermez.`}
-        else{const damage=4+Math.floor(Math.random()*4);activeEnemy.currentHealth=Math.max(0,activeEnemy.currentHealth-damage);outcome=`${activeEnemy.name}'e ${damage} fiziksel hasar verdin. Kalan can: ${activeEnemy.currentHealth}/${activeEnemy.health}.`}
+        if(activeEnemy.magicOnly){outcome=`${activeEnemy.name} büyüye karşıdır; sıradan saldırı ona zarar vermez.`}
+        else{
+          const weapon=equipmentCatalog.find(item=>item.id===state.equippedWeapon);
+          const attacks=weapon?.speed=== "Seri"?2:1;
+          let totalDamage=0;
+          for(let hit=0;hit<attacks&&activeEnemy.currentHealth>0;hit++){
+            const damage=(weapon?.damage??4)+Math.floor(Math.random()*2);
+            activeEnemy.currentHealth=Math.max(0,activeEnemy.currentHealth-damage);
+            totalDamage+=damage;
+          }
+          outcome=weapon
+            ?`${activeEnemy.name}'e ${weapon.name} ile ${totalDamage} fiziksel hasar verdin${attacks===2?" (seri iki saldırı)":""}. Kalan can: ${activeEnemy.currentHealth}/${activeEnemy.health}.`
+            :`${activeEnemy.name}'e ${totalDamage} fiziksel hasar verdin. Kalan can: ${activeEnemy.currentHealth}/${activeEnemy.health}.`;
+        }
       }
       else if(action=== "Büyü Kullan"&&activeEnemy){if(state.mana>=10){state.mana-=10;const damage=8+Math.floor(Math.random()*5);activeEnemy.currentHealth=Math.max(0,activeEnemy.currentHealth-damage);outcome=`Büyüyle ${damage} hasar verdin. ${activeEnemy.name} canı: ${activeEnemy.currentHealth}/${activeEnemy.health}.`; }else{outcome="Yeterli büyün yok; büyü söndü."}}
       else if(action=== "Kaçın"||action==="İleri Git"||action==="Yoluna Bak"||action==="Dikkatlice Geç") {state.energy=Math.max(0,state.energy-8);outcome=`Dikkatlice geri çekildin; 8 enerji harcadın.`}
@@ -606,8 +623,16 @@
         }
         if(action=== "Saldır"||action=== "Büyü Kullan"){
           if(!(action=== "Saldır"&&activeEnemy.magicOnly)){
-            state.health=Math.max(1,state.health-activeEnemy.attack);
-            outcome+=` ${activeEnemy.name} karşı saldırdı; ${activeEnemy.attack} can kaybettin.`;
+            const weapon=equipmentCatalog.find(item=>item.id===state.equippedWeapon);
+            const defense=weapon?.defense??0;
+            const enemyAttacks=action=== "Saldır"&&weapon?.speed=== "Yavaş"?2:(action=== "Saldır"&&weapon?.speed=== "Orta"?1:(action=== "Saldır"&&weapon?.speed=== "Seri"?1:1));
+            let taken=0;
+            for(let attack=0;attack<enemyAttacks;attack++){
+              const damage=Math.max(1,activeEnemy.attack-defense);
+              state.health=Math.max(1,state.health-damage);
+              taken+=damage;
+            }
+            outcome+=` ${activeEnemy.name} karşı saldırdı${enemyAttacks===2?" (iki kez)":""}; toplam ${taken} can kaybettin.`;
           }
         }
         document.getElementById("encounterTitle").textContent=`${activeEnemy.name} Karşıda · ${activeEnemy.currentHealth}/${activeEnemy.health} Can`;
@@ -688,8 +713,15 @@
       document.querySelectorAll(".drawerGold").forEach(gold=>gold.textContent=state.gold);
       const friendItems=friends.length ? friends.map(friend=>`<div class="drawer-item"><div><strong>${friend}</strong><small>Hanın ortak masasında tanıştığın yol dostu</small></div><b>Dost</b></div>`).join("") : `<div class="drawer-item"><div><strong>Henüz yol dostun yok</strong><small>Hanın ortak masasına katılabilirsin</small></div></div>`;
       const purchasedCatalog=[...equipmentCatalog,...magicCatalog];
-      const purchasedItems=Object.entries(state.inventory).map(([id,count])=>{const item=purchasedCatalog.find(product=>product.id===id);return item?`<div class="drawer-item"><div><strong>${item.name}</strong><small>${item.type}</small></div><b>${count} adet</b></div>`:""}).join("");
-      document.getElementById("drawerInventory").innerHTML=`<div class="drawer-item"><div><strong>Ekmek</strong><small>Yol azığı</small></div><b>${state.bread} adet</b></div><div class="drawer-item"><div><strong>Şifa İksiri</strong><small>İyileştirici karışım</small></div><b>${state.potions} adet</b></div><div class="drawer-item"><div><strong>Gümüş Kılıç</strong><small>Başlangıç silahı</small></div><b>1 adet</b></div>${purchasedItems}${friendItems}`;
+      const purchasedItems=Object.entries(state.inventory).map(([id,count])=>{
+        const item=purchasedCatalog.find(product=>product.id===id);
+        if(!item)return "";
+        const stats=item.damage!==undefined?` · ${item.damage} hasar${item.defense?` · ${item.defense} savunma`:""} · ${item.speed} saldırı`:"";
+        const equipped=item.id===state.equippedWeapon?" · Aktif silah":"";
+        return `<div class="drawer-item"><div><strong>${item.name}</strong><small>${item.type}${stats}${equipped}</small></div><b>${count} adet</b></div>`;
+      }).join("");
+      const equippedWeapon=equipmentCatalog.find(item=>item.id===state.equippedWeapon);
+      document.getElementById("drawerInventory").innerHTML=`<div class="drawer-item"><div><strong>Ekmek</strong><small>Yol azığı</small></div><b>${state.bread} adet</b></div><div class="drawer-item"><div><strong>Şifa İksiri</strong><small>İyileştirici karışım</small></div><b>${state.potions} adet</b></div>${equippedWeapon?`<div class="drawer-item"><div><strong>${equippedWeapon.name}</strong><small>Aktif silah · ${equippedWeapon.damage} hasar${equippedWeapon.defense?` · ${equippedWeapon.defense} savunma`:""} · ${equippedWeapon.speed} saldırı</small></div><b>Kuşanılmış</b></div>`:"<div class=\"drawer-item\"><div><strong>Silahsız</strong><small>Bir ekipman satın alarak silah kuşanabilirsin</small></div></div>"}${purchasedItems}${friendItems}`;
     }
 
     function advanceDay(days=1){
