@@ -290,9 +290,9 @@
     </main>
     <main class="page-view" id="page-relations">
       <section class="list-page"><div class="kicker">Yol Arkadaşları</div><h2>İlişkiler</h2><p class="lead">Diyarın insanlarıyla kurduğun bağlar, yolculuğunun seyrini değiştirebilir.</p><div class="page-grid">
-        <article class="page-card" data-relation="Maela"><h3>Maela · Han Sahibi</h3><p>Keskin dilli, cömert bir han sahibi. Kasabada olup bitenleri herkesten önce duyar.</p><footer><span>Yakınlık: <b data-relation-level="Maela">Tanış</b></span><button data-talk="Maela">Bir söz söyle</button></footer></article>
+        <article class="page-card" data-relation="Maela"><h3>Maela · Han Sahibi</h3><p>Keskin dilli, cömert bir han sahibi. Kasabada olup bitenleri herkesten önce duyar.</p><footer><span>Yakınlık: <b data-relation-level="Maela">Yabancı</b></span><button data-talk="Maela">Bir söz söyle</button></footer></article>
         <article class="page-card" data-relation="Torven"><h3>Torven · Demirci</h3><p>Gümüşhisar'dan gelen usta bir cüce. İşine saygı duyan yolculara kapısı açık.</p><footer><span>Yakınlık: <b data-relation-level="Torven">Yabancı</b></span><button data-talk="Torven">Bir söz söyle</button></footer></article>
-        <article class="page-card" data-relation="Seren"><h3>Seren · İz Sürücü</h3><p>Ormanın işaretlerini okuyabilen sessiz bir gezgin. Kayıp kervan hakkında bilgi sahibi olabilir.</p><footer><span>Yakınlık: <b data-relation-level="Seren">Tanış</b></span><button data-talk="Seren">Bir söz söyle</button></footer></article>
+        <article class="page-card" data-relation="Seren"><h3>Seren · İz Sürücü</h3><p>Ormanın işaretlerini okuyabilen sessiz bir gezgin. Kayıp kervan hakkında bilgi sahibi olabilir.</p><footer><span>Yakınlık: <b data-relation-level="Seren">Yabancı</b></span><button data-talk="Seren">Bir söz söyle</button></footer></article>
         <article class="page-card" data-relation="Mira"><h3>Mira · Kara Elf Suikastçı</h3><p>Gölgelerden ayrılan sessiz bir kara elf. Hedefi asla telaşlı değil, gölgesi bile yokmuş gibi görünür.</p><footer><span>Yakınlık: <b data-relation-level="Mira">Yabancı</b></span><button data-talk="Mira">Bir söz söyle</button></footer></article>
         <article class="page-card" data-relation="Niru"><h3>Niru · Yüksek Elf Tapınakçı</h3><p>Eski kutsalların bekçisi. Karanlıkta bile sabırla duasını sürdürür ve iyileştirme büyülerine hâkimdir.</p><footer><span>Yakınlık: <b data-relation-level="Niru">Yabancı</b></span><button data-talk="Niru">Bir söz söyle</button></footer></article>
         <article class="page-card" data-relation="Danis"><h3>Danis · Cüce Demircisi</h3><p>Aşırı sevimli ve güzel bir demir ustası. Dökümcünün ateşinde bile neşeli, şakacı ve çalışkan görünür.</p><footer><span>Yakınlık: <b data-relation-level="Danis">Yabancı</b></span><button data-talk="Danis">Bir söz söyle</button></footer><div id="blacksmithWorkshop" class="crafting-workshop" hidden></div></article>
@@ -514,6 +514,16 @@
 
     const relationDetails={Maela:{city:"Kara Geçit",place:"han tezgâhında"},Torven:{city:"Gümüşhisar",place:"demirci dükkânında"},Seren:{city:null,place:"yol kenarında"},Mira:{city:"Ayışığı Limanı",place:"limanın gölgeli iskelelerinde"},Niru:{city:"Köktaç",place:"tapınak bahçesinde"},Danis:{city:"Gümüşhisar",place:"ateşli demirci ocaklarında"},Logh:{city:"Kara Geçit",place:"ahşap atölyesinde"}};
     const relationLevel=score=>score>=5?"Güvenilir dost":score>=3?"Yakın":score>=1?"Tanış":"Yabancı";
+    function renderRelations(){
+      Object.entries(state.relations).forEach(([name,score])=>{
+        const level=document.querySelector(`[data-relation-level="${name}"]`);
+        if(level)level.textContent=relationLevel(score);
+      });
+      const entries=Object.entries(state.relations).map(([name,score])=>`${name}: ${relationLevel(score)}`).join(" · ");
+      document.getElementById("relationCount").textContent=Object.values(state.relations).filter(score=>score>0).length;
+      document.getElementById("relationJournalText").textContent=entries||"Henüz kimseyle derin bir bağ kurmadın. Yol boyunca verdiğin sözleri tut ve güven kazan.";
+      return entries;
+    }
     document.querySelectorAll("[data-talk]").forEach(button=>button.addEventListener("click",()=>{
       const name=button.dataset.talk,detail=relationDetails[name],feedback=document.getElementById("relationFeedback");
       if(gameOver)return;
@@ -532,8 +542,7 @@
       addLog(`${name} ile konuştun; bağınız güçlendi.${extra}`);update();
     }));
     document.getElementById("openRelationJournal").addEventListener("click",()=>{
-      const entries=Object.entries(state.relations).map(([name,score])=>`${name}: ${relationLevel(score)}`).join(" · ");
-      document.getElementById("relationJournalText").textContent=entries;
+      const entries=renderRelations();
       document.getElementById("relationFeedback").textContent=`İlişki günlüğü: ${entries}.`;
     });
     let activeJob=null;
@@ -835,6 +844,7 @@
       const equippedWeapon=equipmentCatalog.find(item=>item.id===state.equippedWeapon);
       document.getElementById("drawerInventory").innerHTML=`<div class="drawer-item"><div><strong>Ekmek</strong><small>Yol azığı</small></div><b>${state.bread} adet</b></div><div class="drawer-item"><div><strong>Şifa İksiri</strong><small>İyileştirici karışım</small></div><b>${state.potions} adet</b></div>${equippedWeapon?`<div class="drawer-item"><div><strong>${equippedWeapon.name}</strong><small>Aktif silah · ${equippedWeapon.damage} hasar${equippedWeapon.defense?` · ${equippedWeapon.defense} savunma`:""} · ${equippedWeapon.speed} saldırı</small></div><b>Kuşanılmış</b></div>`:"<div class=\"drawer-item\"><div><strong>Silahsız</strong><small>Bir ekipman satın alarak silah kuşanabilirsin</small></div></div>"}${materialItems}${purchasedItems}${friendItems}`;
       renderCraftingWorkshops();
+      renderRelations();
     }
 
     function advanceDay(days=1){
