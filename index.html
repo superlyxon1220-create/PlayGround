@@ -41,6 +41,14 @@
     .day-seal { text-align:right; }
     .day-seal span { display:block; color:#c0b18d; font-size:11px; text-transform:uppercase; letter-spacing:.16em; }
     .day-seal strong { display:block; margin-top:3px; color:#fff3c9; font-size:18px; }
+    .drawer-toggle{width:42px;height:42px;flex:0 0 42px;border:1px solid rgba(183,154,97,.55);border-radius:3px;background:rgba(255,255,255,.035);color:#e8d39e;font-size:21px;cursor:pointer}
+    .drawer-toggle:hover{background:rgba(183,154,97,.14)}
+    .drawer-backdrop{position:fixed;inset:0;z-index:15;background:rgba(0,0,0,.62);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+    .drawer{position:fixed;z-index:16;inset:0 auto 0 0;width:min(360px,88vw);padding:22px;overflow:auto;background:linear-gradient(160deg,#201912,#0e1712 75%);border-right:1px solid #a88d5b;color:#eadcb8;box-shadow:18px 0 50px rgba(0,0,0,.55);transform:translateX(-105%);transition:transform .24s ease}
+    body.drawer-open .drawer-backdrop{opacity:1;visibility:visible}body.drawer-open .drawer{transform:translateX(0)}body.drawer-open{overflow:hidden}
+    .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid rgba(168,141,91,.38)}.drawer-head h2{margin:0;font-size:23px}.drawer-close{border:0;background:transparent;color:#c5b88f;font-size:25px;cursor:pointer}
+    .drawer-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}.drawer-tab{padding:11px 8px;border:1px solid #655939;border-radius:3px;background:rgba(255,255,255,.03);color:#bfb38f;font:700 13px Georgia,serif;cursor:pointer}.drawer-tab.active{border-color:#c19a55;color:#fff1c4;background:rgba(177,137,70,.16)}
+    .drawer-panel{display:none}.drawer-panel.active{display:block}.drawer-panel h3{margin:4px 0 6px;color:#fff1c9;font-size:20px}.drawer-note{margin:0 0 18px;color:#a99d80;font-size:12px;line-height:1.55}.drawer-gold{padding:10px 12px;margin-bottom:12px;border:1px solid rgba(187,163,111,.24);color:#d8c99e;font-size:13px}.drawer-gold b{color:#f0d48e}.drawer-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 10px;margin:8px 0;border:1px solid rgba(187,163,111,.2);background:rgba(255,255,255,.025);font-size:13px}.drawer-item small{display:block;margin-top:4px;color:#a99d80}.drawer-item b{color:#e1c989}.drawer-item button{padding:7px 10px;border:1px solid #80643c;border-radius:2px;background:#e4cf9d;color:#4a3924;font:700 11px Georgia,serif;cursor:pointer}.drawer-feedback{min-height:20px;margin-top:12px;color:#d9c17e;font-size:12px}
 
     main {
       display:grid; grid-template-columns:230px minmax(0,1fr) 220px; min-height:640px;
@@ -138,6 +146,7 @@
       header{height:72px;padding:0 14px}.sigil{width:38px;height:38px}.day-seal strong{font-size:15px} h1{font-size:18px}
       main{grid-template-columns:1fr}.left{display:grid;grid-template-columns:132px 1fr;align-items:center;padding:12px 14px;border-bottom:1px solid rgba(199,176,119,.22)}.profile{border:0;padding:0}.portrait{width:82px;height:82px}.portrait:after{font-size:35px;line-height:72px}.profile h2{font-size:15px}.profile p{display:none}.stats{padding:0 0 0 8px}.stat{margin:9px 0}.chapter{min-height:430px;padding:30px 22px}.chapter h2{font-size:27px}.story{font-size:16px}.right{grid-template-columns:1fr 1fr}.right .location{margin:10px 0}.right .inventory{grid-column:2}.item{padding:7px}.journal{margin-top:20px}.list-page{min-height:560px;padding:28px 18px}.list-page h2{font-size:28px}.page-grid{grid-template-columns:1fr}.page-card{padding:13px}.page-card footer{align-items:flex-start;flex-direction:column}.game-nav{bottom:8px;height:60px}.nav-btn{font-size:10px}.shell{padding-bottom:76px}
     }
+    @media(max-width:390px){header{padding:0 10px}.brand{gap:7px}.brand>.sigil{display:none}.day-seal span{font-size:9px}.day-seal strong{font-size:13px}}
   </style>
 </head>
 <body>
@@ -164,9 +173,31 @@
       </div>
     </div>
   </div>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="sideDrawer" aria-label="Gezgin menüsü" aria-hidden="true">
+    <div class="drawer-head"><h2>Gezginin Kesesi</h2><button class="drawer-close" id="closeDrawer" aria-label="Menüyü kapat">×</button></div>
+    <div class="drawer-tabs" role="tablist" aria-label="Gezgin menüsü">
+      <button class="drawer-tab active" id="merchantTab" role="tab" aria-selected="true" aria-controls="merchantPanel" data-drawer-tab="merchant">Tüccar</button>
+      <button class="drawer-tab" id="inventoryTab" role="tab" aria-selected="false" aria-controls="inventoryPanel" data-drawer-tab="inventory">Envanter</button>
+    </div>
+    <section class="drawer-panel active" id="merchantPanel" role="tabpanel" aria-labelledby="merchantTab">
+      <h3>Gezgin Tüccar</h3><p class="drawer-note">Yolculuğunu kolaylaştıracak erzak ve iksirler. Eşyalarını da yarı fiyatına satabilirsin.</p>
+      <div class="drawer-gold">Kesendeki altın: <b><span class="drawerGold">120</span> altın</b></div>
+      <div class="drawer-item"><div><strong>Ekmek</strong><small>Günlük yol azığı · Alış 8 / Satış 4 altın</small></div><button data-trade="buy" data-item="bread">Satın al</button></div>
+      <div class="drawer-item"><div><strong>Şifa İksiri</strong><small>Yol yorgunluğuna iyi gelir · Alış 22 / Satış 11 altın</small></div><button data-trade="buy" data-item="potions">Satın al</button></div>
+      <div class="drawer-item"><div><strong>Ekmek sat</strong><small>Çantandaki ekmekleri sat · 4 altın</small></div><button data-trade="sell" data-item="bread">Sat</button></div>
+      <div class="drawer-item"><div><strong>İksir sat</strong><small>Çantandaki iksirleri sat · 11 altın</small></div><button data-trade="sell" data-item="potions">Sat</button></div>
+      <div class="drawer-feedback" id="merchantFeedback" aria-live="polite"></div>
+    </section>
+    <section class="drawer-panel" id="inventoryPanel" role="tabpanel" aria-labelledby="inventoryTab" hidden>
+      <h3>Envanter</h3><p class="drawer-note">Yanında taşıdığın eşyalar ve erzaklar.</p>
+      <div class="drawer-gold">Kesendeki altın: <b><span class="drawerGold">120</span> altın</b></div>
+      <div class="drawer-inventory" id="drawerInventory"></div>
+    </section>
+  </aside>
   <div class="shell">
     <header>
-      <div class="brand"><div class="sigil">◆</div><div><h1>Gölge Yörükleri</h1><div class="subtitle">Kara Orman Günlükleri</div></div></div>
+      <div class="brand"><button class="drawer-toggle" id="openDrawer" aria-label="Gezgin menüsünü aç" aria-controls="sideDrawer" aria-expanded="false">☰</button><div class="sigil">◆</div><div><h1>Gölge Yörükleri</h1><div class="subtitle">Kara Orman Günlükleri</div></div></div>
       <div class="day-seal"><span>Krallığın Günü</span><strong id="dayTitle">1 · Baharbaşı</strong></div>
     </header>
     <main class="page-view active" id="page-adventure">
@@ -234,6 +265,33 @@
   </nav>
   <script>
     const state={day:1,gold:120,health:84,mana:68,bread:3,potions:2,race:"Ejderkin",gender:"Dişi",name:"Elara Vey"};
+    const drawer=document.getElementById("sideDrawer");
+    const openDrawer=()=>{document.body.classList.add("drawer-open");drawer.setAttribute("aria-hidden","false");document.getElementById("openDrawer").setAttribute("aria-expanded","true");document.getElementById("closeDrawer").focus()};
+    const closeDrawer=()=>{document.body.classList.remove("drawer-open");drawer.setAttribute("aria-hidden","true");document.getElementById("openDrawer").setAttribute("aria-expanded","false");document.getElementById("openDrawer").focus()};
+    document.getElementById("openDrawer").addEventListener("click",openDrawer);
+    document.getElementById("closeDrawer").addEventListener("click",closeDrawer);
+    document.getElementById("drawerBackdrop").addEventListener("click",closeDrawer);
+    document.addEventListener("keydown",event=>{if(event.key==="Escape"&&document.body.classList.contains("drawer-open"))closeDrawer()});
+    document.querySelectorAll(".drawer-tab").forEach(tab=>tab.addEventListener("click",()=>{
+      const target=tab.dataset.drawerTab;
+      document.querySelectorAll(".drawer-tab").forEach(other=>{const selected=other===tab;other.classList.toggle("active",selected);other.setAttribute("aria-selected",String(selected))});
+      document.querySelectorAll(".drawer-panel").forEach(panel=>{const selected=panel.id===`${target}Panel`;panel.classList.toggle("active",selected);panel.hidden=!selected});
+    }));
+    document.querySelectorAll("[data-trade]").forEach(button=>button.addEventListener("click",()=>{
+      const item=button.dataset.item, action=button.dataset.trade;
+      const prices={bread:{buy:8,sell:4},potions:{buy:22,sell:11}};
+      const names={bread:"Ekmek",potions:"Şifa İksiri"};
+      if(action==="buy"){
+        if(state.gold<prices[item].buy){document.getElementById("merchantFeedback").textContent="Bu alışveriş için yeterli altının yok.";return}
+        state.gold-=prices[item].buy;state[item]++;
+        document.getElementById("merchantFeedback").textContent=`${names[item]} satın aldın.`;
+      }else{
+        if(state[item]<1){document.getElementById("merchantFeedback").textContent=`Satacak ${names[item].toLocaleLowerCase("tr-TR")} kalmadı.`;return}
+        state[item]--;state.gold+=prices[item].sell;
+        document.getElementById("merchantFeedback").textContent=`${names[item]} sattın; kesene ${prices[item].sell} altın eklendi.`;
+      }
+      update();
+    }));
     document.querySelectorAll(".nav-btn").forEach(button=>button.addEventListener("click",()=>{
       const page=button.dataset.page;
       document.querySelectorAll(".nav-btn").forEach(nav=>nav.classList.toggle("active",nav===button));
@@ -287,6 +345,8 @@
       document.getElementById("manaBar").style.width=state.mana+"%";
       document.getElementById("bread").textContent=state.bread;
       document.getElementById("potions").textContent=state.potions;
+      document.querySelectorAll(".drawerGold").forEach(gold=>gold.textContent=state.gold);
+      document.getElementById("drawerInventory").innerHTML=`<div class="drawer-item"><div><strong>Ekmek</strong><small>Yol azığı</small></div><b>${state.bread} adet</b></div><div class="drawer-item"><div><strong>Şifa İksiri</strong><small>İyileştirici karışım</small></div><b>${state.potions} adet</b></div><div class="drawer-item"><div><strong>Gümüş Kılıç</strong><small>Başlangıç silahı</small></div><b>1 adet</b></div>`;
     }
     document.getElementById("passDay").addEventListener("click",()=>{
       state.day++;
