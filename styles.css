@@ -3,3 +3,60 @@
 @media(max-width:1050px){.main-content{padding:0 25px 30px}.home-grid{grid-template-columns:minmax(0,1fr) 255px;gap:15px}.welcome{font-size:30px}}
 @media(max-width:760px){.app-shell{display:block;padding-bottom:60px}.sidebar{display:flex;position:fixed;inset:0 auto 0 0;z-index:40;width:min(292px,86vw);height:100dvh;transform:translateX(-105%);visibility:hidden;transition:transform .24s ease,visibility .24s;overflow-y:auto;box-shadow:20px 0 60px #0009}.sidebar.open{transform:translateX(0);visibility:visible}.sidebar .brand{margin:0 9px 30px}.sidebar-backdrop{display:block;position:fixed;inset:0;z-index:35;background:#05080bd9;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.sidebar-backdrop.open{opacity:1;visibility:visible}body.menu-open{overflow:hidden}.mobile-menu-button{display:grid;place-items:center;flex:0 0 36px;height:36px;border:1px solid #3b454d;border-radius:8px;background:#1c232a;color:var(--gold2);font-size:17px;line-height:1}.topbar{gap:10px}.location{min-width:0;flex:1}.main-content{padding:0 17px 25px}.topbar{height:66px}.topbar-right{gap:8px}.date-pill{padding:7px 9px;font-size:9px}.home-grid{grid-template-columns:1fr}.right-column{grid-template-columns:1fr 1fr}.right-column .panel:nth-child(3){grid-column:1/-1}.welcome{font-size:29px}.hero{min-height:170px;padding:20px}.hero:after{right:5%;font-size:72px}.action-grid{gap:8px}.action-card{padding:11px;min-height:91px;gap:9px}.action-icon{flex-basis:29px;height:29px}.panel{padding:13px}.panel-heading h3{font-size:13px}.profile-grid,.world-grid,.market-grid{grid-template-columns:1fr}.wide-panel{grid-column:auto}.view-header h1{font-size:28px}.mobile-footer{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;justify-content:space-between;padding:13px 18px calc(13px + env(safe-area-inset-bottom));background:#171c22;border-top:1px solid #ffffff12;color:#b5a16f;font-size:9px;font-weight:700;letter-spacing:.1em}.mobile-footer span+span{color:#69747b;font-size:8px}.journal-entry{font-size:10px}}
 @media(max-width:420px){.right-column{grid-template-columns:1fr}.right-column .panel:nth-child(3){grid-column:auto}.welcome{font-size:26px}.intro{font-size:11px}.action-card small{font-size:9px}.hero h2{font-size:20px}.date-pill{font-size:8px}.topbar-right{gap:6px}.location b{font-size:13px}}
+
+/* Yerel vektör illüstrasyonu: mevsim ve hava durumuna göre değişen Gümüşpınar. */
+.hero.scene-host{isolation:isolate;background:#26343a;padding:24px 26px;}
+.hero.scene-host::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#171c1feb 0%,#171c1fd9 39%,#171c1f50 72%,transparent 100%);pointer-events:none}
+.hero.scene-host::after{content:none}
+.scene-art{position:absolute;inset:0;width:100%;height:100%;z-index:0;}
+.scene-host .sky-top{stop-color:var(--sky-top)}
+.scene-host .sky-bottom{stop-color:var(--sky-bottom)}
+.scene-host .scene-sun{fill:var(--sun-color);opacity:.8;filter:drop-shadow(0 0 16px var(--sun-color))}
+.scene-host .scene-cloud{fill:var(--cloud-color);opacity:.45}
+.scene-host .cloud-two{opacity:.28}
+.scene-host .mountain.far{fill:var(--mountain-far)}
+.scene-host .mountain.near{fill:var(--mountain-near)}
+.scene-host .hill-back{fill:var(--hill-back)}
+.scene-host .hill-front{fill:var(--hill-front)}
+.scene-host .river{fill:url(#scene-river);opacity:.9}
+.scene-host .town{fill:var(--town-color)}
+.scene-host .town-roofs{fill:var(--roof-color)}
+.scene-host .town-windows{fill:#f6d89a;opacity:.8}
+.scene-host .tower{fill:var(--roof-color)}
+.scene-host .pines{fill:var(--tree-color)}
+.scene-host .trunks{fill:#433b32}
+.scene-host .weather-rain{fill:none;stroke:#c5d7d4;stroke-width:1.5;stroke-linecap:round;opacity:0}
+.scene-host .weather-snow{fill:#f1ead6;opacity:0}
+.scene-host .weather-mist{fill:#d7ddd3;opacity:0}
+.season-0{--sky-top:#526b71;--sky-bottom:#b6a77f;--sun-color:#f0d59c;--cloud-color:#d0d6c8;--mountain-far:#536166;--mountain-near:#455a54;--hill-back:#49634f;--hill-front:#334c3e;--town-color:#665e4e;--roof-color:#8d7050;--tree-color:#263e37}
+.season-1{--sky-top:#385e69;--sky-bottom:#c09b67;--sun-color:#f5d58a;--cloud-color:#cbd2c6;--mountain-far:#52676b;--mountain-near:#3e5656;--hill-back:#526947;--hill-front:#3e543a;--town-color:#756249;--roof-color:#a17c4e;--tree-color:#294438}
+.season-2{--sky-top:#414d5b;--sky-bottom:#ba8865;--sun-color:#f0c17c;--cloud-color:#d0c1ad;--mountain-far:#5c6264;--mountain-near:#4d574e;--hill-back:#756348;--hill-front:#514735;--town-color:#70604c;--roof-color:#9c6847;--tree-color:#594638}
+.season-3{--sky-top:#303e50;--sky-bottom:#87949a;--sun-color:#e7e1cf;--cloud-color:#c0c9cc;--mountain-far:#697981;--mountain-near:#526873;--hill-back:#60716f;--hill-front:#3c555c;--town-color:#59616a;--roof-color:#687783;--tree-color:#344950}
+.weather-1 .scene-cloud{opacity:.78}
+.weather-1 .scene-sun{opacity:.48}
+.weather-2 .scene-cloud{opacity:.9}
+.weather-2 .scene-sun{opacity:.28}
+.weather-2 .weather-rain{opacity:.56}
+.weather-3 .scene-cloud{opacity:.58}
+.weather-3 .cloud-one{transform:translateX(-28px)}
+.weather-3 .cloud-two{transform:translateX(23px)}
+.weather-4 .scene-cloud{opacity:.52}
+.weather-4 .weather-mist{opacity:.2}
+.season-3 .weather-snow{opacity:.88}
+.season-3.weather-2 .weather-rain{opacity:.22}
+.season-3.weather-2 .weather-snow{opacity:.75}
+.hero.scene-host .hero-content{z-index:2;text-shadow:0 1px 10px #10141680}
+.npc-avatar.npc-portrait{position:relative;flex:0 0 42px;width:42px;height:42px;overflow:hidden;border:1px solid #c9b47c55;background:radial-gradient(circle at 50% 25%,var(--portrait-light),var(--portrait-dark) 74%);box-shadow:0 3px 10px #0005}
+.npc-portrait svg{display:block;width:100%;height:100%}
+.npc-portrait .portrait-cloak{fill:var(--portrait-cloak)}
+.npc-portrait .portrait-ears{fill:var(--portrait-skin);stroke:var(--portrait-shadow);stroke-width:.7}
+.npc-portrait .portrait-face{fill:var(--portrait-skin);stroke:var(--portrait-shadow);stroke-width:.7}
+.npc-portrait .portrait-hair{fill:var(--portrait-hair)}
+.npc-portrait .portrait-eyes{fill:none;stroke:#302a27;stroke-width:1.5;stroke-linecap:round}
+.npc-portrait .portrait-detail{fill:none;stroke:#81554b;stroke-width:1;stroke-linecap:round}
+.portrait-mira{--portrait-light:#728878;--portrait-dark:#273d3c;--portrait-cloak:#b29258;--portrait-skin:#d3b18c;--portrait-shadow:#8f6c59;--portrait-hair:#41373f}
+.portrait-borin{--portrait-light:#817353;--portrait-dark:#38362e;--portrait-cloak:#755b46;--portrait-skin:#c99d76;--portrait-shadow:#815d4b;--portrait-hair:#b8a381}
+.portrait-sena{--portrait-light:#6f8077;--portrait-dark:#354447;--portrait-cloak:#708b78;--portrait-skin:#e0b995;--portrait-shadow:#9d715b;--portrait-hair:#593e32}
+.portrait-luth{--portrait-light:#93785a;--portrait-dark:#433c36;--portrait-cloak:#8d654c;--portrait-skin:#c99472;--portrait-shadow:#805743;--portrait-hair:#282b29}
+@media(max-width:760px){.hero.scene-host{padding:20px;min-height:170px}.hero.scene-host::before{background:linear-gradient(90deg,#171c1fed 0%,#171c1fcf 55%,#171c1f44 100%)}.npc-avatar.npc-portrait{flex-basis:38px;width:38px;height:38px}}
+@media(prefers-reduced-motion:no-preference){.scene-host .scene-sun{animation:sun-glimmer 7s ease-in-out infinite alternate}@keyframes sun-glimmer{to{opacity:.58;filter:drop-shadow(0 0 23px var(--sun-color))}}}
