@@ -140,6 +140,7 @@
     .nav-btn { border:0;border-right:1px solid rgba(168,141,91,.18);background:transparent;color:#a99d80;font:700 11px Georgia,serif;cursor:pointer;letter-spacing:.04em; }
     .nav-btn:last-child{border-right:0}.nav-btn span{display:block;font-size:18px;margin-bottom:3px;font-weight:400}.nav-btn.active{color:#fff1c9;background:linear-gradient(rgba(177,137,70,.16),rgba(177,137,70,.05));border-radius:3px}
     .page-view { display:none }.page-view.active{display:grid}.list-page{grid-column:1/-1;width:100%;min-height:640px;padding:38px 44px;background:rgba(248,237,207,.97);color:#514633}.list-page h2{margin:6px 0 8px;font-size:32px}.list-page>.lead{margin:0 0 25px;color:#77613d}.page-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.page-card{border:1px solid #aa966c;background:rgba(255,255,255,.28);padding:16px;border-radius:3px}.page-card h3{margin:0 0 7px;color:#3e3527;font-size:17px}.page-card p{margin:0;color:#74664c;font-size:13px;line-height:1.55}.page-card footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:10px;border-top:1px dotted #b0a080;font-size:12px}.page-card b{color:#8f2924}.page-card button{border:1px solid #80643c;border-radius:2px;background:#e4cf9d;color:#4a3924;padding:7px 10px;font:700 11px Georgia,serif;cursor:pointer}.page-card button:hover{background:#d7bd80}
+    .job-panel{grid-column:1/-1;border:1px solid #80643c;background:rgba(141,107,55,.08);padding:16px;margin-top:4px}.job-panel h3{margin:0 0 7px;font-size:18px}.job-panel p{margin:0 0 12px;font-size:14px}.job-actions{display:flex;flex-wrap:wrap;gap:8px}.job-actions button{border:1px solid #80643c;background:#e4cf9d;color:#4a3924;padding:8px 11px;font:700 12px Georgia,serif;cursor:pointer}.job-actions .job-abandon{margin-left:auto;border-color:#8f2924;color:#8f2924;background:transparent}
 
     @media(max-width:850px) {
       .shell{width:min(700px,calc(100% - 20px));margin:10px auto}.subtitle{display:none}
@@ -246,10 +247,11 @@
     </main>
     <main class="page-view" id="page-jobs">
       <section class="list-page"><div class="kicker">Yolunu Seç</div><h2>İşler</h2><p class="lead">Altın, ün ve yeni izler kazanmak için diyarın taleplerini incele.</p><div class="page-grid">
-        <article class="page-card"><h3>Kayıp Kervan</h3><p>Kara Geçit'in kuzeyinde bir tüccar kafilesi iz bırakmadan kayboldu. Yol kenarındaki izler ormana uzanıyor.</p><footer><span>Ödül: <b>35 altın</b> · Tehlike: Orta</span><button>Görev ayrıntısı</button></footer></article>
-        <article class="page-card"><h3>Şifalı Otlar</h3><p>Şifacı, bataklık kıyısından üç demet ay ışığı otu istiyor. Gece yaratıklarına karşı dikkatli ol.</p><footer><span>Ödül: <b>18 altın</b> · Tehlike: Düşük</span><button>Görev ayrıntısı</button></footer></article>
-        <article class="page-card"><h3>Rünlü Taş Kurt</h3><p>Eski mezarlıkta görülen taş yaratığın göğsündeki rünü incele ve köyü tehditten kurtar.</p><footer><span>Ödül: <b>60 altın</b> · Tehlike: Yüksek</span><button>Görev ayrıntısı</button></footer></article>
-        <article class="page-card"><h3>Han İçin Erzak</h3><p>Yol üstündeki hana ekmek ve kuru et taşı. Bu iş, yolculuk öncesi güvenli bir kazanç sağlar.</p><footer><span>Ödül: <b>12 altın</b> · Tehlike: Düşük</span><button>Görev ayrıntısı</button></footer></article>
+        <article class="page-card" data-job="caravan"><h3>Kayıp Kervan</h3><p>Kara Geçit'in kuzeyinde bir tüccar kafilesi iz bırakmadan kayboldu. Yol kenarındaki izler ormana uzanıyor.</p><footer><span>Ödül: <b>35 altın</b> · Tehlike: Orta</span><button>Görevi seç</button></footer></article>
+        <article class="page-card" data-job="herbs"><h3>Şifalı Otlar</h3><p>Şifacı, bataklık kıyısından üç demet ay ışığı otu istiyor. Gece yaratıklarına karşı dikkatli ol.</p><footer><span>Ödül: <b>18 altın</b> · Tehlike: Düşük</span><button>Görevi seç</button></footer></article>
+        <article class="page-card" data-job="stonewolf"><h3>Rünlü Taş Kurt</h3><p>Eski mezarlıkta görülen taş yaratığın göğsündeki rünü incele ve köyü tehditten kurtar.</p><footer><span>Ödül: <b>60 altın</b> · Tehlike: Yüksek</span><button>Görevi seç</button></footer></article>
+        <article class="page-card" data-job="provisions"><h3>Han İçin Erzak</h3><p>Yol üstündeki hana ekmek ve kuru et taşı. Bu iş, yolculuk öncesi güvenli bir kazanç sağlar.</p><footer><span>Ödül: <b>12 altın</b> · Tehlike: Düşük</span><button>Görevi seç</button></footer></article>
+        <div class="job-panel" id="jobPanel" hidden></div>
       </div></section>
     </main>
     <main class="page-view" id="page-cities">
@@ -370,9 +372,91 @@
       document.querySelectorAll(".nav-btn").forEach(nav=>nav.classList.toggle("active",nav===button));
       document.querySelectorAll(".page-view").forEach(view=>view.classList.toggle("active",view.id===`page-${page}`));
     }));
-    document.querySelectorAll(".page-card button:not([data-travel])").forEach(button=>button.addEventListener("click",()=>{
-      const card=button.closest(".page-card");
-      alert(`${card.querySelector("h3").textContent}\n\n${card.querySelector("p").textContent}`);
+    let activeJob=null;
+    const jobs={
+      caravan:{title:"Kayıp Kervan",reward:35,steps:[
+        {text:"Kervanın kuzey yolundaki ilk tekerlek izini incele.",choices:["İzleri izle","Kuzeye ayraçtan git"]},
+        {text:"İki yolun kesiştiği yerde kuru otların altındaki izi bul.",choices:["İzcinin işaretine dön","Ormanın içine sap"]},
+        {text:"Kervanın terk edilmiş son arabasına yaklaş.",choices:["Sandıkları kontrol et","Önce altını ara"]}
+      ]},
+      herbs:{title:"Şifalı Otlar",reward:18,steps:[
+        {text:"Bataklık kıyısındaki sazların arasından yürümelisin.",choices:["Saz yolunu izle","Kuru taşa geç"]},
+        {text:"Ay ışığı otları gölcüğün soğuk kıyısında yetişir.",choices:["Su kıyısını tara","Kısa keskin yol"]},
+        {text:"Üç demeti ısırganlık ve öze dokunmadan topla.",choices:["Köklere dikkatle dokun","Otları hızla kopar"]}
+      ]},
+      stonewolf:{title:"Rünlü Taş Kurt",reward:60,steps:[
+        {text:"Eski mezarlığın taşlarını sırasıyla geç.",choices:["Taş yolu izle","Mezarların içinden geç"]},
+        {text:"Rünlü kurt göğsü açık, gözleri kapalı bekliyor.",choices:["Rünü aydınlıkta incele","Göğsüne dokun"]},
+        {text:"Kurt uyanmadan rünün anlamını çözmeye çalış.",choices:["Rünü sessizce ezberle","Rünü kazıyarak al"]}
+      ]},
+      provisions:{title:"Han İçin Erzak",reward:12,steps:[
+        {text:"Han yolunda sağlam ekmek çuvallarını topla.",choices:["Taş köprüyü geç","Hızlı kestirme yol"]},
+        {text:"Kuru eti değirmene varmadan korumak gerekir.",choices:["Nehrin kıyısını izle","Kısa ağaç yol"]},
+        {text:"Hana yaklaşırken sandıkları dizeye oturt.",choices:["Han kapısına doğru ilerle","Çitlerin arasından dolan"]}
+      ]}
+    };
+
+    function renderJobPanel(){
+      const panel=document.getElementById("jobPanel");
+      if(!activeJob){panel.hidden=true;panel.innerHTML="";return}
+      const job=jobs[activeJob.id],step=job.steps[activeJob.step];
+      panel.hidden=false;
+      panel.innerHTML=`<h3>${job.title}</h3><p>${step.text}</p><div class="job-actions">${step.choices.map((choice,index)=>`<button data-job-choice="${index}">${choice}</button>`).join("")}<button class="job-abandon" data-job-abandon>Bırak</button></div>`;
+      panel.querySelectorAll("[data-job-choice]").forEach(button=>button.addEventListener("click",()=>advanceJob(Number(button.dataset.jobChoice),button.textContent)));
+      panel.querySelector("[data-job-abandon]").addEventListener("click",()=>{
+        addLog(`${job.title} görevinden çekildin.`);activeJob=null;updateJobCards();renderJobPanel();
+      });
+    }
+
+    function advanceJob(choice,label){
+      const job=jobs[activeJob.id],stepIndex=activeJob.step;
+      const wrong=choice!==0;
+      if(wrong){
+        activeJob.risk++;
+        state.health=Math.max(1,state.health-(8+stepIndex*3));
+        addLog(`${job.title}: yolu takip ederken beklenmedik bir iz kaybettin.`);
+      }else{
+        activeJob.risk=Math.max(0,activeJob.risk-1);
+        addLog(`${job.title}: ${label} — yolun sesiyle devam ettin.`);
+      }
+      activeJob.step++;
+      if(activeJob.step>=job.steps.length){
+        if(activeJob.risk>=2){
+          const lost=Math.min(10,job.reward);
+          state.gold+=Math.max(0,job.reward-lost);
+          document.getElementById("story").textContent=`${job.title} görevini tamamladın; ancak işaretleri izleyemeyişin bedeli ağır oldu.`;
+          addLog(`${job.title} tamamlandı; ödülde eksilme oldu.`);
+        }else{
+          state.gold+=job.reward;
+          document.getElementById("story").textContent=`${job.title} görevini başarıyla tamamladın.`;
+          addLog(`${job.title} tamamlandı; ${job.reward} altın kazandın.`);
+        }
+        activeJob=null;
+      }
+      updateJobCards();renderJobPanel();update();
+    }
+
+    function updateJobCards(){
+      document.querySelectorAll("[data-job]").forEach(card=>{
+        const button=card.querySelector("button");
+        if(activeJob){
+          const selected=card.dataset.job===activeJob.id;
+          button.disabled=!selected;
+          button.textContent=selected?"Görev sürüyor":"Kilitli";
+          card.style.opacity=selected?"1":".58";
+        }else{
+          button.disabled=false;button.textContent="Görevi seç";card.style.opacity="1";
+        }
+      });
+    }
+
+    document.querySelectorAll("[data-job]").forEach(card=>card.querySelector("button").addEventListener("click",()=>{
+      if(activeJob)return;
+      const id=card.dataset.job;
+      activeJob={id,step:0,risk:0};
+      document.getElementById("story").textContent=`${jobs[id].title} görevi başladı. Yolunu seçerek ilerle.`;
+      addLog(`${jobs[id].title} görevi alındı.`);
+      updateJobCards();renderJobPanel();
     }));
     const enemies=[
       {name:"Ölüler",health:10,attack:2,magicOnly:false},
