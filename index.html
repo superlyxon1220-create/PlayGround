@@ -47,7 +47,7 @@
     .drawer{position:fixed;z-index:16;inset:0 auto 0 0;width:min(360px,88vw);padding:22px;overflow:auto;background:linear-gradient(160deg,#201912,#0e1712 75%);border-right:1px solid #a88d5b;color:#eadcb8;box-shadow:18px 0 50px rgba(0,0,0,.55);transform:translateX(-105%);transition:transform .24s ease}
     body.drawer-open .drawer-backdrop{opacity:1;visibility:visible}body.drawer-open .drawer{transform:translateX(0)}body.drawer-open{overflow:hidden}
     .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid rgba(168,141,91,.38)}.drawer-head h2{margin:0;font-size:23px}.drawer-close{border:0;background:transparent;color:#c5b88f;font-size:25px;cursor:pointer}
-    .drawer-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}.drawer-tab{padding:11px 8px;border:1px solid #655939;border-radius:3px;background:rgba(255,255,255,.03);color:#bfb38f;font:700 13px Georgia,serif;cursor:pointer}.drawer-tab.active{border-color:#c19a55;color:#fff1c4;background:rgba(177,137,70,.16)}
+    .drawer-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px 0}.drawer-tab{padding:10px 5px;border:1px solid #655939;border-radius:3px;background:rgba(255,255,255,.03);color:#bfb38f;font:700 12px Georgia,serif;cursor:pointer}.drawer-tab.active{border-color:#c19a55;color:#fff1c4;background:rgba(177,137,70,.16)}
     .drawer-panel{display:none}.drawer-panel.active{display:block}.drawer-panel h3{margin:4px 0 6px;color:#fff1c9;font-size:20px}.drawer-note{margin:0 0 18px;color:#a99d80;font-size:12px;line-height:1.55}.drawer-gold{padding:10px 12px;margin-bottom:12px;border:1px solid rgba(187,163,111,.24);color:#d8c99e;font-size:13px}.drawer-gold b{color:#f0d48e}.drawer-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 10px;margin:8px 0;border:1px solid rgba(187,163,111,.2);background:rgba(255,255,255,.025);font-size:13px}.drawer-item small{display:block;margin-top:4px;color:#a99d80}.drawer-item b{color:#e1c989}.drawer-item button{padding:7px 10px;border:1px solid #80643c;border-radius:2px;background:#e4cf9d;color:#4a3924;font:700 11px Georgia,serif;cursor:pointer}.drawer-feedback{min-height:20px;margin-top:12px;color:#d9c17e;font-size:12px}
 
     main {
@@ -183,6 +183,8 @@
     <div class="drawer-tabs" role="tablist" aria-label="Gezgin menüsü">
       <button class="drawer-tab active" id="merchantTab" role="tab" aria-selected="true" aria-controls="merchantPanel" data-drawer-tab="merchant">Tüccar</button>
       <button class="drawer-tab" id="inventoryTab" role="tab" aria-selected="false" aria-controls="inventoryPanel" data-drawer-tab="inventory">Envanter</button>
+      <button class="drawer-tab" id="innTab" role="tab" aria-selected="false" aria-controls="innPanel" data-drawer-tab="inn">Han</button>
+      <button class="drawer-tab" id="huntingTab" role="tab" aria-selected="false" aria-controls="huntingPanel" data-drawer-tab="hunting">Avlanma</button>
     </div>
     <section class="drawer-panel active" id="merchantPanel" role="tabpanel" aria-labelledby="merchantTab">
       <h3>Gezgin Tüccar</h3><p class="drawer-note">Yolculuğunu kolaylaştıracak erzak ve iksirler. Eşyalarını da yarı fiyatına satabilirsin.</p>
@@ -197,6 +199,19 @@
       <h3>Envanter</h3><p class="drawer-note">Yanında taşıdığın eşyalar ve erzaklar.</p>
       <div class="drawer-gold">Kesendeki altın: <b><span class="drawerGold">120</span> altın</b></div>
       <div class="drawer-inventory" id="drawerInventory"></div>
+    </section>
+    <section class="drawer-panel" id="innPanel" role="tabpanel" aria-labelledby="innTab" hidden>
+      <h3>Kara Lambalar Hanı</h3><p class="drawer-note">Çatılı bir masa, sıcak çorba ve yolunla ilgilenecek yeni yüzler.</p>
+      <div class="drawer-item"><div><strong>Sıcak Uyku</strong><small>12 altın · 25 enerji yeniler</small></div><button data-inn="rest">Dinlen</button></div>
+      <div class="drawer-item"><div><strong>Şifalı Çorba</strong><small>18 altın · 15 can ve 10 enerji yeniler</small></div><button data-inn="soup">İç</button></div>
+      <div class="drawer-item"><div><strong>Ortak Masaya Katıl</strong><small>Bedava · Yeni dostlar çıkabilir</small></div><button data-inn="companions">Sohbet et</button></div>
+      <div class="drawer-feedback" id="innFeedback" aria-live="polite"></div>
+    </section>
+    <section class="drawer-panel" id="huntingPanel" role="tabpanel" aria-labelledby="huntingTab" hidden>
+      <h3>Kara Orman Avı</h3><p class="drawer-note">Az bir enerji harcayarak avlan, yara veya taze güç bul.</p>
+      <div class="drawer-item"><div><strong>Orman İzini Takip Et</strong><small>12 enerji · Can veya enerji kazancı</small></div><button data-hunt="hunt">Avlan</button></div>
+      <div class="drawer-item"><div><strong>Göl Kenarında Bekle</strong><small>8 enerji · Hafif av şansı</small></div><button data-hunt="wait">Bekle</button></div>
+      <div class="drawer-feedback" id="huntingFeedback" aria-live="polite"></div>
     </section>
   </aside>
   <div class="shell">
@@ -304,6 +319,7 @@
       document.querySelectorAll(".drawer-tab").forEach(other=>{const selected=other===tab;other.classList.toggle("active",selected);other.setAttribute("aria-selected",String(selected))});
       document.querySelectorAll(".drawer-panel").forEach(panel=>{const selected=panel.id===`${target}Panel`;panel.classList.toggle("active",selected);panel.hidden=!selected});
     }));
+    const friends=[];
     document.querySelectorAll("[data-trade]").forEach(button=>button.addEventListener("click",()=>{
       const item=button.dataset.item, action=button.dataset.trade;
       const prices={bread:{buy:8,sell:4},potions:{buy:22,sell:11}};
@@ -317,6 +333,36 @@
         state[item]--;state.gold+=prices[item].sell;
         document.getElementById("merchantFeedback").textContent=`${names[item]} sattın; kesene ${prices[item].sell} altın eklendi.`;
       }
+      update();
+    }));
+    document.querySelectorAll("[data-inn]").forEach(button=>button.addEventListener("click",()=>{
+      const action=button.dataset.inn, feedback=document.getElementById("innFeedback");
+      let message="";
+      if(action=== "rest"){
+        if(state.gold<12){message="Sıcak uyku için 12 altının yok."}
+        else if(state.energy>=100){message="Zaten tamamen dinçsin."}
+        else{state.gold-=12;const gain=Math.min(25,100-state.energy);state.energy+=gain;message=`12 altına sıcacık yatağa uzandın; ${gain} enerji kazandın.`}
+      }else if(action=== "soup"){
+        if(state.gold<18){message="Şifalı çorba için 18 altının yok."}
+        else if(state.health>=100&&state.energy>=100){message="Canın ve enerjin zaten tam."}
+        else{state.gold-=18;const healthGain=Math.min(15,100-state.health),energyGain=Math.min(10,100-state.energy);state.health+=healthGain;state.energy+=energyGain;message=`Şifalı çorba içtin; ${healthGain} can ve ${energyGain} enerji kazandın.`}
+      }else{
+        const companions=["Demirci Arel","Avcı Mera","Kara Çarşının Rün Ustası","Gezgin Bilge Kael"];
+        if(Math.random()<.55){const friend=companions[Math.floor(Math.random()*companions.length)];if(!friends.includes(friend)){friends.push(friend);message=`Masada ${friend} ile tanıştın. Yeni bir yol dostu kazandın.`}else{state.mana=Math.min(100,state.mana+8);message=`${friend} eski sohbetini sürdürdü; 8 büyü kazandın.`}}else{state.energy=Math.min(100,state.energy+5);message="Sohbet sana yolun hafifleyişini hatırlattı; 5 enerji kazandın."}
+      }
+      feedback.textContent=message;
+      if(message) addLog(`Han: ${message}`);
+      update();
+    }));
+    document.querySelectorAll("[data-hunt]").forEach(button=>button.addEventListener("click",()=>{
+      const action=button.dataset.hunt, cost=action=== "hunt"?12:8, feedback=document.getElementById("huntingFeedback");
+      if(state.energy<cost){feedback.textContent=`Avlanmak için en az ${cost} enerji gerekiyor.`;return}
+      state.energy-=cost;
+      let message="";
+      if(Math.random()<.48){const healthGain=action=== "hunt"?12+Math.floor(Math.random()*11):8+Math.floor(Math.random()*7);const gain=Math.min(healthGain,100-state.health);state.health+=gain;message=gain>0?`Avı pişirdin ve ${gain} can yeniledin.`:"Avı buldun ama canın zaten dolu."}
+      else{const energyGain=action=== "hunt"?8+Math.floor(Math.random()*11):5+Math.floor(Math.random()*6);const gain=Math.min(energyGain,100-state.energy);state.energy+=gain;message=gain>0?`Avın sayesinde dinçleşip ${gain} enerji kazandın.`:"Av başarılıydı; ancak enerjin zaten doluydu."}
+      feedback.textContent=message;
+      addLog(`Avlanma: ${message}`);
       update();
     }));
     document.querySelectorAll(".nav-btn").forEach(button=>button.addEventListener("click",()=>{
@@ -433,7 +479,8 @@
       document.getElementById("bread").textContent=state.bread;
       document.getElementById("potions").textContent=state.potions;
       document.querySelectorAll(".drawerGold").forEach(gold=>gold.textContent=state.gold);
-      document.getElementById("drawerInventory").innerHTML=`<div class="drawer-item"><div><strong>Ekmek</strong><small>Yol azığı</small></div><b>${state.bread} adet</b></div><div class="drawer-item"><div><strong>Şifa İksiri</strong><small>İyileştirici karışım</small></div><b>${state.potions} adet</b></div><div class="drawer-item"><div><strong>Gümüş Kılıç</strong><small>Başlangıç silahı</small></div><b>1 adet</b></div>`;
+      const friendItems=friends.length ? friends.map(friend=>`<div class="drawer-item"><div><strong>${friend}</strong><small>Hanın ortak masasında tanıştığın yol dostu</small></div><b>Dost</b></div>`).join("") : `<div class="drawer-item"><div><strong>Henüz yol dostun yok</strong><small>Hanın ortak masasına katılabilirsin</small></div></div>`;
+      document.getElementById("drawerInventory").innerHTML=`<div class="drawer-item"><div><strong>Ekmek</strong><small>Yol azığı</small></div><b>${state.bread} adet</b></div><div class="drawer-item"><div><strong>Şifa İksiri</strong><small>İyileştirici karışım</small></div><b>${state.potions} adet</b></div><div class="drawer-item"><div><strong>Gümüş Kılıç</strong><small>Başlangıç silahı</small></div><b>1 adet</b></div>${friendItems}`;
     }
     document.getElementById("passDay").addEventListener("click",()=>{
       state.day++;
