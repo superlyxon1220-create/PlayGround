@@ -18,10 +18,11 @@
       <a class="brand" href="#" aria-label="Yol Ayrımı ana sayfa"><span class="brand-mark">✳</span><span>YOL AYRIMI<small>AVARRA'DA BİR ÖMÜR</small></span></a>
       <div class="side-label">YAŞAMIN</div>
       <nav class="main-nav" aria-label="Ana menü">
-        <button class="nav-item active" data-view="gunluk"><span>⌂</span> Günlük <b>01</b></button>
-        <button class="nav-item" data-view="yasam"><span>♧</span> Yaşamım</button>
-        <button class="nav-item" data-view="dunya"><span>✧</span> Dünya</button>
-        <button class="nav-item" data-view="pazar"><span>◇</span> Pazar <i class="nav-dot"></i></button>
+        <button class="nav-item active" data-view="gunluk"><span>⌂</span> Ana Sayfa</button>
+        <button class="nav-item" data-view="etkilesimler"><span>✦</span> Etkileşimler</button>
+        <button class="nav-item" data-view="envanter"><span>▣</span> Envanter</button>
+        <button class="nav-item" data-view="iliski"><span>♡</span> İlişkiler</button>
+        <button class="nav-item" data-view="karakter"><span>♙</span> Karakter</button>
       </nav>
       <div class="sidebar-bottom">
         <div class="save-card"><span class="save-icon">◈</span><div><strong>Yolculuğun güvende</strong><small>İlerlemen bu cihazda saklanır</small></div><span class="save-status"></span></div>
@@ -34,7 +35,13 @@
     <main class="main-content">
       <header class="topbar"><button class="mobile-menu-button" id="mobile-menu-button" type="button" aria-label="Menüyü aç" aria-controls="app-sidebar" aria-expanded="false">☰</button><div class="location"><span class="location-pin">⌖</span><span><b id="location-name">Gümüşpınar</b><small id="weather-line">İlkbahar · Açık bir sabah</small></span></div><div class="topbar-right"><div class="date-pill"><span>◷</span><b id="date-label">İlkbahar, 1. gün</b></div><button class="avatar" id="profile-button" title="Karakter bilgileri">?</button></div></header>
       <div id="view-root"></div>
-      <footer class="mobile-footer"><span>✳ YOL AYRIMI</span><span>AVARRA'DA BİR ÖMÜR</span></footer>
+      <nav class="bottom-nav" aria-label="Mobil ana menü">
+        <button class="bottom-nav-item active" data-view="gunluk"><span>⌂</span><small>Ana Sayfa</small></button>
+        <button class="bottom-nav-item" data-view="etkilesimler"><span>✦</span><small>Etkileşimler</small></button>
+        <button class="bottom-nav-item" data-view="envanter"><span>▣</span><small>Envanter</small></button>
+        <button class="bottom-nav-item" data-view="iliski"><span>♡</span><small>İlişkiler</small></button>
+        <button class="bottom-nav-item" data-view="karakter"><span>♙</span><small>Karakter</small></button>
+      </nav>
     </main>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
