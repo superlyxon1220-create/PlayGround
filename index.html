@@ -100,17 +100,66 @@
     }
     .pass:hover { filter:brightness(1.08); } .pass:active { transform:translateY(3px); box-shadow:0 2px 0 #491816; }
 
+    .creator { position:fixed; z-index:20; inset:0; display:grid; place-items:center; padding:18px;
+      background:rgba(8,13,10,.88); backdrop-filter:blur(8px); }
+    .creator-card { width:min(920px,100%); max-height:calc(100vh - 36px); overflow:auto;
+      border:1px solid #a88d5b; border-radius:4px; background:linear-gradient(145deg,#201912,#0f1712);
+      color:#eadcb8; box-shadow:0 30px 80px #000; }
+    .creator-head { display:flex; align-items:center; justify-content:space-between; padding:20px 24px;
+      border-bottom:1px solid rgba(168,141,91,.38); }
+    .creator-head h2 { margin:0; font-size:24px; }.creator-head p { margin:5px 0 0;color:#a99d80;font-size:12px; }
+    .creator-body { display:grid; grid-template-columns:1fr 260px; gap:20px; padding:22px 24px 26px; }
+    .field-label { display:block;margin:0 0 9px;font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:#baaa82; }
+    .name-row { display:grid;grid-template-columns:1fr 150px;gap:10px;margin-bottom:18px; }
+    input[type=text] { width:100%;height:44px;border:1px solid #786847;border-radius:3px;padding:0 12px;
+      background:#15140f;color:#fff1c9;font:16px Georgia,serif;outline:none; }
+    input[type=text]:focus { border-color:#b99b5c;box-shadow:0 0 0 2px rgba(185,155,92,.12); }
+    .gender { display:flex;gap:8px; }.gender button,.race { border:1px solid #655939;border-radius:3px;background:rgba(255,255,255,.035);color:#bfb38f;cursor:pointer;font-family:Georgia,serif; }
+    .gender button { flex:1;height:44px; }.gender button.active,.race.active { border-color:#c19a55;color:#fff1c4;background:rgba(177,137,70,.16); }
+    .races { display:grid;grid-template-columns:repeat(3,1fr);gap:8px; }.race { min-height:82px;padding:9px;text-align:left; }
+    .race strong { display:block;font-size:15px;color:#e9dba9;margin-bottom:5px; }.race span { display:block;font-size:11px;line-height:1.35;color:#aa9f81; }
+    .trait { border:1px solid rgba(168,141,91,.32);border-radius:3px;padding:16px;background:rgba(0,0,0,.12); }
+    .trait em { display:block;color:#c2a968;font-size:11px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px; }
+    .trait h3 { margin:0 0 8px;color:#fff1c9;font-size:21px; }.trait p { min-height:110px;margin:0;color:#c1b696;font-size:13px;line-height:1.65; }
+    .start { width:100%;height:48px;margin-top:16px;border:1px solid #5a1d1b;border-radius:3px;background:linear-gradient(#9e3a30,#742722);
+      color:#fff1c9;font:bold 14px Georgia,serif;cursor:pointer;box-shadow:0 5px 0 #491816; }.start:active { transform:translateY(3px);box-shadow:0 2px 0 #491816; }
+    .creator.hidden { display:none; }
+
     @media(max-width:850px) {
       .shell{width:min(700px,calc(100% - 20px));margin:10px auto}.subtitle{display:none}
       main{grid-template-columns:170px 1fr}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:22px;border-top:1px solid rgba(220,190,125,.38);padding:18px 20px!important}.right .pass{grid-column:1/-1;width:100%;margin:10px 0 0}.right .panel-title{display:none}.chapter{padding:34px 28px}.chapter h2{font-size:28px}
     }
     @media(max-width:590px) {
+      .creator-body{grid-template-columns:1fr}.creator-head{padding:16px}.trait{order:-1}.trait p{min-height:0}.name-row{grid-template-columns:1fr}.races{grid-template-columns:repeat(2,1fr)}
       header{height:72px;padding:0 14px}.sigil{width:38px;height:38px}.day-seal strong{font-size:15px} h1{font-size:18px}
       main{grid-template-columns:1fr}.left{display:grid;grid-template-columns:132px 1fr;align-items:center;padding:12px 14px;border-bottom:1px solid rgba(199,176,119,.22)}.profile{border:0;padding:0}.portrait{width:82px;height:82px}.portrait:after{font-size:35px;line-height:72px}.profile h2{font-size:15px}.profile p{display:none}.stats{padding:0 0 0 8px}.stat{margin:9px 0}.chapter{min-height:430px;padding:30px 22px}.chapter h2{font-size:27px}.story{font-size:16px}.right{grid-template-columns:1fr 1fr}.right .location{margin:10px 0}.right .inventory{grid-column:2}.item{padding:7px}.journal{margin-top:20px}
     }
   </style>
 </head>
 <body>
+  <div class="creator" id="creator">
+    <div class="creator-card">
+      <div class="creator-head"><div><h2>Karakterini Yarat</h2><p>Gölge Yörükleri'ne adımla</p></div><div class="sigil">◆</div></div>
+      <div class="creator-body">
+        <div>
+          <label class="field-label" for="charName">Adın</label>
+          <div class="name-row"><input id="charName" type="text" maxlength="20" value="Elara Vey" /><div><span class="field-label">Cinsiyet</span><div class="gender"><button class="active" data-gender="Dişi">Dişi</button><button data-gender="Erkek">Erkek</button></div></div></div>
+          <span class="field-label">Irkını Seç</span>
+          <div class="races">
+            <button class="race" data-race="İnsan"><strong>İnsan</strong><span>Çetin, uyumlu ve cesur.</span></button>
+            <button class="race" data-race="Elf"><strong>Elf</strong><span>Kuytu ormanlar ve büyü çağıranlar.</span></button>
+            <button class="race" data-race="Cüce"><strong>Cüce</strong><span>Dağların zırhlı ustaları.</span></button>
+            <button class="race" data-race="Ork"><strong>Ork</strong><span>Yırtıcı kuvvet ve dayanıklılık.</span></button>
+            <button class="race active" data-race="Ejderkin"><strong>Ejderkin</strong><span>İnsan kılığında ejderhanın gücü.</span></button>
+            <button class="race" data-race="Nephilim"><strong>Nephilim</strong><span>Kanatlarını muazzam güce bağışlar.</span></button>
+            <button class="race" data-race="Peri"><strong>Peri</strong><span>Katı düzen ve gizli büyü.</span></button>
+            <button class="race" data-race="Dyrad"><strong>Dyrad</strong><span>Ayı, Harpy ve kurt dönüşümü.</span></button>
+          </div>
+        </div>
+        <aside class="trait" style="padding:16px;color:#eadcb8"><em>Irkın Özgül Özelliği</em><h3 id="traitTitle">Ejderkin</h3><p id="traitText">İnsan görünümünde yaşayan ejderha soyudur. İstediğinde tam ejderhaya dönüşebilir; ateş nefesi, pullu derisi ve kalıcı gücüyle anılandır.</p><button class="start" id="startGame">Yolculuğu Başlat</button></aside>
+      </div>
+    </div>
+  </div>
   <div class="shell">
     <header>
       <div class="brand"><div class="sigil">◆</div><div><h1>Gölge Yörükleri</h1><div class="subtitle">Kara Orman Günlükleri</div></div></div>
@@ -141,7 +190,7 @@
     </main>
   </div>
   <script>
-    const state={day:1,gold:120,health:84,mana:68,bread:3,potions:2};
+    const state={day:1,gold:120,health:84,mana:68,bread:3,potions:2,race:"Ejderkin",gender:"Dişi",name:"Elara Vey"};
     const events=[
       {title:"Uğursuz Bir Sessizlik",text:"Sabah sisi, Kara Orman'ın ihtiyar çamlarının arasından ince bir perde gibi süzülüyordu. Yalnızca senin ayak izlerin sessizliğe inatla karşılık veriyordu; ta ki uzaktan, kuşların bile sustuğu yerde bir çan sesi gelene dek.",log:"Kara Geçit'ten sessizce ilerledin."},
       {title:"İskenderiye'nin Eşiği",text:"Eski yol, taş devlerin omuzları altında uzayan kemerin altından geçti. Bir zamanların hanı harabesi şimdi yalnızca sarmaşıklarla ve baykuşların narin gölgesiyle doluydu.",log:"Eski kemerin altından geçtin."},
@@ -150,6 +199,32 @@
       {title:"Gümüş Kulenin Gövdesi",text:"Ufukta Gümüş Kule, bulutların arasından sivri bir mezar taşı gibi yükseliyordu. Gece yaklaşıyor, ama kulenin pencerelerinden bir ışık hâlâ göz kırpıyordu.",log:"Gümüş Kule'nin ışığını gördün."}
     ];
     const seasons=["Baharbaşı","Yazın Kıyısı","Sonbahar","Kışyeli"];
+    const traits={
+      "İnsan":"İnsanlar bilgelik ve uyum yetenekleriyle bilinir. Hızlı öğrenir, her yolu seçebilir ve yolculukta istikrarlı kalır.",
+      "Elf":"Elflere özgü keskin sezgi ve büyü çağrısı. Silahı ve büyüyü zarif bir dengeyle birleştirir.",
+      "Cüce":"Dağların zırhlı halkı; uzun ömürlü, sağlam ve demir iradeli. Madenlere ve kutsal eşyaya karşı dirençlidir.",
+      "Ork":"Dövüşte azgın kuvvet ve yüksek dayanıklılık taşır. Yaralar zamanla çabuk kapanır.",
+      "Ejderkin":"İnsan görünümünde yaşayan ejderha soyudur. İstediğinde tam ejderhaya dönüşebilir; ateş nefesi, pullu derisi ve kalıcı gücüyle anılandır.",
+      "Nephilim":"Kanatlarını muazzam fiziksel güce feda edebilir. Bu gücün bedeli ağırdır; kanatlar yeniden oluştuğunda on binlerce günü geçirmiş olabilirsiniz.",
+      "Peri":"Erkek ve dişi Periler, kusursuz ve ciddi kurallara bağlıdır. Ömürlerinin büyük bölümünü muazzam büyü gücünü bastırmak için geçirirler.",
+      "Dyrad":"Erkek ve dişi Dyradlar doğa gücünü muazzam kullanır. Ayı, Harpy, Kurtadam ve çok sayıda hayvansal forma dönüşebilirler."
+    };
+    document.querySelectorAll(".race").forEach(button=>button.addEventListener("click",()=>{
+      document.querySelectorAll(".race").forEach(b=>b.classList.remove("active"));button.classList.add("active");state.race=button.dataset.race;
+      document.getElementById("traitTitle").textContent=state.race;document.getElementById("traitText").textContent=traits[state.race];
+    }));
+    document.querySelectorAll(".gender button").forEach(button=>button.addEventListener("click",()=>{
+      document.querySelectorAll(".gender button").forEach(b=>b.classList.remove("active"));button.classList.add("active");state.gender=button.dataset.gender;
+    }));
+    document.getElementById("startGame").addEventListener("click",()=>{
+      state.name=document.getElementById("charName").value.trim()||"Adsız Yolcu";
+      document.querySelector(".profile h2").textContent=state.name;
+      document.querySelector(".profile p").textContent=`${state.race} · ${state.gender}`;
+      document.querySelector(".portrait").style.filter=({Ejderkin:"sepia(.25) saturate(.9)",Nephilim:"saturate(.7) brightness(.9)",Peri:"hue-rotate(145deg) brightness(1.05)",Dyrad:"hue-rotate(65deg) saturate(.75)"}[state.race]||"none");
+      document.getElementById("creator").classList.add("hidden");
+      document.getElementById("story").textContent=`${state.name}, ${state.race} soyunun damgasını taşıyarak Kara Geçit'e adım attı. ${state.gender} cinsiyetindeki yolcu, ilk sabah sisinin içinde kendi kaderini arıyordu.`;
+      document.getElementById("log").innerHTML=`<li><time>1.Gün</time><span>${state.name} · ${state.race} · Kara Geçit'ten başladı.</span></li>`;
+    });
     function update(){
       document.getElementById("dayTitle").textContent=`${state.day} · ${seasons[Math.floor((state.day-1)/30)%4]}`;
       document.getElementById("healthText").textContent=`${state.health} / 100`;
