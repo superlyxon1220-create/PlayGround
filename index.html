@@ -374,6 +374,17 @@
       const card=button.closest(".page-card");
       alert(`${card.querySelector("h3").textContent}\n\n${card.querySelector("p").textContent}`);
     }));
+    const enemies=[
+      {name:"Ölüler",health:10,attack:2,magicOnly:false},
+      {name:"Goblinler",health:10,attack:2,magicOnly:false},
+      {name:"Kurtlar",health:10,attack:4,magicOnly:false},
+      {name:"Yırtık Savaşçılar",health:20,attack:4,magicOnly:true},
+      {name:"Haydutlar",health:30,attack:2,magicOnly:false},
+      {name:"Lanetli Savaşçılar",health:30,attack:4,magicOnly:false},
+      {name:"Yozlaşmış Büyücüler",health:40,attack:4,magicOnly:false},
+      {name:"Karanlık Olanlar",health:50,attack:4,magicOnly:false}
+    ];
+
     const encounters=[
       {title:"Yol Kenarında Bir Düşman",text:"Çalıların arasından gölge bir yaratık sıçradı. Yolunu kesen avının peşinden değil, hazinesini koruyor gibi görünüyordu.",actions:["Saldır","Büyü Kullan","Kaçın"]},
       {title:"Yara Bere İçi Bir Gezgin",text:"Bir yol kavşağında yaralı bir gezgin, elini uzatarak yardım istiyor. Yanından geçen her ayak sesi onu tedirgin ediyor.",actions:["İyileştir","Erzak Ver","İleri Git"]},
@@ -381,6 +392,7 @@
       {title:"Terk Edilmiş Kervan",text:"Bozulmamış sandıkların bulunduğu bir kervan çöktü. Gözetleyen hiç kimse yokmuş gibi görünse de tekerlek izleri henüz yeni.",actions:["Çevreyi Ara","Altını Al","Dikkatlice Geç"]}
     ];
     let activeEncounter=null;
+    let activeEnemy=null;
 
     function addLog(text){
       const li=document.createElement("li");li.innerHTML=`<time>${state.day}.Gün</time><span>${text}</span>`;
@@ -389,6 +401,11 @@
 
     function showEncounter(){
       activeEncounter=encounters[Math.floor(Math.random()*encounters.length)];
+      if(activeEncounter.actions.includes("Saldır")){
+        const enemyTemplate=enemies[Math.floor(Math.random()*enemies.length)];
+        activeEnemy={...enemyTemplate,currentHealth:enemyTemplate.health};
+        activeEncounter={...activeEncounter,title:`${enemyTemplate.name} Karşıda`,text:`${enemyTemplate.name} yolunu kesti. Can: ${enemyTemplate.health} · Saldırı: ${enemyTemplate.attack}${enemyTemplate.magicOnly?" · Yalnızca büyü hasarı alır":""}.`};
+      }
       const box=document.getElementById("encounter");
       box.hidden=false;
       document.getElementById("encounterTitle").textContent=activeEncounter.title;
@@ -400,14 +417,47 @@
       if(!activeEncounter)return;
       const action=activeEncounter.actions[index];
       let outcome="";
-      if(action==="Saldır"){if(Math.random()<.55){const reward=10+Math.floor(Math.random()*16);state.gold+=reward;outcome=`Saldırıyı yendin ve ${reward} altın ganimet aldın.`}else{const damage=10+Math.floor(Math.random()*11);state.health=Math.max(1,state.health-damage);outcome=`Düşman seni savurdu; ${damage} can kaybettin.`}}
-      else if(action=== "Büyü Kullan"){if(state.mana>=20){state.mana-=20;const damage=14+Math.floor(Math.random()*10);state.health=Math.max(1,state.health-Math.floor(damage/3));outcome=`Büyüyle karşılaşmayı sonlandırdın; 20 büyü harcadın ve ${Math.floor(damage/3)} can kaybettin.`}else{outcome="Yeterli büyün yok; büyü ruhunu yalnızca titretip geçti."}}
+      if(action==="Saldır"&&activeEnemy){
+        if(activeEnemy.magicOnly){outcome=`${activeEnemy.name} iskeletimsidir; sıradan saldırı ona zarar vermez.`}
+        else{const damage=4+Math.floor(Math.random()*4);activeEnemy.currentHealth=Math.max(0,activeEnemy.currentHealth-damage);outcome=`${activeEnemy.name}'e ${damage} fiziksel hasar verdin. Kalan can: ${activeEnemy.currentHealth}/${activeEnemy.health}.`}
+      }
+      else if(action=== "Büyü Kullan"&&activeEnemy){if(state.mana>=10){state.mana-=10;const damage=8+Math.floor(Math.random()*5);activeEnemy.currentHealth=Math.max(0,activeEnemy.currentHealth-damage);outcome=`Büyüyle ${damage} hasar verdin. ${activeEnemy.name} canı: ${activeEnemy.currentHealth}/${activeEnemy.health}.`; }else{outcome="Yeterli büyün yok; büyü söndü."}}
       else if(action=== "Kaçın"||action==="İleri Git"||action==="Yoluna Bak"||action==="Dikkatlice Geç") {state.energy=Math.max(0,state.energy-8);outcome=`Dikkatlice geri çekildin; 8 enerji harcadın.`}
       else if(action=== "İyileştir"||action==="Erzak Ver") {if(action=== "İyileştir"&&state.potions>0){state.potions--;state.health=Math.min(100,state.health+18);outcome="Şifa iksirini gezgine verdin. Kızıl kayadan toplanan aydınlık sana 18 can getirdi."}else if(action==="Erzak Ver"&&state.bread>0){state.bread--;state.gold+=8;outcome="Bir ekmeği gezgine verdin; teşekkür olarak sana 8 altın bıraktı."}else{outcome="Yanında yeterli erzak veya iksir yok; yolu sessizce geçtin."}}
       else if(action=== "Otları Topla"){const mana=12+Math.floor(Math.random()*9);state.mana=Math.min(100,state.mana+mana);outcome=`Hanımsöğüt topladın; büyün ${mana} arttı.`}
       else if(action=== "Müttefik Ara"){const chance=Math.random();if(chance>.5){state.gold+=6;outcome="Ağaç ruhunun yardımını kazandın; dar bir yoldan 6 altınlık hazine buldun."}else{state.health=Math.max(1,state.health-8);outcome="Orman gölgesi sana saldırdı; 8 can kaybettin."}}
       else if(action=== "Çevreyi Ara"){const reward=8+Math.floor(Math.random()*13);state.gold+=reward;outcome=`Kervanın haritasını ve saklı kesesini buldun; ${reward} altın aldın.`}
       else if(action=== "Altını Al"){if(Math.random()<.65){state.gold+=25;outcome="Sandıktaki 25 altını aldın. Sesler yaklaşmadan uzaklaşmayı başardın."}else{state.health=Math.max(1,state.health-12);outcome="Sandık bir tuzakmış; 12 can kaybettin ama yaşamayı başardın."}}
+
+      if(activeEnemy){
+        if(action=== "Kaçın"){
+          document.getElementById("story").textContent=outcome;
+          document.getElementById("encounterTitle").textContent="Karşılaşma Sona Erdi";
+          document.getElementById("encounterActions").innerHTML="";
+          activeEnemy=null;activeEncounter=null;
+          addLog(outcome);update();return;
+        }
+        if(activeEnemy.currentHealth<=0){
+          const reward=10+Math.floor(Math.random()*16);
+          state.gold+=reward;
+          outcome+=` ${activeEnemy.name} yenildi. Ganimet olarak ${reward} altın aldın.`;
+          document.getElementById("story").textContent=outcome;
+          document.getElementById("encounterTitle").textContent="Düşman Yenildi";
+          document.getElementById("encounterActions").innerHTML="";
+          activeEnemy=null;activeEncounter=null;
+          addLog(outcome);update();return;
+        }
+        if(action=== "Saldır"||action=== "Büyü Kullan"){
+          if(!(action=== "Saldır"&&activeEnemy.magicOnly)){
+            state.health=Math.max(1,state.health-activeEnemy.attack);
+            outcome+=` ${activeEnemy.name} karşı saldırdı; ${activeEnemy.attack} can kaybettin.`;
+          }
+        }
+        document.getElementById("encounterTitle").textContent=`${activeEnemy.name} Karşıda · ${activeEnemy.currentHealth}/${activeEnemy.health} Can`;
+        document.getElementById("story").textContent=outcome;
+        addLog(outcome);update();return;
+      }
+
       document.getElementById("story").textContent=outcome;
       document.getElementById("encounterTitle").textContent="Karşılaşma Sona Erdi";
       document.getElementById("encounterActions").innerHTML="";
