@@ -280,18 +280,20 @@
     </main>
     <main class="page-view" id="page-property">
       <section class="list-page"><div class="kicker">Bir Yuva Kur</div><h2>Mülk</h2><p class="lead">Kazancını güvenli bir yere yatır; mülkler zamanla sana yeni imkânlar sunabilir.</p><div class="page-grid">
-        <article class="page-card"><h3>Yolcu Odası</h3><p>Kara Geçit hanında sana ayrılmış küçük ama güvenli bir oda. Her dönüşünde dinlenebileceğin bir yer.</p><footer><span>Durum: <b>Kiralanmadı</b></span><button>Bedel: 25 altın</button></footer></article>
-        <article class="page-card"><h3>Eski Kulübe</h3><p>Orman kıyısındaki terk edilmiş kulübe onarıma ihtiyaç duyuyor. Tamamlandığında sade bir sığınak olacak.</p><footer><span>Onarım: <b>80 altın</b></span><button>İncele</button></footer></article>
-        <article class="page-card"><h3>Şehir Evi</h3><p>Gümüşhisar'da taş temelli, küçük avlulu bir ev. Şehirdeki itibarın arttıkça satın alınabilir.</p><footer><span>Gereken: <b>250 altın</b></span><button>Koşulları gör</button></footer></article>
-        <article class="page-card"><h3>Toprak Parçası</h3><p>Köktaç yakınlarında verimli bir açıklık. Doğayla uyum içinde yeni bir yaşam kurmak isteyenlere.</p><footer><span>Gereken: <b>İtibar</b></span><button>Koşulları gör</button></footer></article>
+        <article class="page-card"><h3>Yolcu Odası</h3><p>Kara Geçit hanında sana ayrılmış küçük ama güvenli bir oda. Her dönüşünde dinlenebileceğin bir yer.</p><footer><span data-property-status="room">Durum: <b>Kiralanmadı</b></span><button data-property="room">25 altına kirala</button></footer></article>
+        <article class="page-card"><h3>Eski Kulübe</h3><p>Orman kıyısındaki terk edilmiş kulübe onarıma ihtiyaç duyuyor. Sahip olduğunda her gün bir kez dinlenip canını tazeleyebilirsin.</p><footer><span data-property-status="cabin">Onarım: <b>80 altın</b></span><button data-property="cabin">Onar · 80 altın</button></footer></article>
+        <article class="page-card"><h3>Şehir Evi</h3><p>Gümüşhisar'da taş temelli, küçük avlulu bir ev. Şehirdeyken satın alınabilir.</p><footer><span data-property-status="cityHome">Gereken: <b>250 altın · Gümüşhisar</b></span><button data-property="cityHome">Koşulları gör</button></footer></article>
+        <article class="page-card"><h3>Toprak Parçası</h3><p>Köktaç yakınlarında verimli bir açıklık. Bu toprak sana aittir; doğayla uyum içinde yeni bir yaşam kur.</p><footer><span data-property-status="land">Gereken: <b>Köktaç · 100 altın</b></span><button data-property="land">Koşulları gör</button></footer></article>
+        <p class="lead" id="propertyFeedback" aria-live="polite"></p>
       </div></section>
     </main>
     <main class="page-view" id="page-relations">
       <section class="list-page"><div class="kicker">Yol Arkadaşları</div><h2>İlişkiler</h2><p class="lead">Diyarın insanlarıyla kurduğun bağlar, yolculuğunun seyrini değiştirebilir.</p><div class="page-grid">
-        <article class="page-card"><h3>Maela · Han Sahibi</h3><p>Keskin dilli, cömert bir han sahibi. Kasabada olup bitenleri herkesten önce duyar.</p><footer><span>Yakınlık: <b>Tanış</b></span><button>Bir söz söyle</button></footer></article>
-        <article class="page-card"><h3>Torven · Demirci</h3><p>Gümüşhisar'dan gelen usta bir cüce. İşine saygı duyan yolculara kapısı açık.</p><footer><span>Yakınlık: <b>Yabancı</b></span><button>Bir söz söyle</button></footer></article>
-        <article class="page-card"><h3>Seren · İz Sürücü</h3><p>Ormanın işaretlerini okuyabilen sessiz bir gezgin. Kayıp kervan hakkında bilgi sahibi olabilir.</p><footer><span>Yakınlık: <b>Tanış</b></span><button>Bir söz söyle</button></footer></article>
-        <article class="page-card"><h3>İlişki Günlüğü</h3><p>Henüz kimseyle derin bir bağ kurmadın. Yol boyunca verdiğin sözleri tut ve güven kazan.</p><footer><span>Bağlar: <b>0</b></span><button>Günlüğü aç</button></footer></article>
+        <article class="page-card" data-relation="Maela"><h3>Maela · Han Sahibi</h3><p>Keskin dilli, cömert bir han sahibi. Kasabada olup bitenleri herkesten önce duyar.</p><footer><span>Yakınlık: <b data-relation-level="Maela">Tanış</b></span><button data-talk="Maela">Bir söz söyle</button></footer></article>
+        <article class="page-card" data-relation="Torven"><h3>Torven · Demirci</h3><p>Gümüşhisar'dan gelen usta bir cüce. İşine saygı duyan yolculara kapısı açık.</p><footer><span>Yakınlık: <b data-relation-level="Torven">Yabancı</b></span><button data-talk="Torven">Bir söz söyle</button></footer></article>
+        <article class="page-card" data-relation="Seren"><h3>Seren · İz Sürücü</h3><p>Ormanın işaretlerini okuyabilen sessiz bir gezgin. Kayıp kervan hakkında bilgi sahibi olabilir.</p><footer><span>Yakınlık: <b data-relation-level="Seren">Tanış</b></span><button data-talk="Seren">Bir söz söyle</button></footer></article>
+        <article class="page-card"><h3>İlişki Günlüğü</h3><p id="relationJournalText">Henüz kimseyle derin bir bağ kurmadın. Yol boyunca verdiğin sözleri tut ve güven kazan.</p><footer><span>Bağlar: <b id="relationCount">0</b></span><button id="openRelationJournal">Günlüğü aç</button></footer></article>
+        <p class="lead" id="relationFeedback" aria-live="polite"></p>
       </div></section>
     </main>
   </div>
@@ -303,7 +305,8 @@
     <button class="nav-btn" data-page="relations"><span>❧</span>İlişkiler</button>
   </nav>
   <script>
-    const state={day:1,gold:120,health:84,energy:100,mana:68,bread:3,potions:2,location:"Kara Geçit",race:"Ejderkin",gender:"Dişi",name:"Elara Vey",inventory:{},equippedWeapon:null};
+    const state={day:1,gold:120,health:84,energy:100,mana:68,bread:3,potions:2,location:"Kara Geçit",race:"Ejderkin",gender:"Dişi",name:"Elara Vey",inventory:{},equippedWeapon:null,properties:{},propertyUseDay:{},relations:{Maela:0,Torven:0,Seren:0},relationTalkDay:{}};
+    let gameOver=false;
     const routes={
       "Kara Geçit":{"Gümüşhisar":3,"Ayışığı Limanı":6,"Köktaç":8},
       "Gümüşhisar":{"Kara Geçit":3,"Ayışığı Limanı":4,"Köktaç":5},
@@ -313,6 +316,9 @@
     function routeDistance(from,to){return from===to?0:(routes[from]?.[to]??1)}
     document.querySelectorAll("[data-travel]").forEach(button=>button.addEventListener("click",()=>{
       const destination=button.dataset.travel;
+      if(gameOver)return;
+      if(activeEncounter||activeEnemy){document.getElementById("travelFeedback").textContent="Önce karşılaşmayı sonuçlandırıp yola devam etmelisin.";return}
+      if(activeJob){document.getElementById("travelFeedback").textContent="Aktif görevini tamamlamadan veya bırakmadan şehir değiştiremezsin.";return}
       if(destination===state.location)return;
       const days=routeDistance(state.location,destination),cost=days*10;
       if(state.energy<cost){document.getElementById("travelFeedback").textContent=`Bu yolculuk ${cost} enerji gerektiriyor; şu an ${state.energy} enerjin var. Dinlenip yeniden dene.`;return}
@@ -391,8 +397,8 @@
       }else{
         feedback.textContent=`${stock.name} satın alındı. Çantana ekledi.`;
       }
-      if(stock.effect==="health") state.health=Math.min(100,state.health+stock.amount);
-      if(stock.effect==="mana") state.mana=Math.min(100,state.mana+stock.amount);
+      if(stock.type!=="Muska"&&stock.effect==="health") state.health=Math.min(100,state.health+stock.amount);
+      if(stock.type!=="Muska"&&stock.effect==="mana") state.mana=Math.min(100,state.mana+stock.amount);
       addLog(`Tüccar: ${stock.name} satın aldın.`);renderMerchantStock();update();
     }
     document.querySelectorAll("[data-inn]").forEach(button=>button.addEventListener("click",()=>{
@@ -430,6 +436,46 @@
       document.querySelectorAll(".nav-btn").forEach(nav=>nav.classList.toggle("active",nav===button));
       document.querySelectorAll(".page-view").forEach(view=>view.classList.toggle("active",view.id===`page-${page}`));
     }));
+
+    const propertyDetails={room:{name:"Yolcu Odası",price:25,city:"Kara Geçit"},cabin:{name:"Eski Kulübe",price:80},cityHome:{name:"Şehir Evi",price:250,city:"Gümüşhisar"},land:{name:"Toprak Parçası",price:100,city:"Köktaç"}};
+    document.querySelectorAll("[data-property]").forEach(button=>button.addEventListener("click",()=>{
+      const id=button.dataset.property,property=propertyDetails[id],feedback=document.getElementById("propertyFeedback");
+      if(gameOver)return;
+      if(state.properties[id]){
+        if(state.propertyUseDay[id]===state.day){feedback.textContent=`${property.name} bugün için kullanıldı. Yarın yeniden dinlenebilirsin.`;return}
+        if(property.city&&state.location!==property.city){feedback.textContent=`${property.name} için ${property.city} şehrinde olmalısın.`;return}
+        state.propertyUseDay[id]=state.day;
+        if(id==="cabin"){const heal=Math.min(20,100-state.health),energy=Math.min(20,100-state.energy);state.health+=heal;state.energy+=energy;feedback.textContent=`Kulübede dinlendin; ${heal} can ve ${energy} enerji tazelendi.`}
+        else{const energy=Math.min(35,100-state.energy);state.energy+=energy;feedback.textContent=`${property.name} içinde dinlendin; ${energy} enerji kazandın.`}
+        addLog(`${property.name}: dinlenip güç topladın.`);update();return;
+      }
+      if(property.city&&state.location!==property.city){feedback.textContent=`Satın almak için ${property.city} şehrine gitmelisin.`;return}
+      if(state.gold<property.price){feedback.textContent=`${property.name} için ${property.price} altın gerekiyor.`;return}
+      state.gold-=property.price;state.properties[id]=true;
+      feedback.textContent=`${property.name} satın alındı. Artık günde bir kez kullanabilirsin.`;
+      addLog(`${property.name} mülkünü edindin.`);update();
+    }));
+
+    const relationDetails={Maela:{city:"Kara Geçit",place:"han tezgâhında"},Torven:{city:"Gümüşhisar",place:"demirci dükkânında"},Seren:{city:null,place:"yol kenarında"}};
+    const relationLevel=score=>score>=5?"Güvenilir dost":score>=3?"Yakın":score>=1?"Tanış":"Yabancı";
+    document.querySelectorAll("[data-talk]").forEach(button=>button.addEventListener("click",()=>{
+      const name=button.dataset.talk,detail=relationDetails[name],feedback=document.getElementById("relationFeedback");
+      if(gameOver)return;
+      if(detail.city&&state.location!==detail.city){feedback.textContent=`${name} ile konuşmak için ${detail.city} şehrinde olmalısın.`;return}
+      if(state.relationTalkDay[name]===state.day){feedback.textContent=`${name} ile bugün zaten konuştun. Yarın yeniden uğra.`;return}
+      state.relationTalkDay[name]=state.day;state.relations[name]=Math.min(5,state.relations[name]+1);
+      let extra="";
+      if(name==="Maela"){state.gold+=5;extra=" Sana 5 altınlık bir söylenti ödülü verdi."}
+      if(name==="Torven"){state.energy=Math.min(100,state.energy+5);extra=" Yeni bir yol aleti gösterirken 5 enerji kazandın."}
+      if(name==="Seren"){state.mana=Math.min(100,state.mana+4);extra=" İzlerin arasında bulduğu otlarla 4 büyü tazeledi."}
+      feedback.textContent=`${name} ile ${detail.place} sohbet ettin. Yakınlığınız: ${relationLevel(state.relations[name])}.${extra}`;
+      addLog(`${name} ile konuştun; bağınız güçlendi.${extra}`);update();
+    }));
+    document.getElementById("openRelationJournal").addEventListener("click",()=>{
+      const entries=Object.entries(state.relations).map(([name,score])=>`${name}: ${relationLevel(score)}`).join(" · ");
+      document.getElementById("relationJournalText").textContent=entries;
+      document.getElementById("relationFeedback").textContent=`İlişki günlüğü: ${entries}.`;
+    });
     let activeJob=null;
     const jobs={
       caravan:{title:"Kayıp Kervan",reward:35,steps:[
@@ -562,6 +608,7 @@
     }
 
     function showEncounter(){
+      if(gameOver)return;
       activeEncounter=encounters[Math.floor(Math.random()*encounters.length)];
       if(activeEncounter.actions.includes("Saldır")){
         const enemyTemplate=enemies[Math.floor(Math.random()*enemies.length)];
@@ -575,12 +622,32 @@
       document.querySelectorAll("[data-action]").forEach(button=>button.addEventListener("click",()=>resolveEncounter(Number(button.dataset.action))));
     }
 
+    function finishEncounter(outcome,title="Karşılaşma Sona Erdi"){
+      activeEnemy=null;activeEncounter=null;
+      document.getElementById("story").textContent=outcome;
+      document.getElementById("encounterTitle").textContent=title;
+      document.getElementById("encounterActions").innerHTML='<button data-encounter-dismiss>Yola devam et</button>';
+      document.querySelector("[data-encounter-dismiss]").addEventListener("click",()=>{document.getElementById("encounter").hidden=true});
+      addLog(outcome);update();
+    }
+
+    function showGameOver(){
+      gameOver=true;activeJob=null;activeEncounter=null;activeEnemy=null;
+      const box=document.getElementById("encounter");box.hidden=false;
+      document.getElementById("encounterTitle").textContent="Yolculuğun Burada Sona Erdi";
+      document.getElementById("story").textContent="Yaraların ağır geldi. Bu yolun hatırası günlüğe işlendi; istersen yeni bir yolculuğa başlayabilirsin.";
+      document.getElementById("encounterActions").innerHTML='<button data-restart>Yeniden başla</button>';
+      document.querySelector("[data-restart]").addEventListener("click",()=>window.location.reload());
+      addLog("Yaralarına yenik düştün. Yolculuk sona erdi.");
+      update();
+    }
+
     function resolveEncounter(index){
-      if(!activeEncounter)return;
+      if(!activeEncounter||gameOver)return;
       const action=activeEncounter.actions[index];
       let outcome="";
       if(action==="Saldır"&&activeEnemy){
-        if(activeEnemy.magicOnly){outcome=`${activeEnemy.name} büyüye karşıdır; sıradan saldırı ona zarar vermez.`}
+        if(activeEnemy.magicOnly){outcome=`${activeEnemy.name} büyüye karşıdır; sıradan saldırın ona zarar vermedi.`}
         else{
           const weapon=equipmentCatalog.find(item=>item.id===state.equippedWeapon);
           const attacks=weapon?.speed=== "Seri"?2:1;
@@ -595,57 +662,28 @@
             :`${activeEnemy.name}'e ${totalDamage} fiziksel hasar verdin. Kalan can: ${activeEnemy.currentHealth}/${activeEnemy.health}.`;
         }
       }
-      else if(action=== "Büyü Kullan"&&activeEnemy){if(state.mana>=10){state.mana-=10;const damage=8+Math.floor(Math.random()*5);activeEnemy.currentHealth=Math.max(0,activeEnemy.currentHealth-damage);outcome=`Büyüyle ${damage} hasar verdin. ${activeEnemy.name} canı: ${activeEnemy.currentHealth}/${activeEnemy.health}.`; }else{outcome="Yeterli büyün yok; büyü söndü."}}
-      else if(action=== "Kaçın"||action==="İleri Git"||action==="Yoluna Bak"||action==="Dikkatlice Geç") {state.energy=Math.max(0,state.energy-8);outcome=`Dikkatlice geri çekildin; 8 enerji harcadın.`}
-      else if(action=== "İyileştir"||action==="Erzak Ver") {if(action=== "İyileştir"&&state.potions>0){state.potions--;state.health=Math.min(100,state.health+18);outcome="Şifa iksirini gezgine verdin. Kızıl kayadan toplanan aydınlık sana 18 can getirdi."}else if(action==="Erzak Ver"&&state.bread>0){state.bread--;state.gold+=8;outcome="Bir ekmeği gezgine verdin; teşekkür olarak sana 8 altın bıraktı."}else{outcome="Yanında yeterli erzak veya iksir yok; yolu sessizce geçtin."}}
-      else if(action=== "Otları Topla"){const mana=12+Math.floor(Math.random()*9);state.mana=Math.min(100,state.mana+mana);outcome=`Hanımsöğüt topladın; büyün ${mana} arttı.`}
-      else if(action=== "Müttefik Ara"){const chance=Math.random();if(chance>.5){state.gold+=6;outcome="Ağaç ruhunun yardımını kazandın; dar bir yoldan 6 altınlık hazine buldun."}else{state.health=Math.max(1,state.health-8);outcome="Orman gölgesi sana saldırdı; 8 can kaybettin."}}
-      else if(action=== "Çevreyi Ara"){const reward=8+Math.floor(Math.random()*13);state.gold+=reward;outcome=`Kervanın haritasını ve saklı kesesini buldun; ${reward} altın aldın.`}
-      else if(action=== "Altını Al"){if(Math.random()<.65){state.gold+=25;outcome="Sandıktaki 25 altını aldın. Sesler yaklaşmadan uzaklaşmayı başardın."}else{state.health=Math.max(1,state.health-12);outcome="Sandık bir tuzakmış; 12 can kaybettin ama yaşamayı başardın."}}
+      else if(action==="Büyü Kullan"&&activeEnemy){if(state.mana>=10){state.mana-=10;const damage=8+Math.floor(Math.random()*5);activeEnemy.currentHealth=Math.max(0,activeEnemy.currentHealth-damage);outcome=`Büyüyle ${damage} hasar verdin. ${activeEnemy.name} canı: ${activeEnemy.currentHealth}/${activeEnemy.health}.`;}else{outcome="Yeterli büyün yok; büyü söndü."}}
+      else if(action==="Kaçın"||action==="İleri Git"||action==="Yoluna Bak"||action==="Dikkatlice Geç"){state.energy=Math.max(0,state.energy-8);outcome="Dikkatlice geri çekildin; 8 enerji harcadın."}
+      else if(action==="İyileştir"||action==="Erzak Ver"){if(action==="İyileştir"&&state.potions>0){state.potions--;state.health=Math.min(100,state.health+18);outcome="Şifa iksirini gezgine verdin. Kızıl kayadan toplanan aydınlık sana 18 can getirdi."}else if(action==="Erzak Ver"&&state.bread>0){state.bread--;state.gold+=8;outcome="Bir ekmeği gezgine verdin; teşekkür olarak sana 8 altın bıraktı."}else{outcome="Yanında yeterli erzak veya iksir yok; yolu sessizce geçtin."}}
+      else if(action==="Otları Topla"){const mana=12+Math.floor(Math.random()*9);state.mana=Math.min(100,state.mana+mana);outcome=`Hanımsöğüt topladın; büyün ${mana} arttı.`}
+      else if(action==="Müttefik Ara"){if(Math.random()>.5){state.gold+=6;outcome="Ağaç ruhunun yardımını kazandın; dar bir yoldan 6 altınlık hazine buldun."}else{state.health=Math.max(0,state.health-8);outcome="Orman gölgesi sana saldırdı; 8 can kaybettin."}}
+      else if(action==="Çevreyi Ara"){const reward=8+Math.floor(Math.random()*13);state.gold+=reward;outcome=`Kervanın haritasını ve saklı kesesini buldun; ${reward} altın aldın.`}
+      else if(action==="Altını Al"){if(Math.random()<.65){state.gold+=25;outcome="Sandıktaki 25 altını aldın. Sesler yaklaşmadan uzaklaşmayı başardın."}else{state.health=Math.max(0,state.health-12);outcome="Sandık bir tuzakmış; 12 can kaybettin."}}
 
+      if(state.health<=0){showGameOver();return}
       if(activeEnemy){
-        if(action=== "Kaçın"){
-          document.getElementById("story").textContent=outcome;
-          document.getElementById("encounterTitle").textContent="Karşılaşma Sona Erdi";
-          document.getElementById("encounterActions").innerHTML="";
-          activeEnemy=null;activeEncounter=null;
-          addLog(outcome);update();return;
-        }
-        if(activeEnemy.currentHealth<=0){
-          const reward=10+Math.floor(Math.random()*16);
-          state.gold+=reward;
-          outcome+=` ${activeEnemy.name} yenildi. Ganimet olarak ${reward} altın aldın.`;
-          document.getElementById("story").textContent=outcome;
-          document.getElementById("encounterTitle").textContent="Düşman Yenildi";
-          document.getElementById("encounterActions").innerHTML="";
-          activeEnemy=null;activeEncounter=null;
-          addLog(outcome);update();return;
-        }
-        if(action=== "Saldır"||action=== "Büyü Kullan"){
-          if(!(action=== "Saldır"&&activeEnemy.magicOnly)){
-            const weapon=equipmentCatalog.find(item=>item.id===state.equippedWeapon);
-            const defense=weapon?.defense??0;
-            const enemyAttacks=action=== "Saldır"&&weapon?.speed=== "Yavaş"?2:(action=== "Saldır"&&weapon?.speed=== "Orta"?1:(action=== "Saldır"&&weapon?.speed=== "Seri"?1:1));
-            let taken=0;
-            for(let attack=0;attack<enemyAttacks;attack++){
-              const damage=Math.max(1,activeEnemy.attack-defense);
-              state.health=Math.max(1,state.health-damage);
-              taken+=damage;
-            }
-            outcome+=` ${activeEnemy.name} karşı saldırdı${enemyAttacks===2?" (iki kez)":""}; toplam ${taken} can kaybettin.`;
-          }
+        if(action==="Kaçın"){finishEncounter(outcome);return}
+        if(activeEnemy.currentHealth<=0){const reward=10+Math.floor(Math.random()*16);state.gold+=reward;finishEncounter(`${outcome} ${activeEnemy.name} yenildi. Ganimet olarak ${reward} altın aldın.`,"Düşman Yenildi");return}
+        if(action==="Saldır"||action==="Büyü Kullan"){
+          const weapon=equipmentCatalog.find(item=>item.id===state.equippedWeapon),defense=weapon?.defense??0;
+          const damage=Math.max(1,activeEnemy.attack-defense);state.health=Math.max(0,state.health-damage);
+          outcome+=` ${activeEnemy.name} karşı saldırdı; ${damage} can kaybettin.`;
+          if(state.health<=0){showGameOver();return}
         }
         document.getElementById("encounterTitle").textContent=`${activeEnemy.name} Karşıda · ${activeEnemy.currentHealth}/${activeEnemy.health} Can`;
-        document.getElementById("story").textContent=outcome;
-        addLog(outcome);update();return;
+        document.getElementById("story").textContent=outcome;addLog(outcome);update();return;
       }
-
-      document.getElementById("story").textContent=outcome;
-      document.getElementById("encounterTitle").textContent="Karşılaşma Sona Erdi";
-      document.getElementById("encounterActions").innerHTML="";
-      activeEncounter=null;
-      addLog(outcome);
-      update();
+      finishEncounter(outcome);
     }
 
     const events=[
@@ -715,10 +753,9 @@
       const purchasedCatalog=[...equipmentCatalog,...magicCatalog];
       const purchasedItems=Object.entries(state.inventory).map(([id,count])=>{
         const item=purchasedCatalog.find(product=>product.id===id);
-        if(!item)return "";
+        if(!item||item.id===state.equippedWeapon)return "";
         const stats=item.damage!==undefined?` · ${item.damage} hasar${item.defense?` · ${item.defense} savunma`:""} · ${item.speed} saldırı`:"";
-        const equipped=item.id===state.equippedWeapon?" · Aktif silah":"";
-        return `<div class="drawer-item"><div><strong>${item.name}</strong><small>${item.type}${stats}${equipped}</small></div><b>${count} adet</b></div>`;
+        return `<div class="drawer-item"><div><strong>${item.name}</strong><small>${item.type}${stats}</small></div><b>${count} adet</b></div>`;
       }).join("");
       const equippedWeapon=equipmentCatalog.find(item=>item.id===state.equippedWeapon);
       document.getElementById("drawerInventory").innerHTML=`<div class="drawer-item"><div><strong>Ekmek</strong><small>Yol azığı</small></div><b>${state.bread} adet</b></div><div class="drawer-item"><div><strong>Şifa İksiri</strong><small>İyileştirici karışım</small></div><b>${state.potions} adet</b></div>${equippedWeapon?`<div class="drawer-item"><div><strong>${equippedWeapon.name}</strong><small>Aktif silah · ${equippedWeapon.damage} hasar${equippedWeapon.defense?` · ${equippedWeapon.defense} savunma`:""} · ${equippedWeapon.speed} saldırı</small></div><b>Kuşanılmış</b></div>`:"<div class=\"drawer-item\"><div><strong>Silahsız</strong><small>Bir ekipman satın alarak silah kuşanabilirsin</small></div></div>"}${purchasedItems}${friendItems}`;
@@ -730,6 +767,18 @@
     }
 
     document.getElementById("passDay").addEventListener("click",()=>{
+      if(gameOver){return}
+      if(activeJob){
+        document.getElementById("story").textContent="Aktif görev sürerken günü geçiremezsin. Görevi tamamla veya terk et.";
+        addLog("Gün ilerlemesi, aktif görev nedeniyle engellendi.");
+        update();
+        return;
+      }
+      if(activeEncounter||activeEnemy){
+        document.getElementById("story").textContent="Karşılaşma sürerken günü geçiremezsin. Önce yola devam etmelisin.";
+        update();
+        return;
+      }
       advanceDay(1);
       state.energy=Math.min(100,state.energy+25);
       const e=events[(state.day-1)%events.length];
