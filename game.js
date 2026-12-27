@@ -23,7 +23,24 @@
     {id:'sena',name:'Sena Ardıç',race:'İnsan',job:'şifacı',home:'Gümüşpınar',mood:'Öğleden önce şifahanede hastaları dinler.',likes:'şifacılık'},
     {id:'luth',name:'Luth Sazgölgesi',race:'Yarıkan',job:'kervancı',home:'Gümüşpınar',mood:'Yeni haberler ve uzak diyarlardan mallar taşır.',likes:'ticaret'}
   ];
-  const başlangıç = () => ({created:false,name:'',race:'İnsan',origin:'Gümüşpınar',day:1,season:0,year:614,hour:8,weather:0,coins:34,energy:80,health:100,mood:70,renown:0,level:1,xp:0,job:'Gezgin',home:'Kimsesiz oda',partner:null,inventory:{'Yol ekmeği':2,'Şifalı ot':1},skills:{'Ustalık':1,'İkna':1,'Büyü':0},relations:{mira:8,borin:0,sena:4,luth:0},npcs:JSON.parse(JSON.stringify(ncpSeed)),log:[],flags:{},world:{peace:64,trade:52,magic:35},lastAction:''});
+  const büyüVerisi = {
+    learned: ['ışık-damlası'],
+    equipped: ['ışık-damlası'],
+    attunements: {öfke:0,arındırma:0,çevik:0}
+  };
+  const görevVerisi = {
+    active: ['ilköğrenim'],
+    completed: [],
+    progress: {ilköğrenim:0}
+  };
+  const akademiVerisi = {
+    enrolled:false,
+    rank:'Aday',
+    lessons:0,
+    focusedCategory:null,
+    lastAcademyDay:0
+  };
+  const başlangıç = () => ({created:false,name:'',race:'İnsan',origin:'Gümüşpınar',day:1,season:0,year:614,hour:8,weather:0,coins:34,energy:80,health:100,mood:70,renown:0,level:1,xp:0,job:'Gezgin',home:'Kimsesiz oda',partner:null,inventory:{'Yol ekmeği':2,'Şifalı ot':1},skills:{'Ustalık':1,'İkna':1,'Büyü':0},relations:{mira:8,borin:0,sena:4,luth:0},npcs:JSON.parse(JSON.stringify(ncpSeed)),log:[],flags:{},world:{peace:64,trade:52,magic:35},spells:JSON.parse(JSON.stringify(büyüVerisi)),quests:JSON.parse(JSON.stringify(görevVerisi)),academy:JSON.parse(JSON.stringify(akademiVerisi)),lastAction:''});
   let state = başlangıç();
   let currentView = 'gunluk';
   let marketTab = 'alis';
@@ -32,7 +49,7 @@
   const $ = (s, scope=document) => scope.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const save = (quiet=false) => { try { localStorage.setItem(KEY, JSON.stringify(state)); $('.save-status').style.background='#79ad80'; if(!quiet) showToast('Yolculuğun kaydedildi.'); } catch { showToast('Bu tarayıcıda kayıt yapılamadı.'); } };
-  const load = () => { try { const raw=localStorage.getItem(KEY); if(raw){state={...başlangıç(),...JSON.parse(raw)}; return true;} }catch{} return false; };
+  const load = () => { try { const raw=localStorage.getItem(KEY); if(raw){const saved=JSON.parse(raw);const defaults=başlangıç();state={...defaults,...saved,inventory:{...defaults.inventory,...(saved.inventory||{})},skills:{...defaults.skills,...(saved.skills||{})},relations:{...defaults.relations,...(saved.relations||{})},npcs:saved.npcs||defaults.npcs,flags:{...defaults.flags,...(saved.flags||{})},world:{...defaults.world,...(saved.world||{})},spells:{...defaults.spells,...(saved.spells||{}),learned:Array.isArray(saved.spells?.learned)?saved.spells.learned:defaults.spells.learned,equipped:Array.isArray(saved.spells?.equipped)?saved.spells.equipped:defaults.spells.equipped,attunements:{...defaults.spells.attunements,...(saved.spells?.attunements||{})}},quests:{...defaults.quests,...(saved.quests||{}),active:Array.isArray(saved.quests?.active)?saved.quests.active:defaults.quests.active,completed:Array.isArray(saved.quests?.completed)?saved.quests.completed:defaults.quests.completed,progress:{...defaults.quests.progress,...(saved.quests?.progress||{})}},academy:{...defaults.academy,...(saved.academy||{})}};return true;} }catch{} return false; };
   const showToast = (text) => { const el=$('#toast'); el.textContent=text; el.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),2600); };
   const addLog = (text,mark='✦') => { state.log.unshift({day:state.day,season:state.season,text,mark}); state.log=state.log.slice(0,16); };
   const dateText = () => `${mevsimler[state.season]}, ${state.day}. gün · ${state.year}`;
