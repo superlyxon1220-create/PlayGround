@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gölge Yörükleri</title>
+  <style>
+    :root {
+      --ink:#20170f; --paper:#f1dfb5; --paper-light:#f8edcf;
+      --red:#8f2924; --gold:#b78a3d; --line:#8b7047;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; color:var(--ink);
+      font-family Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 16% 18%, rgba(255,255,255,.09), transparent 18%),
+        radial-gradient(circle at 82% 76%, rgba(0,0,0,.16), transparent 22%),
+        linear-gradient(145deg,#1c241f 0%, #26372f 46%, #172019 100%);
+      overflow-x:hidden;
+    }
+    body:before {
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.32;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+    }
+    .shell { width:min(1120px, calc(100% - 36px)); margin:22px auto; }
+    header {
+      height:86px; display:flex; align-items:center; justify-content:space-between;
+      border:1px solid rgba(220,190,125,.38); border-radius:4px 4px 0 0;
+      background:rgba(13,20,16,.78); color:#f0dfb4; padding:0 28px;
+      box-shadow:0 12px 35px rgba(0,0,0,.22);
+    }
+    .brand { display:flex; align-items:center; gap:14px; }
+    .sigil {
+      width:44px; height:44px; border:1px solid #b79a61; border-radius:50%;
+      display:grid; place-items:center; color:#d4bb80; font-size:23px;
+      box-shadow:inset 0 0 0 4px rgba(183,154,97,.08);
+    }
+    h1 { margin:0; font-size:23px; letter-spacing:.04em; font-weight:600; }
+    .subtitle { margin-top:4px; color:#b9ad91; font-size:12px; letter-spacing:.18em; text-transform:uppercase; }
+    .day-seal { text-align:right; }
+    .day-seal span { display:block; color:#c0b18d; font-size:11px; text-transform:uppercase; letter-spacing:.16em; }
+    .day-seal strong { display:block; margin-top:3px; color:#fff3c9; font-size:18px; }
+
+    main {
+      display:grid; grid-template-columns:230px minmax(0,1fr) 220px; min-height:640px;
+      border:1px solid rgba(220,190,125,.38); border-top:0;
+      background:linear-gradient(90deg,rgba(20,29,24,.96),rgba(241,223,181,.96) 21%,rgba(248,237,207,.98) 79%,rgba(20,29,24,.96));
+      box-shadow:0 20px 60px rgba(0,0,0,.32);
+    }
+    aside { padding:28px 20px; color:#d9cba8; }
+    .profile { text-align:center; border-bottom:1px solid rgba(199,176,119,.22); padding-bottom:24px; }
+    .portrait {
+      width:112px; height:112px; margin:auto; border-radius:50%; padding:5px;
+      border:1px solid #a88d5b; background:radial-gradient(circle at 50% 38%,#6b7d72 0 12%,#3d5047 13% 36%,#19231e 37% 65%,#0d1210 66%);
+      box-shadow:0 8px 25px rgba(0,0,0,.4);
+    }
+    .portrait:after { content:"♞"; display:block; font-size:48px; line-height:102px; color:#b9b69c; text-shadow:0 3px 5px #000; }
+    .profile h2 { margin:13px 0 3px; font-size:18px; color:#fff2c9; }
+    .profile p { margin:0; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#b4a98b; }
+    .stats { padding-top:20px; }
+    .stat { margin:14px 0; }
+    .stat-label { display:flex; justify-content:space-between; font-size:12px; color:#c9bea1; margin-bottom:7px; }
+    .bar { height:7px; border-radius:10px; background:#101511; overflow:hidden; box-shadow:inset 0 1px 2px #000; }
+    .bar i { display:block; height:100%; width:72%; background:linear-gradient(90deg,#7e2b26,#bd513c); }
+    .bar.gold i { width:45%; background:linear-gradient(90deg,#8b6d35,#d1ac62); }
+    .bar.blue i { width:68%; background:linear-gradient(90deg,#3d5d69,#77908e); }
+
+    .chapter { position:relative; padding:42px 48px 34px; background:
+      linear-gradient(rgba(77,54,31,.07) 1px,transparent 1px) 0 0/100% 32px,
+      linear-gradient(90deg,rgba(97,70,40,.06),transparent 12%,transparent 88%,rgba(97,70,40,.06)); }
+    .chapter:before,.chapter:after { content:"✦"; position:absolute; top:20px; color:#9e8252; font-size:12px; }
+    .chapter:before { left:22px; } .chapter:after { right:22px; }
+    .kicker { color:var(--red); font-size:12px; font-weight:bold; letter-spacing:.18em; text-transform:uppercase; }
+    .chapter h2 { margin:10px 0 14px; font-size:34px; line-height:1.08; letter-spacing:-.02em; }
+    .story { max-width:620px; min-height:126px; font-size:17px; line-height:1.75; color:#514633; }
+    .story::first-letter { float:left; font-size:54px; line-height:.82; margin:8px 8px 0 0; color:#7d3029; }
+    .journal { margin-top:28px; border-top:1px solid var(--line); padding-top:18px; }
+    .journal h3 { margin:0 0 12px; font-size:11px; text-transform:uppercase; letter-spacing:.16em; color:#77613d; }
+    .log { list-style:none; margin:0; padding:0; max-height:190px; overflow:auto; }
+    .log li { display:grid; grid-template-columns:48px 1fr; gap:10px; padding:9px 0; border-bottom:1px dotted rgba(125,99,62,.28); font-size:13px; color:#68583f; }
+    .log time { color:#9a7b4a; font-weight:bold; }
+
+    .right { color:#d9cba8; }
+    .panel-title { font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#aa9d7d; padding-bottom:12px; border-bottom:1px solid rgba(199,176,119,.22); }
+    .location { margin:18px 0 26px; }
+    .location-name { font-size:17px; color:#fff1c5; }
+    .location-name:before { content:"◆"; color:#7f9b86; font-size:9px; margin-right:8px; }
+    .weather { font-size:12px; color:#b8ad91; margin-top:7px; }
+    .inventory { display:flex; flex-direction:column; gap:8px; }
+    .item { display:flex; justify-content:space-between; align-items:center; font-size:12px; border:1px solid rgba(187,163,111,.16); background:rgba(255,255,255,.025); padding:9px 10px; border-radius:2px; }
+    .item b { color:#e1c989; }
+
+    .pass {
+      width:calc(100% - 48px); margin:26px 24px 0; height:54px;
+      border:1px solid #5a1d1b; border-radius:3px; cursor:pointer;
+      color:#fff1c9; font:700 14px Georgia,serif; letter-spacing:.05em;
+      background:linear-gradient(#9e3a30,#742722); box-shadow:0 5px 0 #491816,0 10px 22px rgba(74,28,23,.25);
+      transition:.15s transform,.15s filter;
+    }
+    .pass:hover { filter:brightness(1.08); } .pass:active { transform:translateY(3px); box-shadow:0 2px 0 #491816; }
+
+    @media(max-width:850px) {
+      .shell{width:min(700px,calc(100% - 20px));margin:10px auto}.subtitle{display:none}
+      main{grid-template-columns:170px 1fr}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:22px;border-top:1px solid rgba(220,190,125,.38);padding:18px 20px!important}.right .pass{grid-column:1/-1;width:100%;margin:10px 0 0}.right .panel-title{display:none}.chapter{padding:34px 28px}.chapter h2{font-size:28px}
+    }
+    @media(max-width:590px) {
+      header{height:72px;padding:0 14px}.sigil{width:38px;height:38px}.day-seal strong{font-size:15px} h1{font-size:18px}
+      main{grid-template-columns:1fr}.left{display:grid;grid-template-columns:132px 1fr;align-items:center;padding:12px 14px;border-bottom:1px solid rgba(199,176,119,.22)}.profile{border:0;padding:0}.portrait{width:82px;height:82px}.portrait:after{font-size:35px;line-height:72px}.profile h2{font-size:15px}.profile p{display:none}.stats{padding:0 0 0 8px}.stat{margin:9px 0}.chapter{min-height:430px;padding:30px 22px}.chapter h2{font-size:27px}.story{font-size:16px}.right{grid-template-columns:1fr 1fr}.right .location{margin:10px 0}.right .inventory{grid-column:2}.item{padding:7px}.journal{margin-top:20px}
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand"><div class="sigil">◆</div><div><h1>Gölge Yörükleri</h1><div class="subtitle">Kara Orman Günlükleri</div></div></div>
+      <div class="day-seal"><span>Krallığın Günü</span><strong id="dayTitle">1 · Baharbaşı</strong></div>
+    </header>
+    <main>
+      <aside class="left">
+        <div class="profile"><div class="portrait"></div><h2>Elara Vey</h2><p>Orman Yolcusu</p></div>
+        <div class="stats">
+          <div class="stat"><div class="stat-label"><span>Can</span><span id="healthText">84 / 100</span></div><div class="bar"><i id="healthBar"></i></div></div>
+          <div class="stat"><div class="stat-label"><span>Altın</span><span id="goldText">120</span></div><div class="bar gold"><i id="goldBar"></i></div></div>
+          <div class="stat"><div class="stat-label"><span>Büyü</span><span id="manaText">68 / 100</span></div><div class="bar blue"><i id="manaBar"></i></div></div>
+        </div>
+      </aside>
+
+      <section class="chapter">
+        <div class="kicker" id="chapterKicker">I. Bölüm — Sisli Patika</div>
+        <h2 id="chapterTitle">Uğursuz Bir Sessizlik</h2>
+        <p class="story" id="story">Sabah sisi, Kara Orman'ın ihtiyar çamlarının arasından ince bir perde gibi süzülüyordu. Yalnızca senin ayak izlerin sessizliğe inatla karşılık veriyordu; ta ki uzaktan, kuşların bile sustuğu yerde bir çan sesi gelene dek.</p>
+        <div class="journal"><h3>Bugünün İzleri</h3><ul class="log" id="log"><li><time>1.Gün</time><span>Yolculuğa Kara Geçit'ten başladın.</span></li></ul></div>
+      </section>
+
+      <aside class="right">
+        <div><div class="panel-title">Konum</div><div class="location"><div class="location-name">Kara Geçit</div><div class="weather" id="weather">Sisli · 11°C</div></div></div>
+        <div><div class="panel-title">Çanta</div><div class="inventory"><div class="item"><span>Ekmek</span><b id="bread">3</b></div><div class="item"><span>Şifa İksiri</span><b id="potions">2</b></div><div class="item"><span>Gümüş Kılıç</span><b>1</b></div></div></div>
+        <button class="pass" id="passDay">Günü Geçir</button>
+      </aside>
+    </main>
+  </div>
+  <script>
+    const state={day:1,gold:120,health:84,mana:68,bread:3,potions:2};
+    const events=[
+      {title:"Uğursuz Bir Sessizlik",text:"Sabah sisi, Kara Orman'ın ihtiyar çamlarının arasından ince bir perde gibi süzülüyordu. Yalnızca senin ayak izlerin sessizliğe inatla karşılık veriyordu; ta ki uzaktan, kuşların bile sustuğu yerde bir çan sesi gelene dek.",log:"Kara Geçit'ten sessizce ilerledin."},
+      {title:"İskenderiye'nin Eşiği",text:"Eski yol, taş devlerin omuzları altında uzayan kemerin altından geçti. Bir zamanların hanı harabesi şimdi yalnızca sarmaşıklarla ve baykuşların narin gölgesiyle doluydu.",log:"Eski kemerin altından geçtin."},
+      {title:"Kış Gülü",text:"Buz gibi suyun kıyısında tek bir beyaz gül açmıştı. Onu koparmaya el uzattığında, suyun altında parlayan gözler sana sessizce bakarak engel oldu.",log:"Nehir kıyısında gizemli bir çiçek gördün."},
+      {title:"Taş Kurt",text:"Akşam karanlığında yola çıkan taş bir kurt seni durdurdu. Göğsünde kan kırmızı bir rün vardı; karşılıyormuşçasına soğuk havada parladı.",log:"Rünlü taş kurta rastladın."},
+      {title:"Gümüş Kulenin Gövdesi",text:"Ufukta Gümüş Kule, bulutların arasından sivri bir mezar taşı gibi yükseliyordu. Gece yaklaşıyor, ama kulenin pencerelerinden bir ışık hâlâ göz kırpıyordu.",log:"Gümüş Kule'nin ışığını gördün."}
+    ];
+    const seasons=["Baharbaşı","Yazın Kıyısı","Sonbahar","Kışyeli"];
+    function update(){
+      document.getElementById("dayTitle").textContent=`${state.day} · ${seasons[Math.floor((state.day-1)/30)%4]}`;
+      document.getElementById("healthText").textContent=`${state.health} / 100`;
+      document.getElementById("goldText").textContent=state.gold;
+      document.getElementById("manaText").textContent=`${state.mana} / 100`;
+      document.getElementById("healthBar").style.width=state.health+"%";
+      document.getElementById("goldBar").style.width=Math.min(state.gold/3,100)+"%";
+      document.getElementById("manaBar").style.width=state.mana+"%";
+      document.getElementById("bread").textContent=state.bread;
+      document.getElementById("potions").textContent=state.potions;
+    }
+    document.getElementById("passDay").addEventListener("click",()=>{
+      state.day++;
+      const e=events[(state.day-1)%events.length];
+      document.getElementById("chapterTitle").textContent=e.title;
+      document.getElementById("story").textContent=e.text;
+      document.getElementById("chapterKicker").textContent=`${toRoman(Math.min(9,Math.ceil(state.day/5)))}. Bölüm — ${state.day%2?"Yolun Ötesi":"Geceyarısı"}`;
+      state.health=Math.max(35,state.health+(Math.random()>.55?5:-7));
+      state.mana=Math.min(100,state.mana+(Math.random()>.45?8:-4));
+      state.gold+=Math.floor(Math.random()*9)+2;
+      if(state.day%3===0&&state.bread>0) state.bread--;
+      if(state.day%7===0&&state.potions>0) state.potions--;
+      const li=document.createElement("li");li.innerHTML=`<time>${state.day}.Gün</time><span>${e.log}</span>`;
+      document.getElementById("log").prepend(li);
+      const weather=["Sisli · 11°C","Ayazlı · 5°C","Rüzgarlı · 13°C","Serin · 9°C"];
+      document.getElementById("weather").textContent=weather[(state.day-1)%weather.length];
+      update();
+    });
+    function toRoman(n){return ["I","II","III","IV","V","VI","VII","VIII","IX"][n-1]||"I"}
+    update();
+  </script>
+</body>
+</html>
