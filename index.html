@@ -12,7 +12,7 @@
     * { box-sizing:border-box; }
     body {
       margin:0; min-height:100vh; color:var(--ink);
-      font-family Georgia, "Times New Roman", serif;
+      font-family:Georgia, "Times New Roman", serif;
       background:
         radial-gradient(circle at 16% 18%, rgba(255,255,255,.09), transparent 18%),
         radial-gradient(circle at 82% 76%, rgba(0,0,0,.16), transparent 22%),
@@ -23,7 +23,7 @@
       content:""; position:fixed; inset:0; pointer-events:none; opacity:.32;
       background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
     }
-    .shell { width:min(1120px, calc(100% - 36px)); margin:22px auto; }
+    .shell { width:min(1120px, calc(100% - 36px)); margin:22px auto; padding-bottom:92px; }
     header {
       height:86px; display:flex; align-items:center; justify-content:space-between;
       border:1px solid rgba(220,190,125,.38); border-radius:4px 4px 0 0;
@@ -124,6 +124,10 @@
     .start { width:100%;height:48px;margin-top:16px;border:1px solid #5a1d1b;border-radius:3px;background:linear-gradient(#9e3a30,#742722);
       color:#fff1c9;font:bold 14px Georgia,serif;cursor:pointer;box-shadow:0 5px 0 #491816; }.start:active { transform:translateY(3px);box-shadow:0 2px 0 #491816; }
     .creator.hidden { display:none; }
+    .game-nav { position:fixed;z-index:10;left:50%;bottom:18px;transform:translateX(-50%);display:grid;grid-template-columns:repeat(5,1fr);width:min(620px,calc(100% - 24px));height:64px;padding:6px;border:1px solid #a88d5b;border-radius:5px;background:rgba(13,20,16,.96);box-shadow:0 12px 35px rgba(0,0,0,.55); }
+    .nav-btn { border:0;border-right:1px solid rgba(168,141,91,.18);background:transparent;color:#a99d80;font:700 11px Georgia,serif;cursor:pointer;letter-spacing:.04em; }
+    .nav-btn:last-child{border-right:0}.nav-btn span{display:block;font-size:18px;margin-bottom:3px;font-weight:400}.nav-btn.active{color:#fff1c9;background:linear-gradient(rgba(177,137,70,.16),rgba(177,137,70,.05));border-radius:3px}
+    .page-view { display:none }.page-view.active{display:grid}.list-page{grid-column:1/-1;width:100%;min-height:640px;padding:38px 44px;background:rgba(248,237,207,.97);color:#514633}.list-page h2{margin:6px 0 8px;font-size:32px}.list-page>.lead{margin:0 0 25px;color:#77613d}.page-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.page-card{border:1px solid #aa966c;background:rgba(255,255,255,.28);padding:16px;border-radius:3px}.page-card h3{margin:0 0 7px;color:#3e3527;font-size:17px}.page-card p{margin:0;color:#74664c;font-size:13px;line-height:1.55}.page-card footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:10px;border-top:1px dotted #b0a080;font-size:12px}.page-card b{color:#8f2924}.page-card button{border:1px solid #80643c;border-radius:2px;background:#e4cf9d;color:#4a3924;padding:7px 10px;font:700 11px Georgia,serif;cursor:pointer}.page-card button:hover{background:#d7bd80}
 
     @media(max-width:850px) {
       .shell{width:min(700px,calc(100% - 20px));margin:10px auto}.subtitle{display:none}
@@ -132,7 +136,7 @@
     @media(max-width:590px) {
       .creator-body{grid-template-columns:1fr}.creator-head{padding:16px}.trait{order:-1}.trait p{min-height:0}.name-row{grid-template-columns:1fr}.races{grid-template-columns:repeat(2,1fr)}
       header{height:72px;padding:0 14px}.sigil{width:38px;height:38px}.day-seal strong{font-size:15px} h1{font-size:18px}
-      main{grid-template-columns:1fr}.left{display:grid;grid-template-columns:132px 1fr;align-items:center;padding:12px 14px;border-bottom:1px solid rgba(199,176,119,.22)}.profile{border:0;padding:0}.portrait{width:82px;height:82px}.portrait:after{font-size:35px;line-height:72px}.profile h2{font-size:15px}.profile p{display:none}.stats{padding:0 0 0 8px}.stat{margin:9px 0}.chapter{min-height:430px;padding:30px 22px}.chapter h2{font-size:27px}.story{font-size:16px}.right{grid-template-columns:1fr 1fr}.right .location{margin:10px 0}.right .inventory{grid-column:2}.item{padding:7px}.journal{margin-top:20px}
+      main{grid-template-columns:1fr}.left{display:grid;grid-template-columns:132px 1fr;align-items:center;padding:12px 14px;border-bottom:1px solid rgba(199,176,119,.22)}.profile{border:0;padding:0}.portrait{width:82px;height:82px}.portrait:after{font-size:35px;line-height:72px}.profile h2{font-size:15px}.profile p{display:none}.stats{padding:0 0 0 8px}.stat{margin:9px 0}.chapter{min-height:430px;padding:30px 22px}.chapter h2{font-size:27px}.story{font-size:16px}.right{grid-template-columns:1fr 1fr}.right .location{margin:10px 0}.right .inventory{grid-column:2}.item{padding:7px}.journal{margin-top:20px}.list-page{min-height:560px;padding:28px 18px}.list-page h2{font-size:28px}.page-grid{grid-template-columns:1fr}.page-card{padding:13px}.page-card footer{align-items:flex-start;flex-direction:column}.game-nav{bottom:8px;height:60px}.nav-btn{font-size:10px}.shell{padding-bottom:76px}
     }
   </style>
 </head>
@@ -165,7 +169,7 @@
       <div class="brand"><div class="sigil">◆</div><div><h1>Gölge Yörükleri</h1><div class="subtitle">Kara Orman Günlükleri</div></div></div>
       <div class="day-seal"><span>Krallığın Günü</span><strong id="dayTitle">1 · Baharbaşı</strong></div>
     </header>
-    <main>
+    <main class="page-view active" id="page-adventure">
       <aside class="left">
         <div class="profile"><div class="portrait"></div><h2>Elara Vey</h2><p>Orman Yolcusu</p></div>
         <div class="stats">
@@ -188,9 +192,57 @@
         <button class="pass" id="passDay">Günü Geçir</button>
       </aside>
     </main>
+    <main class="page-view" id="page-jobs">
+      <section class="list-page"><div class="kicker">Yolunu Seç</div><h2>İşler</h2><p class="lead">Altın, ün ve yeni izler kazanmak için diyarın taleplerini incele.</p><div class="page-grid">
+        <article class="page-card"><h3>Kayıp Kervan</h3><p>Kara Geçit'in kuzeyinde bir tüccar kafilesi iz bırakmadan kayboldu. Yol kenarındaki izler ormana uzanıyor.</p><footer><span>Ödül: <b>35 altın</b> · Tehlike: Orta</span><button>Görev ayrıntısı</button></footer></article>
+        <article class="page-card"><h3>Şifalı Otlar</h3><p>Şifacı, bataklık kıyısından üç demet ay ışığı otu istiyor. Gece yaratıklarına karşı dikkatli ol.</p><footer><span>Ödül: <b>18 altın</b> · Tehlike: Düşük</span><button>Görev ayrıntısı</button></footer></article>
+        <article class="page-card"><h3>Rünlü Taş Kurt</h3><p>Eski mezarlıkta görülen taş yaratığın göğsündeki rünü incele ve köyü tehditten kurtar.</p><footer><span>Ödül: <b>60 altın</b> · Tehlike: Yüksek</span><button>Görev ayrıntısı</button></footer></article>
+        <article class="page-card"><h3>Han İçin Erzak</h3><p>Yol üstündeki hana ekmek ve kuru et taşı. Bu iş, yolculuk öncesi güvenli bir kazanç sağlar.</p><footer><span>Ödül: <b>12 altın</b> · Tehlike: Düşük</span><button>Görev ayrıntısı</button></footer></article>
+      </div></section>
+    </main>
+    <main class="page-view" id="page-cities">
+      <section class="list-page"><div class="kicker">Diyarın Haritası</div><h2>Şehirler</h2><p class="lead">Yeni kapılar, pazarlar ve söylentiler seni bekliyor. Her yerleşimin kendine has bir hikâyesi var.</p><div class="page-grid">
+        <article class="page-card"><h3>Kara Geçit</h3><p>Orman yollarının kesiştiği, sisin hiç eksilmediği sınır kasabası. Yolculuğunun başlangıç noktası.</p><footer><span>Konum: <b>Buradasın</b></span><button>Bulunduğun yer</button></footer></article>
+        <article class="page-card"><h3>Gümüşhisar</h3><p>Gümüş madenleri ve yüksek surlarıyla bilinen kuzey şehri. Demircilerinin işi krallıkta ün salmıştır.</p><footer><span>Uzaklık: <b>3 gün</b></span><button>Haritada incele</button></footer></article>
+        <article class="page-card"><h3>Ayışığı Limanı</h3><p>Deniz tacirlerinin, gezgin ozanların ve gece pazarlarının buluştuğu kıyı yerleşimi.</p><footer><span>Uzaklık: <b>6 gün</b></span><button>Haritada incele</button></footer></article>
+        <article class="page-card"><h3>Köktaç</h3><p>Yaşlı ağaçların arasına kurulmuş, doğa halklarının koruduğu gizemli bir orman şehri.</p><footer><span>Uzaklık: <b>8 gün</b></span><button>Haritada incele</button></footer></article>
+      </div></section>
+    </main>
+    <main class="page-view" id="page-property">
+      <section class="list-page"><div class="kicker">Bir Yuva Kur</div><h2>Mülk</h2><p class="lead">Kazancını güvenli bir yere yatır; mülkler zamanla sana yeni imkânlar sunabilir.</p><div class="page-grid">
+        <article class="page-card"><h3>Yolcu Odası</h3><p>Kara Geçit hanında sana ayrılmış küçük ama güvenli bir oda. Her dönüşünde dinlenebileceğin bir yer.</p><footer><span>Durum: <b>Kiralanmadı</b></span><button>Bedel: 25 altın</button></footer></article>
+        <article class="page-card"><h3>Eski Kulübe</h3><p>Orman kıyısındaki terk edilmiş kulübe onarıma ihtiyaç duyuyor. Tamamlandığında sade bir sığınak olacak.</p><footer><span>Onarım: <b>80 altın</b></span><button>İncele</button></footer></article>
+        <article class="page-card"><h3>Şehir Evi</h3><p>Gümüşhisar'da taş temelli, küçük avlulu bir ev. Şehirdeki itibarın arttıkça satın alınabilir.</p><footer><span>Gereken: <b>250 altın</b></span><button>Koşulları gör</button></footer></article>
+        <article class="page-card"><h3>Toprak Parçası</h3><p>Köktaç yakınlarında verimli bir açıklık. Doğayla uyum içinde yeni bir yaşam kurmak isteyenlere.</p><footer><span>Gereken: <b>İtibar</b></span><button>Koşulları gör</button></footer></article>
+      </div></section>
+    </main>
+    <main class="page-view" id="page-relations">
+      <section class="list-page"><div class="kicker">Yol Arkadaşları</div><h2>İlişkiler</h2><p class="lead">Diyarın insanlarıyla kurduğun bağlar, yolculuğunun seyrini değiştirebilir.</p><div class="page-grid">
+        <article class="page-card"><h3>Maela · Han Sahibi</h3><p>Keskin dilli, cömert bir han sahibi. Kasabada olup bitenleri herkesten önce duyar.</p><footer><span>Yakınlık: <b>Tanış</b></span><button>Bir söz söyle</button></footer></article>
+        <article class="page-card"><h3>Torven · Demirci</h3><p>Gümüşhisar'dan gelen usta bir cüce. İşine saygı duyan yolculara kapısı açık.</p><footer><span>Yakınlık: <b>Yabancı</b></span><button>Bir söz söyle</button></footer></article>
+        <article class="page-card"><h3>Seren · İz Sürücü</h3><p>Ormanın işaretlerini okuyabilen sessiz bir gezgin. Kayıp kervan hakkında bilgi sahibi olabilir.</p><footer><span>Yakınlık: <b>Tanış</b></span><button>Bir söz söyle</button></footer></article>
+        <article class="page-card"><h3>İlişki Günlüğü</h3><p>Henüz kimseyle derin bir bağ kurmadın. Yol boyunca verdiğin sözleri tut ve güven kazan.</p><footer><span>Bağlar: <b>0</b></span><button>Günlüğü aç</button></footer></article>
+      </div></section>
+    </main>
   </div>
+  <nav class="game-nav" aria-label="Oyun bölümleri">
+    <button class="nav-btn active" data-page="adventure"><span>✦</span>Macera</button>
+    <button class="nav-btn" data-page="jobs"><span>⚒</span>İşler</button>
+    <button class="nav-btn" data-page="cities"><span>⌂</span>Şehirler</button>
+    <button class="nav-btn" data-page="property"><span>♜</span>Mülk</button>
+    <button class="nav-btn" data-page="relations"><span>❧</span>İlişkiler</button>
+  </nav>
   <script>
     const state={day:1,gold:120,health:84,mana:68,bread:3,potions:2,race:"Ejderkin",gender:"Dişi",name:"Elara Vey"};
+    document.querySelectorAll(".nav-btn").forEach(button=>button.addEventListener("click",()=>{
+      const page=button.dataset.page;
+      document.querySelectorAll(".nav-btn").forEach(nav=>nav.classList.toggle("active",nav===button));
+      document.querySelectorAll(".page-view").forEach(view=>view.classList.toggle("active",view.id===`page-${page}`));
+    }));
+    document.querySelectorAll(".page-card button").forEach(button=>button.addEventListener("click",()=>{
+      const card=button.closest(".page-card");
+      alert(`${card.querySelector("h3").textContent}\n\n${card.querySelector("p").textContent}`);
+    }));
     const events=[
       {title:"Uğursuz Bir Sessizlik",text:"Sabah sisi, Kara Orman'ın ihtiyar çamlarının arasından ince bir perde gibi süzülüyordu. Yalnızca senin ayak izlerin sessizliğe inatla karşılık veriyordu; ta ki uzaktan, kuşların bile sustuğu yerde bir çan sesi gelene dek.",log:"Kara Geçit'ten sessizce ilerledin."},
       {title:"İskenderiye'nin Eşiği",text:"Eski yol, taş devlerin omuzları altında uzayan kemerin altından geçti. Bir zamanların hanı harabesi şimdi yalnızca sarmaşıklarla ve baykuşların narin gölgesiyle doluydu.",log:"Eski kemerin altından geçtin."},
