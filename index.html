@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Dead District</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090b0c;font-family:Arial,system-ui;color:#eee}.game{position:relative;width:100%;height:100%}canvas{display:block;width:100%;height:100%}
+#hud{position:absolute;inset:0;pointer-events:none}.topbar{position:absolute;top:20px;left:20px;display:flex;gap:10px}.chip{background:linear-gradient(90deg,rgba(10,12,12,.88),rgba(10,12,12,.55));border-left:3px solid #a9ff3d;padding:8px 12px;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.chip b{color:#baff55;font-size:16px}
+#crosshair{position:absolute;width:18px;height:18px;left:50%;top:50%;transform:translate(-50%,-50%)}#crosshair:before,#crosshair:after{content:"";position:absolute;background:#dfff8a;box-shadow:0 0 5px #aaff00}#crosshair:before{width:18px;height:2px;left:0;top:8px}#crosshair:after{height:18px;width:2px;left:8px;top:0}
+#vignette{position:absolute;inset:0;box-shadow:inset 0 0 150px rgba(0,0,0,.8);opacity:.8}#objective{position:absolute;right:25px;top:22px;text-align:right;text-transform:uppercase;font-size:11px;letter-spacing:2px;color:#bac2b5}#objective strong{display:block;color:#dce9d0;font-size:15px;margin-top:4px}
+#health{position:absolute;left:24px;bottom:24px;width:220px}#health label{font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}#healthbar{height:9px;margin-top:7px;background:rgba(0,0,0,.7);border:1px solid rgba(220,255,180,.25)}#healthfill{height:100%;width:100%;background:linear-gradient(90deg,#9bdc32,#cbff63);transition:.15s}
+#ammo{position:absolute;right:25px;bottom:20px;text-align:right;text-shadow:0 2px 8px #000}#ammo strong{font-size:46px;line-height:.8}#ammo span{font-size:12px;color:#9da797;letter-spacing:2px}#minimap{position:absolute;right:24px;bottom:100px;width:110px;height:110px;border:1px solid rgba(210,255,170,.25);border-radius:50%;background:radial-gradient(circle,rgba(72,93,66,.28),rgba(10,12,11,.75));overflow:hidden}#minimap:before,#minimap:after{content:"";position:absolute;background:rgba(210,255,170,.12)}#minimap:before{height:1px;width:100%;top:50%}#minimap:after{width:1px;height:100%;left:50%}.dot{position:absolute;width:5px;height:5px;border-radius:50%;background:#ff6a37;left:52%;top:18%;box-shadow:0 0 7px #ff4a20}.arrow{position:absolute;left:50%;bottom:18px;width:0;height:0;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:10px solid #beff5d}
+#damage{position:absolute;inset:0;opacity:0;background:radial-gradient(circle,transparent 35%,rgba(170,20,10,.75));transition:opacity .12s}#start,#gameover{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,rgba(4,7,7,.94),rgba(4,7,7,.35));text-align:left}#start>div,#gameover>div{width:min(520px,80%);margin-left:-25%}h1{font-size:52px;letter-spacing:-3px;margin:0;text-transform:uppercase;text-shadow:0 5px 20px #000}h1 span{color:#aaff46}p{color:#aab2a6;max-width:430px;line-height:1.6}.button{pointer-events:auto;border:1px solid #aeff59;background:#b4ef5a;color:#111;padding:14px 22px;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;cursor:pointer}.button:hover{background:#d1ff8b}.controls{margin:18px 0;font-size:12px;color:#ccd5c3}.controls b{color:#fff}
+#gameover{display:none;text-align:center;background:rgba(20,5,4,.72)}#gameover>div{margin:0}.hidden{display:none!important}
+@media(max-width:700px){h1{font-size:38px}#start>div{margin-left:0}#health{width:150px;bottom:18px}#ammo strong{font-size:36px}#minimap{display:none}.topbar{top:10px;left:10px}.chip{padding:6px 8px;font-size:9px}#objective{right:12px;top:12px}.button{padding:13px 18px}}
+</style></head><body><div class="game">
+<canvas id="canvas"></canvas><div id="hud"><div id="vignette"></div><div class="topbar"><div class="chip">SECTOR <b>04</b></div><div class="chip">Mutant <b id="kills">0/8</b></div></div><div id="objective">Görev<strong>Yürüyüşü Temizle</strong></div><div id="crosshair"></div><div id="health"><label>Can</label><div id="healthbar"><div id="healthfill"></div></div></div><div id="minimap"><div class="dot" id="enemyDot"></div><div class="arrow"></div></div><div id="ammo"><strong id="ammoCount">12</strong><br><span>SAUER P320</span></div><div id="damage"></div></div>
+<div id="start"><div><h1>Dead <span>District</span></h1><p>Sokaklar sessiz kaldı. Mutant sürüsü bölgeyi kuşattı. Silahın hazır—son durağa ulaş.</p><div class="controls"><b>WASD</b> Hareket &nbsp; <b>MOUSE</b> Nişan &nbsp; <b>Tık / F</b> Ateş &nbsp; <b>R</b> Şarjör</div><button class="button" id="play">Göreve Başla</button></div></div><div id="gameover"><div><h1 id="endTitle">Görev <span>Bitti</span></h1><p id="endText"></p><button class="button" id="again">Tekrar Dene</button></div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const canvas=document.getElementById('canvas');let scene,camera,renderer,player,gun,mutants=[],started=false,mouse={x:0,y:0},health=100,ammo=12,kills=0,clock=new THREE.Clock(),shootCd=0,reload=0;
+function mat(c,rough=.8){return new THREE.MeshStandardMaterial({color:c,roughness:rough})}
+function box(w,h,d,c,x,y,z,parent=scene){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;parent.add(m);return m}
+function init(){scene=new THREE.Scene();scene.background=new THREE.Color(0x15191b);scene.fog=new THREE.FogExp2(0x15191b,.016);camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,200);renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;scene.add(new THREE.HemisphereLight(0xaec4aa,0x182018,1.4));let sun=new THREE.DirectionalLight(0xffe7c2,2);sun.position.set(-25,35,10);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+// road and pavement
+let road=new THREE.Mesh(new THREE.PlaneGeometry(18,180),mat(0x252927));road.rotation.x=-Math.PI/2;road.position.z=-60;road.receiveShadow=true;scene.add(road);for(let s of [-11,11]){let p=new THREE.Mesh(new THREE.PlaneGeometry(5,180),mat(0x555a52));p.rotation.x=-Math.PI/2;p.position.set(s,-.01,-60);p.receiveShadow=true;scene.add(p)}for(let z=-140;z<20;z+=8){box(.12,.015,3.5,0xb4b092,0,.01,z)}
+// buildings
+for(let side of [-1,1])for(let z=-140;z<15;z+=15){let h=10+((Math.abs(z*7)%7));let b=box(8,h,13,side<0?0x3d4340:0x454744,side*12,h/2,z);b.receiveShadow=true;if(side>0)b.material=mat(0x3b403e);for(let y=3;y<h-1;y+=3.2)for(let x=-2;x<=2;x+=2.5){let win=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.5,.08),mat(y>8?0x71806d:0x24302b));win.position.set(side*(12-(side*0?0:0))+(side===-1?4:-4),y,z+x*2);scene.add(win)}}
+// street details
+for(let z=-130;z<5;z+=22){box(.25,3,.25,0x272d29,-8,1.5,z);let lamp=new THREE.Mesh(new THREE.SphereGeometry(.35,8,8),mat(0xffe89a));lamp.position.set(-8,3,z);scene.add(lamp)}for(let z=-115;z<-20;z+=35){let c=box(2,.8,1.2,0x555b55,8.5,.4,z);box(.7,.7,.7,0x262927,8.5,1.2,z)}
+player=new THREE.Object3D();scene.add(player);camera.position.set(0,5,9);camera.lookAt(0,2,-10);gun=new THREE.Group();box(.22,.18,1.3,0x202321,.35,-.22,-.85,gun);box(.12,.55,.22,0x171918,.35,-.55,-.45,gun);scene.add(gun);spawnMutants(8);animate()}
+function spawnMutants(n){for(let i=0;i<n;i++){let g=new THREE.Group();let skin=mat(i%3==0?0x9b9c52:0x798257);let body=new THREE.Mesh(new THREE.SphereGeometry(.55,12,8),skin);body.scale.set(.9,1.25,.8);body.position.y=1.5;body.castShadow=true;g.add(body);for(let x of [-.75,.75]){let arm=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.8,8),skin);arm.position.set(x,1.45,0);arm.rotation.z=x*.25;arm.castShadow=true;g.add(arm)}let head=new THREE.Mesh(new THREE.SphereGeometry(.38,10,8),skin);head.position.y=2.45;head.castShadow=true;g.add(head);for(let x of [-.13,.13]){let eye=new THREE.Mesh(new THREE.SphereGeometry(.055,6,6),mat(0xe9ff62));eye.position.set(x,2.5,.34);g.add(eye)}g.position.set((Math.random()-.5)*12,0,-18-Math.random()*100);g.userData.hp=3;g.userData.speed=.9+Math.random()*1.2;scene.add(g);mutants.push(g)}}
+function shoot(){if(!started||ammo<=0||reload>0||shootCd>0)return;ammo--;document.getElementById('ammoCount').textContent=ammo;shootCd=.12;gun.position.z-=.12;setTimeout(()=>gun.position.z+=.12,80);let ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2(mouse.x,mouse.y),camera);let hit=ray.intersectObjects(mutants,true);if(hit.length){let g=hit[0].object;while(g.parent&&g.parent!==scene)g=g.parent;if(mutants.includes(g)){g.userData.hp--;g.scale.set(1.08,.92,1.08);setTimeout(()=>g.scale.set(1,1,1),70);if(g.userData.hp<=0){scene.remove(g);mutants.splice(mutants.indexOf(g),1);kills++;document.getElementById('kills').textContent=kills+'/8';if(kills>=8)end(true)}}}}
+function reloadGun(){if(reload||ammo>=12)return;reload=1.2;setTimeout(()=>{ammo=12;reload=0;document.getElementById('ammoCount').textContent=ammo},1200)}
+function end(win){started=false;document.exitPointerLock?.();document.getElementById('gameover').style.display='grid';document.getElementById('endTitle').innerHTML=win?'Bölge <span>Temiz</span>':'Görev <span>Başarısız</span>';document.getElementById('endText').textContent=win?'Mutant sürüsü yok edildi. Sokak yeniden kontrol altında.':'Vücut bulunsun, sıfırdan yeniden dene.'}
+const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key.toLowerCase()==='r')reloadGun();if(e.key.toLowerCase()==='f')shoot()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);addEventListener('mousedown',()=>{if(started){if(document.pointerLockElement!==canvas)canvas.requestPointerLock();else shoot()}});addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas){mouse.x+=e.movementX*.0017;mouse.y-=e.movementY*.0017;mouse.x=Math.max(-.9,Math.min(.9,mouse.x));mouse.y=Math.max(-.7,Math.min(.7,mouse.y))}});
+document.getElementById('play').onclick=e=>{document.getElementById('start').style.display='none';started=true;canvas.requestPointerLock();clock.start()};document.getElementById('again').onclick=()=>location.reload();
+function animate(){
+ requestAnimationFrame(animate);
+ let dt=Math.min(clock.getDelta(),.05);
+ if(started){
+  shootCd=Math.max(0,shootCd-dt);
+  let sp=10*dt,dir=new THREE.Vector3();
+  if(keys.w)dir.z-=1;if(keys.s)dir.z+=1;if(keys.a)dir.x-=1;if(keys.d)dir.x+=1;
+  if(dir.length()){dir.normalize();player.position.x=Math.max(-6,Math.min(6,player.position.x+dir.x*sp));player.position.z=Math.max(-145,Math.min(8,player.position.z+dir.z*sp))}
+  camera.position.lerp(new THREE.Vector3(player.position.x,4.2,player.position.z+8),.12);
+  camera.lookAt(player.position.x+mouse.x*7,2.5-mouse.y*4,player.position.z-20);
+  gun.position.copy(camera.position);gun.quaternion.copy(camera.quaternion);gun.translateX(.38);gun.translateY(-.28);gun.translateZ(-.9);
+  for(let g of mutants){
+   let dx=player.position.x-g.position.x,dz=player.position.z-g.position.z,dist=Math.sqrt(dx*dx+dz*dz);
+   if(dist<30){
+    let s=g.userData.speed*dt;
+    g.position.x+=dx/(dist||1)*s;g.position.z+=dz/(dist||1)*s;g.lookAt(player.position.x,1,g.position.z);
+    if(dist<1.8){health-=12*dt;document.getElementById('healthfill').style.width=Math.max(0,health)+'%';document.getElementById('damage').style.opacity=.55;if(health<=0)end(false)}
+   }else g.rotation.y+=dt;
+  }
+ }
+ if(!started||mutants.length===0)document.getElementById('damage').style.opacity='0';
+ renderer.render(scene,camera);
+}
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});init();
+// touch controls
+let touchStart=null;canvas.addEventListener('touchstart',e=>{touchStart={x:e.touches[0].clientX,y:e.touches[0].clientY}}, {passive:true});canvas.addEventListener('touchmove',e=>{if(!touchStart)return;let t=e.touches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;if(Math.abs(dx)>20){keys[dx>0?'d':'a']=true}else if(Math.abs(dy)>20){keys[dy>0?'s':'w']=true}}, {passive:true});canvas.addEventListener('touchend',()=>{touchStart=null;keys.w=keys.a=keys.s=keys.d=false;if(started)shoot()},{passive:true});
+</script></body></html>
