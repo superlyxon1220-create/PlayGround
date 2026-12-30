@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111b1b"><title>Last Light — Field Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main class="game-shell">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">✳</span><div><strong>LAST LIGHT</strong><small>FIELD NOTES <i>•</i> 04 / 17</small></div></div>
+    <div class="location"><span class="live-dot"></span><span id="zoneLabel">PINEWARD OUTSKIRTS</span><b>—</b><span id="weatherLabel">CLEAR · 18°C</span></div>
+    <div class="top-right"><span class="day-chip">DAY <b id="dayNum">01</b></span><button class="icon-btn" id="mapBtn" title="Map (M)">⌖</button><button class="icon-btn" id="pauseBtn" title="Pause (Esc)">Ⅱ</button></div>
+  </header>
+  <section class="stage-wrap">
+    <canvas id="game" aria-label="Top-down survival game"></canvas>
+    <div class="stage-vignette"></div>
+    <div class="compass"><span>N</span><i>▲</i><span id="coords">X 024 · Y 018</span></div>
+    <div class="objective"><div class="objective-icon">✦</div><div><small>FIELD OBJECTIVE</small><strong id="objectiveText">Find the old ranger station</strong></div><span class="objective-arrow">↗</span></div>
+    <div class="toast" id="toast"></div>
+    <div class="map-overlay hidden" id="mapOverlay"><div class="map-card"><div class="map-head"><span>REGIONAL SURVEY</span><button id="closeMap">×</button></div><canvas id="minimap" width="360" height="260"></canvas><p>THE PINEWARD DISTRICT · An old world, still breathing.</p></div></div>
+    <div class="pause-overlay hidden" id="pauseOverlay"><div class="pause-card"><div class="pause-symbol">Ⅱ</div><small>TAKE A BREATH</small><h2>Paused</h2><p>The wilds can wait a moment.</p><button id="resumeBtn">BACK TO THE FIELD <span>→</span></button></div></div>
+    <div class="death-overlay hidden" id="deathOverlay"><div class="pause-card"><div class="pause-symbol">✳</div><small>THE FIELD REMEMBERS</small><h2>Not today.</h2><p>You made it to day <b id="finalDay">1</b>.</p><button id="restartBtn">TRY AGAIN <span>→</span></button></div></div>
+    <div class="crosshair" id="crosshair"></div>
+  </section>
+  <section class="hud">
+    <div class="survivor-card"><div class="avatar"><span>✳</span><i>LV 01</i></div><div class="survivor-info"><div class="name-line"><strong>MARA VANCE</strong><small id="statusText">FIELD SURVIVOR</small></div><div class="meter-row"><span>♥</span><div class="meter"><i id="healthBar" class="health-fill"></i></div><b id="healthText">100</b></div><div class="meter-row"><span>⌁</span><div class="meter"><i id="staminaBar" class="stamina-fill"></i></div><b id="staminaText">100</b></div></div></div>
+    <div class="quick-inventory"><div class="section-label">ON HAND <span id="resourceTotal">04 ITEMS</span></div><div class="items"><div class="item"><span class="item-icon wood">▰</span><div><b id="woodCount">12</b><small>WOOD</small></div></div><div class="item"><span class="item-icon scrap">⬡</span><div><b id="scrapCount">08</b><small>SCRAP</small></div></div><div class="item"><span class="item-icon cloth">◇</span><div><b id="clothCount">03</b><small>CLOTH</small></div></div><div class="item ammo-item"><span class="item-icon ammo">⌁</span><div><b id="ammoCount">24<span>/36</span></b><small>9MM</small></div></div></div></div>
+    <div class="clock-card"><div class="section-label">LOCAL TIME <span class="sun-icon">☼</span></div><div class="clock-line"><strong id="clockText">08:24</strong><span id="phaseLabel">MORNING</span></div><div class="day-track"><i id="dayTrack"></i></div></div>
+  </section>
+  <section class="bottom-row">
+    <div class="hotbar-wrap"><div class="section-label">FIELD KIT <span>1—5 SELECT</span></div><div class="hotbar" id="hotbar">
+      <button class="slot active" data-slot="0"><span class="key">1</span><span class="slot-art pistol">⌁</span><small>SERVICE PISTOL</small><b>∞</b></button>
+      <button class="slot" data-slot="1"><span class="key">2</span><span class="slot-art knife">⚔</span><small>HUNTING KNIFE</small></button>
+      <button class="slot" data-slot="2"><span class="key">3</span><span class="slot-art med">✚</span><small>FIELD DRESSING</small><b id="medCount">2</b></button>
+      <button class="slot" data-slot="3"><span class="key">4</span><span class="slot-art flare">✦</span><small>FLARE</small><b>3</b></button>
+      <button class="slot" data-slot="4"><span class="key">5</span><span class="slot-art build">⌂</span><small>BUILD KIT</small></button>
+    </div></div>
+    <div class="controls"><div class="section-label">FIELD GUIDE <span>CONTROLS</span></div><div class="control-grid"><span><kbd>W A S D</kbd> MOVE</span><span><kbd>MOUSE</kbd> AIM</span><span><kbd>LMB</kbd> USE</span><span><kbd>E</kbd> SEARCH</span></div></div>
+    <button class="build-button" id="buildBtn"><span>⌂</span><div><b>BUILD</b><small>PLACE A CAMP</small></div><kbd>B</kbd></button>
+  </section>
+  <div class="build-panel hidden" id="buildPanel"><div class="build-panel-head"><div><small>FIELD CRAFTING</small><strong>Build your shelter</strong></div><button id="closeBuild">×</button></div><p>Place pieces freely on the land. Pieces connect into one structure.</p><div class="build-options">
+    <button data-build="wall"><span class="bp wall">▰</span><b>Timber wall</b><small>4 WOOD</small><i>1</i></button>
+    <button data-build="window"><span class="bp window">▤</span><b>Window wall</b><small>3 WOOD · 1 SCRAP</small><i>2</i></button>
+    <button data-build="door"><span class="bp door">▣</span><b>Doorway</b><small>3 WOOD · 1 SCRAP</small><i>3</i></button>
+    <button data-build="chest"><span class="bp chest">▤</span><b>Storage chest</b><small>5 WOOD · 2 SCRAP</small><i>4</i></button>
+    <button data-build="campfire"><span class="bp fire">♨</span><b>Campfire</b><small>4 WOOD · 2 CLOTH</small><i>5</i></button>
+    <button data-build="spikes"><span class="bp spike">⁕</span><b>Spike barricade</b><small>3 WOOD · 2 SCRAP</small><i>6</i></button>
+  </div><div class="build-foot">CLICK TO PLACE <span>·</span> RIGHT-CLICK TO CANCEL</div></div>
+  <footer><span>✳ <b>THE PINEWARD DISTRICT</b> — WHAT WE LEAVE BEHIND, THE WILD TAKES BACK.</span><span id="threatLabel"><i class="threat-dot"></i> THREAT LEVEL: LOW</span></footer>
+</main>
+<script src="game.js"></script>
+</body></html>
